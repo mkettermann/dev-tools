@@ -47,7 +47,7 @@ redirecionando.
 
 ## Publicação
 
-Cada push na `main` executa [o workflow de publicação](.github/workflows/publicar.yml): testes, build e envio ao
+Cada push na `master` executa [o workflow de publicação](.github/workflows/publicar.yml): testes, build e envio ao
 GitHub Pages. Se um teste falhar, nada é publicado.
 
 ## Ideias
