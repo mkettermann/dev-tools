@@ -1,0 +1,38 @@
+@import '@masterkeymaterial/ui/css/masterkey.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font: var(--sys-text-body);
+  background: var(--sys-background);
+  color: var(--sys-on-background);
+}
+
+a {
+  color: var(--sys-primary-texto);
+}
+
+/* `!important` porque os componentes da biblioteca definem o próprio `outline`,
+   transparente por padrão, e o foco do teclado ficaria invisível. */
+:focus-visible {
+  outline: 2px solid var(--sys-primary-texto) !important;
+  outline-offset: 2px !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Fechado, o painel do `ui-drawer` fica fora da tela, mas a sombra dele aparece na borda. */
+ui-drawer:not(.aberto) .drawer-panel {
+  box-shadow: none;
+}
