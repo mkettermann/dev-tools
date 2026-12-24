@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { version } from '../../package.json';
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -14,12 +15,20 @@ describe('App', () => {
     expect(link?.textContent).toContain('Decodificador de JWT');
   });
 
+  it('mostra a versão do package.json e o link do changelog no rodapé', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const rodape = (fixture.nativeElement as HTMLElement).querySelector('footer');
+    expect(rodape?.textContent).toContain(`Versão ${version}`);
+    expect(rodape?.querySelector('a')?.getAttribute('href')).toMatch(/\/CHANGELOG\.md$/);
+  });
+
   it('abre a página da ferramenta com título próprio', async () => {
     const harness = await RouterTestingHarness.create('/jwt');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(
       'Decodificador de JWT',
     );
-    expect(document.title).toBe('Decodificador de JWT | dev-tools');
+    expect(document.title).toBe('Decodificador de JWT | DEV MK Tools');
   });
 
   it('mostra uma página amigável em URL inexistente', async () => {

@@ -25,7 +25,14 @@ header {
   transform: translateY(-200%);
 }
 
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
 .corpo {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -42,6 +49,16 @@ main {
 
 main:focus {
   outline: none !important;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sys-space-2xs) var(--sys-space-md);
+  padding: var(--sys-space-md);
+  border-top: 1px solid var(--sys-outline);
+  font: var(--sys-text-caption);
 }
 
 /* 768px = --sys-bp-md (media query não aceita custom property). */

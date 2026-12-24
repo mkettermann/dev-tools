@@ -15,8 +15,9 @@ export interface Ferramenta {
 }
 
 export const SITE = {
-  nome: 'dev-tools',
+  nome: 'DEV MK Tools',
   url: 'https://mkettermann.github.io/dev-tools/',
+  changelog: 'https://github.com/mkettermann/dev-tools/blob/master/CHANGELOG.md',
   descricao:
     'Pequenas ferramentas para desenvolvedores que rodam só no navegador: nada do que você digita é enviado ou salvo.',
 } as const;

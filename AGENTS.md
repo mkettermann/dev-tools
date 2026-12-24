@@ -1,4 +1,4 @@
-# dev-tools
+# DEV MK Tools
 
 Site estático e público, em Angular, com pequenas ferramentas para desenvolvedores. Interface, documentação e commits
 em português do Brasil, com acentuação correta.
@@ -45,6 +45,19 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
   `angular.json`.
 - Não use script inline: a CSP de produção bloqueia.
 - Mantenha `spellcheck="false"` e `translate="no"` no `<html>`: corretor e tradutor podem enviar o texto à nuvem.
+
+## Fluxo de cada iteração
+
+1. Valide no site publicado (<https://mkettermann.github.io/dev-tools/>) a lista "A validar" da última versão do
+   `CHANGELOG.md`. O que falhar é corrigido na versão nova: não se volta a uma versão anterior.
+2. Trabalhe direto na `master`: sem forks nem branches de tarefa.
+3. Suba a versão a cada iteração com `npm version <patch|minor|major> --no-git-tag-version`.
+4. Registre no `CHANGELOG.md`, que é público, o que mudou, o resultado da validação anterior e uma nova lista
+   "A validar".
+5. Teste localmente e termine com um commit que já inclua o changelog.
+
+O nome do sistema é **DEV MK Tools**. `dev-tools` continua no repositório, na URL, no `package.json` e no prefixo do
+`localStorage`: não renomeie.
 
 ## Verificação
 

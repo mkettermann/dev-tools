@@ -9,6 +9,8 @@ import {
 } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { UiButton, UiDrawer, UiToolbar } from '@masterkeymaterial/ui';
+import { version } from '../../../package.json';
+import { SITE } from '../catalogo';
 import { Menu } from './menu';
 import { Tema } from './tema';
 
@@ -20,6 +22,8 @@ import { Tema } from './tema';
   styleUrl: './layout.css',
 })
 export class Layout {
+  protected readonly site = SITE;
+  protected readonly versao = version;
   protected readonly tema = inject(Tema);
   protected readonly menuAberto = signal(false);
 
