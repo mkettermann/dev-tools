@@ -6,10 +6,11 @@ em português do Brasil, com acentuação correta.
 ## Regras inegociáveis
 
 1. **Nada do que o usuário digita sai do navegador.** Sem backend, analytics, CDN, fontes externas ou qualquer chamada
-   de rede em tempo de execução.
+   de rede em tempo de execução. A única exceção é o service worker, que baixa os arquivos do próprio site.
 2. **Nada do que o usuário digita é guardado**: nem em URL, título, `localStorage`, `sessionStorage`, IndexedDB,
    cookie ou console. O `localStorage` só guarda o tema e as ferramentas fixadas, com o prefixo `dev-tools:`, e só é
-   acessado por `src/app/compartilhado/armazenamento.ts` (e lido por `public/tema-inicial.js`).
+   acessado por `src/app/compartilhado/armazenamento.ts` (e lido por `public/tema-inicial.js`). O Cache Storage só
+   guarda os arquivos publicados do site, com o prefixo `dev-tools:app:`, e só é acessado pelo service worker.
 3. **O repositório é público.** Nunca inclua tokens, credenciais, nomes de empresas, URLs internas ou dados pessoais,
    nem em testes, exemplos ou commits. Use dados fictícios (`example.com`, `Fulano de Tal`).
 4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
@@ -26,6 +27,10 @@ em português do Brasil, com acentuação correta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
+- `scripts/gerar-pwa.ts`: chamado pelo anterior, cria o manifesto e o `sw.js` com a lista de arquivos do cache.
+- `src/service-worker/sw.js`: política de cache, descrita no [README](README.md#aplicativo-instalável-e-cache). Os
+  testes estão em `scripts/service-worker.test.ts`.
+- `src/app/layout/atualizacao.ts`: registra o service worker e avisa sobre a versão nova, sem recarregar sozinho.
 
 Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-adicionar-uma-ferramenta).
 
@@ -43,6 +48,7 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 
 - Não passe `--base-href` pela linha de comando: no Windows, o Git Bash altera o caminho. O valor está no
   `angular.json`.
+- Não renomeie nem deixe de publicar o `sw.js`: quem já visitou o site ficaria preso na versão antiga.
 - Não use script inline: a CSP de produção bloqueia.
 - Mantenha `spellcheck="false"` e `translate="no"` no `<html>`: corretor e tradutor podem enviar o texto à nuvem.
 

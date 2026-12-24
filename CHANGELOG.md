@@ -9,6 +9,35 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.2.0 (2026-12-24)
+
+O site pode ser instalado como aplicativo e funciona sem internet.
+
+### Adicionado
+
+- Instalação como aplicativo (PWA) pelo menu do navegador, com ícone e janela próprios.
+- Uso sem internet depois da primeira visita. O navegador guarda somente os arquivos do próprio site, nunca o que é
+  digitado.
+- Aviso de versão nova, com os botões Atualizar e Agora não. A página nunca recarrega sozinha, para não apagar o que
+  está digitado. Quem escolhe Agora não recebe a versão nova depois de fechar todas as abas do site.
+- Conferência de cada arquivo baixado: uma atualização incompleta ou corrompida é descartada, e a versão atual continua
+  funcionando.
+
+### Validação da versão anterior (1.1.0)
+
+Aprovada, sem falhas. A lista toda foi testada no site publicado, com o Chrome, em tela de computador e de celular.
+
+### A validar
+
+- [ ] O navegador oferece instalar o site, e o aplicativo instalado abre em janela própria, com o ícone certo.
+- [ ] Depois de uma visita, a página inicial e o Decodificador de JWT abrem sem internet, com os ícones.
+- [ ] Sem internet, um endereço que não existe mostra a página não encontrada.
+- [ ] A primeira visita não mostra aviso de versão nova.
+- [ ] Ao publicar a próxima versão, o aviso aparece, e o texto digitado continua na página até clicar em Atualizar.
+- [ ] Atualizar mostra a versão nova no rodapé, e Agora não esconde o aviso.
+- [ ] O aviso funciona por teclado, cabe na tela do celular e é legível nos temas claro e escuro.
+- [ ] O tema e as ferramentas fixadas antes da atualização continuam valendo.
+
 ## 1.1.0 (2026-12-24)
 
 O Decodificador de JWT passa a funcionar.

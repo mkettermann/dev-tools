@@ -31,6 +31,23 @@ header {
   min-height: 100dvh;
 }
 
+.atualizacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sys-space-xs) var(--sys-space-sm);
+}
+
+.atualizacao:has(p) {
+  padding: var(--sys-space-sm) var(--sys-space-md);
+  border-bottom: 1px solid var(--sys-outline);
+  background: var(--sys-primary-15);
+}
+
+.atualizacao p {
+  margin: 0;
+}
+
 .corpo {
   flex: 1;
   display: grid;

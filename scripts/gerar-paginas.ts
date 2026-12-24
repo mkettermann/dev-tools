@@ -1,16 +1,18 @@
 /**
- * Pós-build do GitHub Pages: insere a CSP e gera um HTML por ferramenta, além do 404.html.
+ * Pós-build do GitHub Pages: insere a CSP e gera um HTML por ferramenta, o 404.html, o manifesto e o
+ * service worker.
  * O Node executa este arquivo direto, removendo os tipos.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CATALOGO, SITE, tituloDaPagina } from '../src/app/catalogo.ts';
+import { gerarManifesto, gerarServiceWorker } from './gerar-pwa.ts';
 
 const PASTA = join(import.meta.dirname, '../dist/dev-tools/browser');
 
 const CSP =
   "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; " +
-  "img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'";
+  "img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'";
 
 interface Pagina {
   arquivo: string;
@@ -66,7 +68,7 @@ if (/<script(?![^>]*\ssrc=)|\son\w+=/i.test(original)) {
 const base = substituir(
   original,
   /<meta charset="utf-8"\s*\/?>/,
-  `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${CSP}">`,
+  `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${CSP}">\n  <link rel="manifest" href="manifest.webmanifest">`,
 );
 
 const paginas: Pagina[] = [
@@ -90,3 +92,6 @@ for (const pagina of paginas) {
   await writeFile(destino, montar(base, pagina));
   console.log(`Gerado: ${pagina.arquivo}`);
 }
+
+await gerarManifesto(PASTA);
+await gerarServiceWorker(PASTA);

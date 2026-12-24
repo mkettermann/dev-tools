@@ -17,6 +17,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
 - Em produção, uma Content Security Policy faz o próprio navegador bloquear `fetch`, XHR e WebSocket.
+- O service worker baixa e guarda no navegador somente os arquivos do próprio site, para ele abrir sem internet.
 - O `localStorage` guarda somente o tema (`dev-tools:tema`) e as ferramentas fixadas (`dev-tools:fixadas`).
 
 ## Desenvolvimento
@@ -30,8 +31,28 @@ npm test       # testes unitários, uma execução
 npm run build  # build de produção e páginas do GitHub Pages em dist/dev-tools/browser
 ```
 
-A CSP e as páginas por ferramenta são criadas por [scripts/gerar-paginas.ts](scripts/gerar-paginas.ts) no
-`npm run build`. Por isso, não existem no `npm start`.
+A CSP, as páginas por ferramenta, o manifesto e o service worker são criados por
+[scripts/gerar-paginas.ts](scripts/gerar-paginas.ts) no `npm run build`. Por isso, não existem no `npm start`.
+
+## Aplicativo instalável e cache
+
+O site é um PWA. O [service worker](src/service-worker/sw.js) segue esta política:
+
+| Situação | Comportamento |
+| --- | --- |
+| Arquivos e páginas da versão instalada | Cache primeiro; a rede só responde se o cache tiver sido apagado |
+| Endereço desconhecido | Rede primeiro; sem internet, mostra a página não encontrada |
+| Outros sites, outros métodos e arquivos fora da lista | O service worker não interfere nem guarda |
+
+- Cada versão tem o próprio cache (`dev-tools:app:<versão>-<hash>`), baixado por inteiro e conferido por SHA-256. Se um
+  arquivo falhar, a versão nova é descartada, e a atual continua valendo.
+- A versão nova só entra em uso quando a pessoa clica em Atualizar ou fecha todas as abas. Os caches antigos são
+  apagados nessa hora.
+- O navegador busca versão nova ao abrir o site e ao voltar para uma aba aberta, no máximo uma vez por hora.
+- A lista de arquivos é gerada por [scripts/gerar-pwa.ts](scripts/gerar-pwa.ts): uma ferramenta nova entra no cache
+  sem configuração.
+- O arquivo `sw.js` não pode mudar de endereço nem deixar de ser publicado: é por ele que quem já visitou o site
+  recebe as versões novas.
 
 ## Como adicionar uma ferramenta
 
