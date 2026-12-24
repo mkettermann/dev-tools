@@ -26,7 +26,7 @@ export const CATALOGO: readonly Ferramenta[] = [
   {
     slug: 'jwt',
     titulo: 'Decodificador de JWT',
-    descricao: 'Mostra o que há dentro de um token JWT e ajuda a conferir se é o token certo.',
+    descricao: 'Mostra o que há dentro de um token JWT e confere a validade e a assinatura.',
     icone: 'key',
     categoria: 'Infraestrutura',
     palavrasChave: [
@@ -38,6 +38,7 @@ export const CATALOGO: readonly Ferramenta[] = [
       'autenticação',
       'oauth',
       'decodificar',
+      'assinatura',
     ],
   },
 ];

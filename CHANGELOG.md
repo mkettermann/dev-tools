@@ -9,6 +9,38 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.1.0 (2026-12-24)
+
+O Decodificador de JWT passa a funcionar.
+
+### Adicionado
+
+- Campo para o token, que aceita o texto copiado com `Authorization:`, `Bearer`, aspas ou quebras de linha.
+- Conteúdo e cabeçalho do token em JSON indentado, com botão Copiar.
+- Resumo dos campos conhecidos (`iss`, `sub`, `aud`, `exp` e outros), com as datas no fuso do computador.
+- Aviso de token expirado, que ainda não vale, sem data de expiração ou com data ilegível.
+- Campo opcional para conferir a assinatura com o segredo, em texto ou Base64 (HS256, HS384 e HS512), ou com a chave
+  pública em PEM, JWK ou JWKS (RS, PS, ES e EdDSA).
+- Tokens criptografados (JWE) mostram só o cabeçalho.
+
+### Alterado
+
+- Cada iteração termina com o push, que já inicia a publicação. O fluxo está no `README.md` e no `AGENTS.md`.
+
+### Validação da versão anterior (1.0.0)
+
+Aprovada, sem falhas. A lista toda foi testada no site publicado, com o Chrome, em tela de computador e de celular.
+
+### A validar
+
+- [ ] Ao abrir o Decodificador de JWT, o foco já está no campo do token.
+- [ ] Colar um token mostra na hora a validade, o resumo, o conteúdo e o cabeçalho.
+- [ ] Um texto que não é um token mostra o motivo logo abaixo do campo.
+- [ ] A assinatura confere com o segredo ou a chave pública certos e não confere com os errados.
+- [ ] Copiar e Limpar funcionam com o mouse e com as teclas Enter e Espaço.
+- [ ] A página cabe na tela do celular e é legível nos temas claro e escuro.
+- [ ] Depois de recarregar a página, o token e a chave não aparecem mais.
+
 ## 1.0.0 (2026-12-24)
 
 Primeira versão válida do sistema.

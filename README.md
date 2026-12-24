@@ -11,7 +11,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 
 | Ferramenta | Endereço | Situação |
 | --- | --- | --- |
-| Decodificador de JWT | `/dev-tools/jwt` | Em construção |
+| Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 
 ## Privacidade
 
@@ -56,6 +56,7 @@ Cada iteração termina em uma versão nova, sempre na branch `master`:
 3. Suba a versão com `npm version <patch|minor|major> --no-git-tag-version`. O rodapé do site lê o `package.json`.
 4. Registre no changelog o que mudou, o resultado da validação e o que validar na próxima iteração.
 5. Rode `npm test` e `npm run build`, e só então faça o commit, com o changelog incluído.
+6. Faça o push da `master`, que inicia a publicação, e confira se o workflow passou.
 
 ## Publicação
 

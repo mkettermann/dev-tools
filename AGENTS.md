@@ -54,7 +54,10 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 3. Suba a versão a cada iteração com `npm version <patch|minor|major> --no-git-tag-version`.
 4. Registre no `CHANGELOG.md`, que é público, o que mudou, o resultado da validação anterior e uma nova lista
    "A validar".
-5. Teste localmente e termine com um commit que já inclua o changelog.
+5. Teste localmente e faça um commit que já inclua o changelog.
+6. Termine com o push da `master`, que inicia a publicação pelo GitHub Actions, e confira se o workflow passou.
+
+Se houver dúvida ou faltar contexto, pergunte no próprio chat, no início ou durante a execução.
 
 O nome do sistema é **DEV MK Tools**. `dev-tools` continua no repositório, na URL, no `package.json` e no prefixo do
 `localStorage`: não renomeie.
