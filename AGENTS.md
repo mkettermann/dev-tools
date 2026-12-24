@@ -1,0 +1,51 @@
+# dev-tools
+
+Site estático e público, em Angular, com pequenas ferramentas para desenvolvedores. Interface, documentação e commits
+em português do Brasil, com acentuação correta.
+
+## Regras inegociáveis
+
+1. **Nada do que o usuário digita sai do navegador.** Sem backend, analytics, CDN, fontes externas ou qualquer chamada
+   de rede em tempo de execução.
+2. **Nada do que o usuário digita é guardado**: nem em URL, título, `localStorage`, `sessionStorage`, IndexedDB,
+   cookie ou console. O `localStorage` só guarda o tema e as ferramentas fixadas, com o prefixo `dev-tools:`, e só é
+   acessado por `src/app/compartilhado/armazenamento.ts` (e lido por `public/tema-inicial.js`).
+3. **O repositório é público.** Nunca inclua tokens, credenciais, nomes de empresas, URLs internas ou dados pessoais,
+   nem em testes, exemplos ou commits. Use dados fictícios (`example.com`, `Fulano de Tal`).
+4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
+5. **URL publicada não muda.** Se um slug precisar mudar, o antigo continua redirecionando.
+
+## Arquitetura
+
+- `src/app/catalogo.ts`: fonte única do menu, da página inicial, dos títulos e das páginas geradas. Só dados, sem
+  importar Angular, porque o script de build o lê direto no Node.
+- `src/app/app.routes.ts`: uma rota lazy por ferramenta. Um teste garante que catálogo e rotas batem.
+- `src/app/layout/`: topo, menu, tema e página não encontrada.
+- `src/app/inicio/`: busca, cartões e ferramentas fixadas.
+- `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
+- `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
+  ferramenta não importa outra.
+- `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
+
+Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-adicionar-uma-ferramenta).
+
+## Interface
+
+- Use `@masterkeymaterial/ui`. O pacote não tem README: confira inputs e outputs em
+  `node_modules/@masterkeymaterial/ui/types/*.d.ts`. Só crie componente próprio se não houver equivalente, e avise.
+- Em `ui-button`, use `(click)`, e não `(clicked)`: na versão 5.5.0 o output não dispara com a tecla Espaço.
+- Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
+- Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar, erro em linguagem
+  clara junto do campo e aviso de privacidade.
+- Tudo funciona por teclado, com foco visível, e cor nunca é a única informação.
+
+## Cuidados com o build
+
+- Não passe `--base-href` pela linha de comando: no Windows, o Git Bash altera o caminho. O valor está no
+  `angular.json`.
+- Não use script inline: a CSP de produção bloqueia.
+- Mantenha `spellcheck="false"` e `translate="no"` no `<html>`: corretor e tradutor podem enviar o texto à nuvem.
+
+## Verificação
+
+Antes de concluir uma mudança, rode `npm test` e `npm run build`.
