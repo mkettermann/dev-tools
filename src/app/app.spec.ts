@@ -15,6 +15,14 @@ describe('App', () => {
     expect(link?.textContent).toContain('Decodificador de JWT');
   });
 
+  it('mostra o ícone do sistema à esquerda do nome no topo', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const marca = (fixture.nativeElement as HTMLElement).querySelector('header .marca');
+    expect(marca?.firstElementChild?.getAttribute('src')).toBe('favicon.svg');
+    expect(marca?.textContent?.trim()).toBe('DEV MK Tools');
+  });
+
   it('mostra a versão do package.json e o link do changelog no rodapé', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

@@ -7,6 +7,9 @@ header {
 }
 
 .marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sys-space-xs);
   color: inherit;
   font: var(--sys-text-title);
   text-decoration: none;

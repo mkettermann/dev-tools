@@ -1,21 +1,15 @@
 import { Component, computed, input } from '@angular/core';
-import { UiIcon } from '@masterkeymaterial/ui';
 import { ferramentaPorSlug } from '../catalogo';
 
-/** Moldura comum das páginas de ferramenta: título, descrição e aviso de privacidade. */
+/** Moldura comum das páginas de ferramenta: título e descrição. */
 @Component({
   selector: 'app-pagina-ferramenta',
-  imports: [UiIcon],
   template: `
     <header>
       <h1>{{ ferramenta().titulo }}</h1>
       <p>{{ ferramenta().descricao }}</p>
     </header>
     <ng-content />
-    <p class="privacidade">
-      <ui-icon name="shield-lock" />
-      Processado no seu navegador. Nada é enviado nem salvo.
-    </p>
   `,
   styles: `
     :host {
@@ -30,12 +24,6 @@ import { ferramentaPorSlug } from '../catalogo';
     }
     p {
       margin: 0;
-    }
-    .privacidade {
-      display: flex;
-      align-items: center;
-      gap: var(--sys-space-xs);
-      font: var(--sys-text-caption);
     }
   `,
 })

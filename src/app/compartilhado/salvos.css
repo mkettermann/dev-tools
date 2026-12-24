@@ -1,0 +1,78 @@
+:host {
+  display: contents;
+}
+
+p {
+  margin: 0;
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sys-space-xs);
+  padding: var(--sys-space-xs);
+}
+
+label {
+  font: var(--sys-text-label);
+}
+
+input {
+  width: 100%;
+  min-height: var(--sys-control-height-md);
+  padding: var(--sys-space-xs) var(--sys-space-sm);
+  border: 1px solid var(--sys-on-surface-variant);
+  border-radius: var(--sys-radius-md);
+  background: var(--sys-surface);
+  color: var(--sys-on-surface);
+  font-size: var(--sys-font-size-md);
+}
+
+.dica {
+  font: var(--sys-text-caption);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sys-space-xs);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sys-space-xs);
+}
+
+ul {
+  display: grid;
+  gap: var(--sys-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--sys-space-sm);
+  width: 100%;
+  min-height: var(--sys-control-height-md);
+  padding: var(--sys-space-xs) var(--sys-space-sm);
+  border: 1px solid var(--sys-outline);
+  border-radius: var(--sys-radius-md);
+  background: var(--sys-surface);
+  color: var(--sys-on-surface);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--sys-primary-15);
+}

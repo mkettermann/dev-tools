@@ -9,6 +9,41 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.3.0 (2026-12-24)
+
+O Decodificador de JWT salva e carrega o que foi preenchido.
+
+### Adicionado
+
+- Botão Salvar, que pede um nome e guarda o token, o segredo ou a chave e a opção de Base64 no banco do navegador, sem
+  criptografia. Os resultados não são salvos. Salvar com um nome que já existe substitui o item, com aviso antes.
+- Botão Carregar, disponível quando há itens salvos. Escolher um item da lista substitui os campos atuais.
+- Lixeira na lista de itens salvos, que exclui, depois de confirmar, tudo o que foi salvo nesta ferramenta.
+- Ícone do sistema à esquerda do nome, no topo.
+
+### Alterado
+
+- O site não afirma mais que nada é enviado ou salvo. O que é digitado continua sem sair do navegador nesta versão, mas
+  há comunicações com API previstas.
+
+### Validação da versão anterior (1.2.0)
+
+Sem falhas no site publicado, com o Chrome: instalação sem impedimentos, uso sem internet, primeira visita sem aviso e
+tema mantido. O aviso de versão nova só aparece com a publicação desta versão, e por isso continua na lista abaixo. A
+instalação pelo menu do navegador também continua, porque depende de teste manual.
+
+### A validar
+
+- [ ] Salvar só fica disponível com algum campo preenchido, e Carregar só com algum item salvo.
+- [ ] Salvar, recarregar a página e carregar o item traz de volta o token, o segredo e a opção de Base64.
+- [ ] Salvar com um nome que já existe avisa e substitui o item.
+- [ ] A lixeira pede confirmação e exclui tudo o que foi salvo na ferramenta.
+- [ ] Os modais funcionam com o teclado, fecham com Esc e cabem na tela do celular, nos temas claro e escuro.
+- [ ] O ícone aparece à esquerda do nome no topo, no computador e no celular.
+- [ ] A frase sobre nada ser enviado ou salvo não aparece mais.
+- [ ] Da 1.2.0 para a 1.3.0, o aviso de versão nova aparece, e o texto digitado continua até clicar em Atualizar.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.2.0 (2026-12-24)
 
 O site pode ser instalado como aplicativo e funciona sem internet.

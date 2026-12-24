@@ -106,6 +106,8 @@ dd {
   white-space: nowrap;
 }
 
-.limpar {
-  width: fit-content;
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sys-space-xs);
 }

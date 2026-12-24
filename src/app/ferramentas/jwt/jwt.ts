@@ -11,7 +11,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { UiButton, UiCheckBox, UiIcon } from '@masterkeymaterial/ui';
+import { DadosSalvos } from '../../compartilhado/banco';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
+import { Salvos } from '../../compartilhado/salvos';
 import {
   avaliarValidade,
   conferirAssinatura,
@@ -31,7 +33,7 @@ const ICONES: Readonly<Record<Tom, string>> = {
 
 @Component({
   selector: 'app-jwt',
-  imports: [NgTemplateOutlet, PaginaFerramenta, UiButton, UiCheckBox, UiIcon],
+  imports: [NgTemplateOutlet, PaginaFerramenta, Salvos, UiButton, UiCheckBox, UiIcon],
   templateUrl: './jwt.html',
   styleUrl: './jwt.css',
 })
@@ -42,6 +44,13 @@ export class Jwt {
   /** Título da parte copiada há pouco. */
   protected readonly copiado = signal('');
   protected readonly avisoDeCopia = signal('');
+
+  /** O que o botão Salvar guarda: só os campos de entrada. */
+  protected readonly dados = computed<DadosSalvos | null>(() =>
+    this.token() || this.chave()
+      ? { token: this.token(), chave: this.chave(), segredoEmBase64: this.segredoEmBase64() }
+      : null,
+  );
 
   private readonly campoToken = viewChild.required<ElementRef<HTMLTextAreaElement>>('campoToken');
   private readonly agora = signal(Date.now());
@@ -119,9 +128,14 @@ export class Jwt {
   }
 
   protected limpar(): void {
-    this.token.set('');
-    this.chave.set('');
-    this.segredoEmBase64.set(false);
+    this.carregar({});
+  }
+
+  /** Substitui todos os campos. Um campo ausente nos dados salvos volta ao valor inicial. */
+  protected carregar({ token, chave, segredoEmBase64 }: DadosSalvos): void {
+    this.token.set(String(token ?? ''));
+    this.chave.set(String(chave ?? ''));
+    this.segredoEmBase64.set(segredoEmBase64 === true);
     this.copiado.set('');
     this.avisoDeCopia.set('');
     this.campoToken().nativeElement.focus();

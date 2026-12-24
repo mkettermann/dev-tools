@@ -32,6 +32,11 @@ textarea {
   font-family: inherit;
 }
 
+/* Sem isso, o `ui-modal-box` encolhe até o conteúdo e fica fora do centro. */
+ui-modal-box {
+  width: 100%;
+}
+
 /* Fechado, o painel do `ui-drawer` fica fora da tela, mas a sombra dele aparece na borda. */
 ui-drawer:not(.aberto) .drawer-panel {
   box-shadow: none;

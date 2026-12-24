@@ -12,7 +12,10 @@
         ariaLabel="Abrir menu"
         (click)="abrirMenu()"
       />
-      <a slot="inicio" class="marca" routerLink="/">{{ site.nome }}</a>
+      <a slot="inicio" class="marca" routerLink="/">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        {{ site.nome }}
+      </a>
       <ui-button
         slot="fim"
         tipo="icon"

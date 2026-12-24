@@ -6,7 +6,7 @@ import { CATALOGO, SITE } from '../src/app/catalogo.ts';
 
 const RAIZ = join(import.meta.dirname, '..');
 
-/** O `ui-icon` usa o Bootstrap Icons. As fontes do Font Awesome só vêm junto com o CSS da biblioteca. */
+/** O site só usa ícones do Bootstrap Icons (`bi`). As fontes do Font Awesome (`fa`) vêm junto com o CSS da biblioteca. */
 const FORA_DO_CACHE = /^media\/fa-/;
 
 /** Os caminhos são relativos ao manifesto, que fica na raiz do site. */

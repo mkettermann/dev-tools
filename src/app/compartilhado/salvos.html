@@ -1,0 +1,93 @@
+<ui-button tipo="outlined" iconeNome="floppy" [disabled]="!dados()" (click)="abrirSalvar()">
+  Salvar
+</ui-button>
+<ui-button
+  tipo="outlined"
+  iconeNome="folder2-open"
+  [disabled]="!itens().length"
+  (click)="itens().length && abrirCarregar()"
+>
+  Carregar
+</ui-button>
+
+<!-- Faz a tecla Esc fechar os modais. -->
+<ui-modal-outlet />
+
+<ng-template #modalSalvar>
+  <div class="conteudo">
+    <label for="salvos-nome">Nome</label>
+    <input
+      #campoNome
+      cdkFocusInitial
+      id="salvos-nome"
+      type="text"
+      maxlength="100"
+      autocomplete="off"
+      aria-describedby="salvos-situacao salvos-dica"
+      [attr.aria-invalid]="erro() ? true : null"
+      [value]="nome()"
+      (input)="nome.set(campoNome.value); erro.set('')"
+      (keydown.enter)="salvar()"
+    />
+    <p id="salvos-situacao" aria-live="polite">
+      @if (erro()) {
+        {{ erro() }}
+      } @else if (substitui()) {
+        Já existe um item com este nome. Ele será substituído.
+      }
+    </p>
+    <p id="salvos-dica" class="dica">
+      Os campos preenchidos, inclusive chaves e segredos, ficam neste navegador, sem criptografia.
+    </p>
+    <div class="botoes">
+      <ui-button tipo="nofill" (click)="fechar()">Cancelar</ui-button>
+      <ui-button iconeNome="floppy" (click)="salvar()">
+        {{ substitui() ? 'Substituir' : 'Salvar' }}
+      </ui-button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #modalCarregar>
+  <div class="conteudo">
+    @if (confirmandoExclusao()) {
+      <p role="alert">
+        Excluir tudo o que está salvo nesta ferramenta ({{ itens().length }})? Não é possível
+        desfazer.
+      </p>
+      <p aria-live="polite">{{ erro() }}</p>
+      <div class="botoes">
+        <ui-button #cancelarExclusao tipo="nofill" (click)="confirmandoExclusao.set(false)">
+          Cancelar
+        </ui-button>
+        <ui-button tema="error" iconeNome="trash" (click)="excluirTudo()">Excluir tudo</ui-button>
+      </div>
+    } @else {
+      <div class="topo">
+        <p class="dica">Carregar substitui os campos atuais.</p>
+        <ui-button
+          tipo="icon"
+          iconeNome="trash"
+          ariaLabel="Excluir tudo o que está salvo nesta ferramenta"
+          title="Excluir tudo"
+          (click)="confirmandoExclusao.set(true)"
+        />
+      </div>
+      <ul>
+        @for (item of itens(); track item.nome) {
+          <li>
+            <button
+              type="button"
+              class="item"
+              [attr.cdkFocusInitial]="$first ? '' : null"
+              (click)="escolher(item)"
+            >
+              <span>{{ item.nome }}</span>
+              <span class="dica">{{ item.salvoEm | date: 'dd/MM/yyyy HH:mm' }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</ng-template>

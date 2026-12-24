@@ -52,13 +52,9 @@
     </div>
   </div>
 
-  <div class="limpar">
-    <ui-button
-      tipo="outlined"
-      iconeNome="x-lg"
-      [disabled]="!token() && !chave()"
-      (click)="limpar()"
-    >
+  <div class="acoes">
+    <app-salvos ferramenta="jwt" [dados]="dados()" (carregar)="carregar($event)" />
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!dados()" (click)="limpar()">
       Limpar
     </ui-button>
   </div>

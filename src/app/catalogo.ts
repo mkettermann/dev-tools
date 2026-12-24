@@ -18,8 +18,7 @@ export const SITE = {
   nome: 'DEV MK Tools',
   url: 'https://mkettermann.github.io/dev-tools/',
   changelog: 'https://github.com/mkettermann/dev-tools/blob/master/CHANGELOG.md',
-  descricao:
-    'Pequenas ferramentas para desenvolvedores que rodam só no navegador: nada do que você digita é enviado ou salvo.',
+  descricao: 'Pequenas ferramentas para desenvolvedores, direto no navegador.',
 } as const;
 
 export const CATALOGO: readonly Ferramenta[] = [

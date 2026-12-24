@@ -5,12 +5,14 @@ em português do Brasil, com acentuação correta.
 
 ## Regras inegociáveis
 
-1. **Nada do que o usuário digita sai do navegador.** Sem backend, analytics, CDN, fontes externas ou qualquer chamada
-   de rede em tempo de execução. A única exceção é o service worker, que baixa os arquivos do próprio site.
-2. **Nada do que o usuário digita é guardado**: nem em URL, título, `localStorage`, `sessionStorage`, IndexedDB,
-   cookie ou console. O `localStorage` só guarda o tema e as ferramentas fixadas, com o prefixo `dev-tools:`, e só é
-   acessado por `src/app/compartilhado/armazenamento.ts` (e lido por `public/tema-inicial.js`). O Cache Storage só
-   guarda os arquivos publicados do site, com o prefixo `dev-tools:app:`, e só é acessado pelo service worker.
+1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje só o service
+   worker usa a rede, para baixar os arquivos do próprio site. Comunicações com API estão previstas: cada uma libera na
+   CSP apenas o endereço de que precisa.
+2. **O que a pessoa digita só é guardado no IndexedDB**, e só por `src/app/compartilhado/banco.ts`. Nunca vai para
+   URL, título, `localStorage`, `sessionStorage`, cookie ou console. O `localStorage` só guarda o tema e as
+   ferramentas fixadas, com o prefixo `dev-tools:`, e só é acessado por `src/app/compartilhado/armazenamento.ts` (e
+   lido por `public/tema-inicial.js`). O Cache Storage só guarda os arquivos publicados do site, com o prefixo
+   `dev-tools:app:`, e só é acessado pelo service worker.
 3. **O repositório é público.** Nunca inclua tokens, credenciais, nomes de empresas, URLs internas ou dados pessoais,
    nem em testes, exemplos ou commits. Use dados fictícios (`example.com`, `Fulano de Tal`).
 4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
@@ -24,6 +26,8 @@ em português do Brasil, com acentuação correta.
 - `src/app/layout/`: topo, menu, tema e página não encontrada.
 - `src/app/inicio/`: busca, cartões e ferramentas fixadas.
 - `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
+- `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
+  nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
@@ -39,9 +43,11 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 - Use `@masterkeymaterial/ui`. O pacote não tem README: confira inputs e outputs em
   `node_modules/@masterkeymaterial/ui/types/*.d.ts`. Só crie componente próprio se não houver equivalente, e avise.
 - Em `ui-button`, use `(click)`, e não `(clicked)`: na versão 5.5.0 o output não dispara com a tecla Espaço.
+- O X e as `acoes` do `UiModalService` têm o mesmo defeito: ponha os botões no conteúdo do modal.
+- Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.
 - Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
-- Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar, erro em linguagem
-  clara junto do campo e aviso de privacidade.
+- Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar e erro em
+  linguagem clara junto do campo.
 - Tudo funciona por teclado, com foco visível, e cor nunca é a única informação.
 
 ## Cuidados com o build

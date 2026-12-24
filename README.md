@@ -1,7 +1,6 @@
 # DEV MK Tools
 
-Pequenas ferramentas para desenvolvedores, uma por página, que rodam só no navegador. Nada do que você digita é
-enviado ou salvo.
+Pequenas ferramentas para desenvolvedores, uma por página, direto no navegador.
 
 Endereço do site: <https://mkettermann.github.io/dev-tools/>
 
@@ -13,8 +12,10 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 
-## Privacidade
+## Dados e rede
 
+- O botão Salvar das ferramentas grava os campos de entrada no banco do navegador (IndexedDB `dev-tools`), sem
+  criptografia. Eles só aparecem no mesmo navegador e somem se os dados do site forem apagados.
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
 - Em produção, uma Content Security Policy faz o próprio navegador bloquear `fetch`, XHR e WebSocket.
 - O service worker baixa e guarda no navegador somente os arquivos do próprio site, para ele abrir sem internet.
@@ -60,6 +61,7 @@ O site é um PWA. O [service worker](src/service-worker/sw.js) segue esta polít
    - `<slug>.logica.ts`: funções puras, sem Angular;
    - `<slug>.logica.spec.ts`: testes da lógica, só com dados fictícios;
    - `<slug>.ts`: o componente, só com a interface, dentro de `<app-pagina-ferramenta slug="<slug>">`.
+   Para salvar e carregar os campos, use `<app-salvos>`, como no Decodificador de JWT.
 2. Adicione um item em [src/app/catalogo.ts](src/app/catalogo.ts). Menu, página inicial, título e HTML do GitHub
    Pages saem dele.
 3. Adicione uma linha em `rotasDeFerramentas`, em [src/app/app.routes.ts](src/app/app.routes.ts).
@@ -86,7 +88,8 @@ GitHub Pages. Se um teste falhar, nada é publicado.
 
 ## Ideias
 
-Nenhuma por enquanto.
+- Comunicação com API.
+- Consultas recentes e favoritos, no banco do navegador.
 
 ## Licença
 
