@@ -1,0 +1,86 @@
+<app-pagina-ferramenta slug="mapa-mundi">
+  <div class="controles">
+    <ui-select
+      #seletor
+      ariaLabel="País"
+      textEmpty="Escolha um país"
+      [options]="opcoes"
+      [value]="codigo()"
+      (valueChange)="escolher($event)"
+    />
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!codigo()" (click)="limpar()">
+      Limpar
+    </ui-button>
+  </div>
+
+  <div class="colunas">
+    <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
+    <svg
+      viewBox="0 0 900 441"
+      role="img"
+      aria-label="Mapa-múndi. Pelo teclado, use a lista de países."
+    >
+      @for (forma of formas; track forma.codigo) {
+        <path
+          [attr.d]="forma.desenho"
+          [attr.data-code]="forma.codigo"
+          [class.escolhido]="forma.codigo === codigo()"
+          (click)="escolher(forma.codigo)"
+        >
+          <title>{{ forma.nome }}</title>
+        </path>
+      }
+      <!-- Repetido por cima, para os vizinhos não cobrirem o contorno. -->
+      @if (escolhida(); as forma) {
+        <path class="contorno" [attr.d]="forma.desenho" />
+      }
+    </svg>
+
+    <ui-card [elevacao]="1">
+      @if (!codigo()) {
+        <ui-empty-state
+          iconeNome="globe-americas"
+          titulo="Nenhum país escolhido"
+          descricao="Clique em um país no mapa ou escolha na lista."
+        />
+      } @else {
+        <h2>{{ nome() }}</h2>
+        @if (consulta.error(); as erro) {
+          <div class="aviso" role="alert">
+            <ui-icon name="x-circle" />
+            <p>{{ erro.message }}</p>
+          </div>
+          <ui-button iconeNome="arrow-clockwise" (click)="consulta.reload()">
+            Tentar de novo
+          </ui-button>
+        } @else if (consulta.isLoading() || valores()) {
+          <dl [attr.aria-busy]="consulta.isLoading()">
+            @for (rotulo of rotulos; track rotulo) {
+              <div>
+                <dt>{{ rotulo }}</dt>
+                <dd>
+                  @if (valores(); as valores) {
+                    {{ valores[rotulo] }}
+                  } @else {
+                    <ui-skeleton [linhas]="1" largura="70%" />
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+          <ui-button
+            tipo="outlined"
+            iconeNome="clipboard"
+            [disabled]="!valores()"
+            (click)="copiar()"
+          >
+            Copiar
+          </ui-button>
+        } @else {
+          <p role="alert">A API não tem dados deste lugar.</p>
+        }
+      }
+    </ui-card>
+  </div>
+  <p class="so-leitor" role="status">{{ situacao() }}</p>
+</app-pagina-ferramenta>

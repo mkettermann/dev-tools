@@ -9,6 +9,39 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.4.0 (2026-12-24)
+
+Nova ferramenta: Mapa-múndi, a primeira que consulta uma API.
+
+### Adicionado
+
+- Mapa-múndi: clicar em um país mostra, ao lado, continente, população, área, idiomas, códigos de localidade, DDI e os
+  códigos ISO, Siscomex e SPED. Enquanto a API não responde, um placeholder ocupa o lugar de cada dado.
+- Lista de países com busca, que faz o mesmo que o clique e funciona pelo teclado.
+- Botões Copiar e Limpar, e aviso em linguagem clara, com Tentar de novo, quando a consulta falha.
+
+### Alterado
+
+- O site agora se conecta à API MasterKey, somente no Mapa-múndi e somente quando um país é escolhido. A consulta envia o
+  código do país e o endereço do site. O navegador continua bloqueando qualquer outro endereço.
+
+### Validação da versão anterior (1.3.0)
+
+Sem falhas no site publicado, com o Chrome: salvar, substituir, carregar e excluir, modais pelo teclado, no celular e nos
+dois temas, ícone no topo e frase antiga removida. O aviso de versão nova só aparece com a publicação desta versão, e a
+instalação pelo menu do navegador depende de teste manual: os dois continuam na lista abaixo.
+
+### A validar
+
+- [ ] Clicar em um país mostra o placeholder e depois os dados.
+- [ ] A lista encontra países sem acento e funciona só com o teclado.
+- [ ] Clicar em dois países seguidos mostra os dados do último.
+- [ ] Kosovo, que a API não tem, mostra um aviso.
+- [ ] Sem internet, a página abre, e a consulta mostra um erro com Tentar de novo.
+- [ ] O mapa é legível nos temas claro e escuro, e a página cabe na tela do celular.
+- [ ] Da 1.3.0 para a 1.4.0, o aviso de versão nova aparece, e o texto digitado continua até clicar em Atualizar.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.3.0 (2026-12-24)
 
 O Decodificador de JWT salva e carrega o que foi preenchido.

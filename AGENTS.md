@@ -5,9 +5,9 @@ em português do Brasil, com acentuação correta.
 
 ## Regras inegociáveis
 
-1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje só o service
-   worker usa a rede, para baixar os arquivos do próprio site. Comunicações com API estão previstas: cada uma libera na
-   CSP apenas o endereço de que precisa.
+1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje usam a
+   rede o service worker, para baixar os arquivos do próprio site, e o Mapa-múndi, que consulta a API MasterKey. Cada API
+   nova libera na CSP apenas o endereço de que precisa.
 2. **O que a pessoa digita só é guardado no IndexedDB**, e só por `src/app/compartilhado/banco.ts`. Nunca vai para
    URL, título, `localStorage`, `sessionStorage`, cookie ou console. O `localStorage` só guarda o tema e as
    ferramentas fixadas, com o prefixo `dev-tools:`, e só é acessado por `src/app/compartilhado/armazenamento.ts` (e
@@ -16,7 +16,10 @@ em português do Brasil, com acentuação correta.
 3. **O repositório é público.** Nunca inclua tokens, credenciais, nomes de empresas, URLs internas ou dados pessoais,
    nem em testes, exemplos ou commits. Use dados fictícios (`example.com`, `Fulano de Tal`).
 4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
-5. **URL publicada não muda.** Se um slug precisar mudar, o antigo continua redirecionando.
+5. **A chave da API vem da variável `MASTERKEY`** (`.env` local ou Secret do GitHub Actions) e entra no build por
+   `scripts/ng.ts`. Ela fica legível no site publicado: só pode ter o escopo `geografico.ler`. Nunca a exiba em saída de
+   comando.
+6. **URL publicada não muda.** Se um slug precisar mudar, o antigo continua redirecionando.
 
 ## Arquitetura
 
@@ -30,6 +33,7 @@ em português do Brasil, com acentuação correta.
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
+- `scripts/ng.ts`: executa o Angular CLI com a chave da API. É o que `npm start` e `npm run build` usam.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
 - `scripts/gerar-pwa.ts`: chamado pelo anterior, cria o manifesto e o `sw.js` com a lista de arquivos do cache.
 - `src/service-worker/sw.js`: política de cache, descrita no [README](README.md#aplicativo-instalável-e-cache). Os
@@ -42,6 +46,9 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 
 - Use `@masterkeymaterial/ui`. O pacote não tem README: confira inputs e outputs em
   `node_modules/@masterkeymaterial/ui/types/*.d.ts`. Só crie componente próprio se não houver equivalente, e avise.
+- Sempre que faltar um componente na biblioteca, ou houver uma sugestão para ela, registre em
+  [SUGESTOES-UI.md](SUGESTOES-UI.md), com a explicação completa: problema, onde fez falta, entradas, saídas, aparência,
+  acessibilidade, exemplo e critério de pronto.
 - Em `ui-button`, use `(click)`, e não `(clicked)`: na versão 5.5.0 o output não dispara com a tecla Espaço.
 - O X e as `acoes` do `UiModalService` têm o mesmo defeito: ponha os botões no conteúdo do modal.
 - Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.

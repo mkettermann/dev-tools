@@ -21,6 +21,9 @@ export const SITE = {
   descricao: 'Pequenas ferramentas para desenvolvedores, direto no navegador.',
 } as const;
 
+/** Única API externa. A CSP do build libera conexões só para este endereço. */
+export const API_MASTERKEY = 'https://www.mk.app.br';
+
 export const CATALOGO: readonly Ferramenta[] = [
   {
     slug: 'jwt',
@@ -38,6 +41,23 @@ export const CATALOGO: readonly Ferramenta[] = [
       'oauth',
       'decodificar',
       'assinatura',
+    ],
+  },
+  {
+    slug: 'mapa-mundi',
+    titulo: 'Mapa-múndi',
+    descricao: 'Mostra população, área, idiomas, DDI e códigos do país escolhido no mapa.',
+    icone: 'globe-americas',
+    categoria: 'Consultas',
+    palavrasChave: [
+      'país',
+      'mundo',
+      'geografia',
+      'iso 3166',
+      'ddi',
+      'locale',
+      'idioma',
+      'siscomex',
     ],
   },
 ];

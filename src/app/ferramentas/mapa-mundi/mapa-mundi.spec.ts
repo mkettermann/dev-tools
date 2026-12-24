@@ -1,0 +1,42 @@
+import { TestBed } from '@angular/core/testing';
+import { MapaMundi } from './mapa-mundi';
+
+/** Nos testes, `MASTERKEY_CHAVE` é vazia: a consulta falha sem chamar a rede. */
+describe('MapaMundi', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('começa com o foco na lista e sem país escolhido', async () => {
+    const fixture = TestBed.createComponent(MapaMundi);
+    document.body.append(fixture.nativeElement);
+    await fixture.whenStable();
+    const elemento = fixture.nativeElement as HTMLElement;
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('País');
+    expect(elemento.querySelectorAll('svg path')).toHaveLength(175);
+    expect(elemento.textContent).toContain('Nenhum país escolhido');
+  });
+
+  it('mostra o placeholder ao clicar, depois o erro, e limpa', async () => {
+    const rede = vi.spyOn(globalThis, 'fetch');
+    const fixture = TestBed.createComponent(MapaMundi);
+    await fixture.whenStable();
+    const elemento = fixture.nativeElement as HTMLElement;
+
+    elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
+    fixture.detectChanges();
+    expect(elemento.querySelector('h2')?.textContent).toBe('Brasil');
+    expect(elemento.querySelectorAll('ui-skeleton')).toHaveLength(11);
+
+    await fixture.whenStable();
+    expect(elemento.querySelector('ui-skeleton')).toBeNull();
+    expect(elemento.querySelector('[role=alert]')?.textContent).toContain('não foi configurada');
+    expect(rede).not.toHaveBeenCalled();
+    expect(elemento.querySelector('.escolhido')?.getAttribute('data-code')).toBe('BR');
+
+    [...elemento.querySelectorAll('button')]
+      .find(({ textContent }) => textContent?.includes('Limpar'))!
+      .click();
+    await fixture.whenStable();
+    expect(elemento.querySelector('.escolhido')).toBeNull();
+    expect(elemento.textContent).toContain('Nenhum país escolhido');
+  });
+});

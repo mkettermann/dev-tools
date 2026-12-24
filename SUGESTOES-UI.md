@@ -1,0 +1,98 @@
+# Sugestões para a `@masterkeymaterial/ui`
+
+Componentes que faltaram e melhorias percebidas ao usar a biblioteca neste projeto, para quem a mantém. Versão
+avaliada: 5.5.0. Quando uma sugestão for atendida, registre a versão da biblioteca e troque a solução local.
+
+| Sugestão | Tipo | Situação |
+| --- | --- | --- |
+| [`ui-mapa`](#ui-mapa) | Componente novo | Aberta |
+| [`ui-lista-descricao`](#ui-lista-descricao) | Componente novo | Aberta |
+| [Tecla Espaço](#tecla-espaço-em-ui-button-ui-copiar-e-ui-select) | Correção | Aberta |
+
+## `ui-mapa`
+
+**Problema.** Não há componente para mostrar um mapa com regiões clicáveis. O `ui-chart` não cobre mapas.
+
+**Onde fez falta.** Ferramenta Mapa-múndi. A solução local é um SVG em
+[src/app/ferramentas/mapa-mundi](src/app/ferramentas/mapa-mundi/), com um `ui-select` ao lado para uso pelo teclado.
+
+**O que faz.** Desenha regiões a partir dos caminhos recebidos, destaca a região sob o ponteiro e a escolhida, e avisa
+qual foi escolhida. O desenho vem de quem usa: a biblioteca não precisa embutir mapas nem saber de países, e o mesmo
+componente serve para estados, plantas de loja ou assentos.
+
+| Entrada | Tipo | Padrão | Uso |
+| --- | --- | --- | --- |
+| `regioes` | `{ codigo: string; nome: string; desenho: string; tema?: ITiposTema; disabled?: boolean }[]` | obrigatória | `desenho` é o atributo `d` do `<path>` |
+| `viewBox` | `string` | obrigatória | Área do desenho |
+| `ariaLabel` | `string` | obrigatória | Nome do mapa para leitores de tela |
+| `value` | `model<string \| undefined>` | `undefined` | Código da região escolhida |
+| `valores` | `Record<string, number>` | nenhum | Colore as regiões por intensidade, com `--sys-chart-seq-*` |
+| `zoom` | `boolean` | `false` | Botões de aproximar, afastar e voltar ao início, roda do mouse e gesto de pinça |
+| `loading` | `boolean` | `false` | Mostra um `ui-skeleton` no formato do mapa |
+
+| Saída | Tipo | Quando |
+| --- | --- | --- |
+| `valueChange` | `string \| undefined` | A região escolhida mudou |
+| `regiaoFocada` | `string \| undefined` | O ponteiro ou o foco entrou em uma região ou saiu dela |
+
+**Aparência.** Só tokens `--sys-*`, para acompanhar os temas claro e escuro. A região escolhida tem cor e contorno, para
+a cor não ser a única informação. O contorno é desenhado por cima, senão as regiões vizinhas o cobrem, e usa
+`vector-effect: non-scaling-stroke`, para não engrossar com o zoom.
+
+**Acessibilidade.** O mapa é uma única parada do Tab. As setas vão para a região mais próxima naquela direção, digitar
+vai para a região pelo nome, e Enter ou Espaço escolhe. O nome aparece em uma dica visual, também ao focar, e é lido pelo
+leitor de tela. Regiões pequenas precisam de uma área de toque maior que o desenho.
+
+**Exemplo.**
+
+```html
+<ui-mapa ariaLabel="Mapa-múndi" viewBox="0 0 900 441" [regioes]="paises" [(value)]="codigo" zoom />
+```
+
+**Pronto quando.** Escolher funciona por mouse, toque e teclado; 200 regiões não travam a página; o contraste entre
+regiões e fundo é de pelo menos 3:1 nos dois temas; e sem `regioes` aparece um `ui-empty-state`.
+
+## `ui-lista-descricao`
+
+**Problema.** Não há componente para mostrar pares de rótulo e valor, comuns em telas de detalhe. O `ui-table` serve para
+várias linhas com as mesmas colunas, não para os campos de um único registro.
+
+**Onde fez falta.** Resumo do Decodificador de JWT e coluna de dados do Mapa-múndi, cada um com o próprio `<dl>` e o
+próprio CSS.
+
+**O que faz.** Mostra os pares em um `<dl>` semântico. Durante o carregamento, os rótulos continuam na tela, e cada valor
+vira um `ui-skeleton` da mesma altura, para o conteúdo não pular quando chegar.
+
+| Entrada | Tipo | Padrão | Uso |
+| --- | --- | --- | --- |
+| `itens` | `{ rotulo: string; valor?: string \| number \| null; copiavel?: boolean }[]` | obrigatória | Pares, na ordem da tela |
+| `disposicao` | `'empilhada' \| 'lado-a-lado'` | `'empilhada'` | `lado-a-lado` volta a empilhar se faltar largura |
+| `loading` | `boolean` | `false` | Troca os valores por `ui-skeleton` e marca `aria-busy` |
+| `textoVazio` | `string` | `'Não informado'` | Usado quando `valor` é nulo ou vazio |
+| `divisoria` | `boolean` | `true` | Linha entre os pares |
+
+Um template opcional, `#valorTemplate`, recebe o item, para valores com link, `ui-tag` ou ícone. Com `copiavel`, o valor
+ganha um `ui-copiar`.
+
+**Exemplo.**
+
+```html
+<ui-lista-descricao [itens]="campos()" [loading]="consulta.isLoading()" />
+```
+
+**Pronto quando.** Valores longos quebram a linha sem criar rolagem lateral, zero é mostrado como valor, e não como
+vazio, e a altura não muda entre o carregamento e o resultado de uma linha.
+
+## Tecla Espaço em `ui-button`, `ui-copiar` e `ui-select`
+
+**Problema.** Um botão deve responder a Enter e a Espaço.
+
+- `ui-button`: a saída `clicked` não dispara com Espaço. O `(click)` nativo funciona, e é o que usamos.
+- `ui-copiar`: usa `(clicked)` por dentro e herda o defeito. Por isso, usamos `ui-button` com código próprio.
+- `ui-select`: abre com Enter e com as setas, mas o template não trata Espaço, esperado em um `role="combobox"` somente
+  leitura.
+
+**Sugestão.** Emitir `clicked` a partir do `click` nativo, que o navegador já dispara para as duas teclas, e tratar
+Espaço no `ui-select`, sem rolar a página.
+
+**Pronto quando.** Testes de teclado cobrem Enter e Espaço nos três componentes.

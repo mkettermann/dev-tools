@@ -41,3 +41,8 @@ ui-modal-box {
 ui-drawer:not(.aberto) .drawer-panel {
   box-shadow: none;
 }
+
+/* O mapa precisa de mais largura que o texto: países pequenos são difíceis de clicar. */
+#conteudo:has(app-mapa-mundi) {
+  max-width: 1600px;
+}

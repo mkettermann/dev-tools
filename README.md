@@ -11,13 +11,16 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | Ferramenta | Endereço | Situação |
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
+| Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
 
 ## Dados e rede
 
 - O botão Salvar das ferramentas grava os campos de entrada no banco do navegador (IndexedDB `dev-tools`), sem
   criptografia. Eles só aparecem no mesmo navegador e somem se os dados do site forem apagados.
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
-- Em produção, uma Content Security Policy faz o próprio navegador bloquear `fetch`, XHR e WebSocket.
+- O Mapa-múndi envia o código do país escolhido e o endereço do site à API MasterKey (`https://www.mk.app.br`). Nenhuma
+  outra ferramenta envia dados.
+- Em produção, uma Content Security Policy faz o próprio navegador bloquear conexões com qualquer outro endereço.
 - O service worker baixa e guarda no navegador somente os arquivos do próprio site, para ele abrir sem internet.
 - O `localStorage` guarda somente o tema (`dev-tools:tema`) e as ferramentas fixadas (`dev-tools:fixadas`).
 
@@ -34,6 +37,24 @@ npm run build  # build de produção e páginas do GitHub Pages em dist/dev-tool
 
 A CSP, as páginas por ferramenta, o manifesto e o service worker são criados por
 [scripts/gerar-paginas.ts](scripts/gerar-paginas.ts) no `npm run build`. Por isso, não existem no `npm start`.
+
+## Chave da API MasterKey
+
+O Mapa-múndi precisa de uma chave, lida da variável `MASTERKEY` no momento do build:
+
+- **No computador:** crie um arquivo `.env`, que o Git ignora, com `MASTERKEY=mk_...`.
+- **No site publicado:** cadastre o Secret `MASTERKEY` em Settings > Secrets and variables > Actions. Para trocar a chave,
+  altere o Secret e execute o workflow de publicação em Actions > Publicar no GitHub Pages > Run workflow.
+
+O GitHub Pages só serve arquivos estáticos. O Secret protege a chave no repositório e nos logs, mas **qualquer visitante
+consegue lê-la no JavaScript do site**, e a restrição de endereço não impede o uso fora do navegador. Por isso, use uma
+chave só para este site, com:
+
+- somente o escopo `geografico.ler`;
+- o endereço `https://mkettermann.github.io/dev-tools` liberado, e `http://localhost:4200` só na chave de desenvolvimento;
+- data de expiração.
+
+Sem a chave, o build funciona, e o mapa avisa que ela não foi configurada.
 
 ## Aplicativo instalável e cache
 
@@ -88,7 +109,6 @@ GitHub Pages. Se um teste falhar, nada é publicado.
 
 ## Ideias
 
-- Comunicação com API.
 - Consultas recentes e favoritos, no banco do navegador.
 
 ## Licença

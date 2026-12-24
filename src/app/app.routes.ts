@@ -7,6 +7,9 @@ function rotaDeFerramenta(slug: string, loadComponent: Route['loadComponent']): 
 
 export const rotasDeFerramentas: Routes = [
   rotaDeFerramenta('jwt', () => import('./ferramentas/jwt/jwt').then((m) => m.Jwt)),
+  rotaDeFerramenta('mapa-mundi', () =>
+    import('./ferramentas/mapa-mundi/mapa-mundi').then((m) => m.MapaMundi),
+  ),
 ];
 
 export const routes: Routes = [

@@ -27,6 +27,8 @@ jobs:
       - run: npm test
       # Inclui o script pós-build (scripts/gerar-paginas.ts).
       - run: npm run build
+        env:
+          MASTERKEY: ${{ secrets.MASTERKEY }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
