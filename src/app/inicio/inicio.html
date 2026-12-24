@@ -1,0 +1,46 @@
+<h1>{{ site.nome }}</h1>
+<p>{{ site.descricao }}</p>
+
+<ui-procurar name="ferramenta" placeholder="Buscar ferramenta" [(value)]="busca" />
+
+<div aria-live="polite">
+  @if (grupos().length === 0) {
+    <ui-empty-state
+      iconeNome="search"
+      titulo="Nenhuma ferramenta encontrada"
+      descricao="Tente outro nome ou palavra-chave."
+    />
+  }
+</div>
+
+@for (grupo of grupos(); track grupo.categoria) {
+  <section>
+    <h2>{{ grupo.categoria }}</h2>
+    <ul>
+      @for (ferramenta of grupo.ferramentas; track ferramenta.slug) {
+        <li>
+          <ui-card>
+            <div class="topo">
+              <h3>
+                <a [routerLink]="'/' + ferramenta.slug">
+                  <ui-icon [name]="ferramenta.icone" /> {{ ferramenta.titulo }}
+                </a>
+              </h3>
+              @let fixada = fixadas.slugs().includes(ferramenta.slug);
+              <ui-button
+                tipo="icon"
+                [iconeNome]="fixada ? 'pin-angle-fill' : 'pin-angle'"
+                [ariaLabel]="'Fixar ' + ferramenta.titulo"
+                [ariaPressed]="fixada"
+                [title]="fixada ? 'Desafixar' : 'Fixar no topo'"
+                [attr.data-fixar]="ferramenta.slug"
+                (click)="alternarFixada(ferramenta.slug)"
+              />
+            </div>
+            <p>{{ ferramenta.descricao }}</p>
+          </ui-card>
+        </li>
+      }
+    </ul>
+  </section>
+}

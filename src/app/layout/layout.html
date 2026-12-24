@@ -1,0 +1,44 @@
+<div class="pagina" [attr.inert]="menuAberto() ? '' : null">
+  <a class="pular" href="#conteudo" (click)="irParaConteudo($event)">Pular para o conteúdo</a>
+
+  <header>
+    <ui-toolbar>
+      <ui-button
+        #botaoMenu
+        slot="inicio"
+        class="abrir-menu"
+        tipo="icon"
+        iconeNome="list"
+        ariaLabel="Abrir menu"
+        (click)="abrirMenu()"
+      />
+      <a slot="inicio" class="marca" routerLink="/">dev-tools</a>
+      <ui-button
+        slot="fim"
+        tipo="icon"
+        [iconeNome]="tema.atual() === 'dark' ? 'sun' : 'moon'"
+        [ariaLabel]="tema.atual() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
+        [title]="tema.atual() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
+        (click)="tema.alternar()"
+      />
+    </ui-toolbar>
+  </header>
+
+  <div class="corpo">
+    <aside><app-menu /></aside>
+    <main #conteudo id="conteudo" tabindex="-1"><router-outlet /></main>
+  </div>
+</div>
+
+<ui-drawer
+  posicao="left"
+  largura="min(300px, 85vw)"
+  ariaLabel="Menu"
+  [(aberto)]="menuAberto"
+  (fechado)="devolverFoco()"
+>
+  <ui-button tipo="nofill" iconeNome="x-lg" (click)="menuAberto.set(false); devolverFoco()">
+    Fechar menu
+  </ui-button>
+  <app-menu #menuMovel (navegou)="menuAberto.set(false)" />
+</ui-drawer>
