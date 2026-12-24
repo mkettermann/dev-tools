@@ -54,7 +54,7 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 - Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.
 - Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
 - Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar e erro em
-  linguagem clara junto do campo.
+  linguagem clara junto do campo. O Mapa-múndi não usa foco automático, porque a entrada principal é o clique no mapa.
 - Tudo funciona por teclado, com foco visível, e cor nunca é a única informação.
 
 ## Cuidados com o build

@@ -2,6 +2,8 @@ export interface Forma {
   /** ISO 3166-1 alfa-2. */
   readonly codigo: string;
   readonly nome: string;
+  /** Igual ao da API. Fica no SVG para destacar o continente sem consultar a rede. */
+  readonly continente: string;
   /** Atributo `d` do `<path>`. */
   readonly desenho: string;
 }
@@ -56,9 +58,28 @@ const NOMES = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
 
 /** Lê o SVG do projeto e ordena pelo nome, que vem do navegador e não depende da API. */
 export function lerMapa(svg: string): Forma[] {
-  return [...svg.matchAll(/<path data-code="([A-Z]{2})" d="([^"]+)"/g)]
-    .map(([, codigo, desenho]) => ({ codigo, nome: NOMES.of(codigo) ?? codigo, desenho }))
+  return [...svg.matchAll(/<g data-continente="([^"]+)">(.*?)<\/g>/gs)]
+    .flatMap(([, continente, grupo]) =>
+      [...grupo.matchAll(/<path data-code="([A-Z]{2})" d="([^"]+)"/g)].map(
+        ([, codigo, desenho]) => ({
+          codigo,
+          nome: NOMES.of(codigo) ?? codigo,
+          continente,
+          desenho,
+        }),
+      ),
+    )
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+export function agruparPorContinente(
+  formas: readonly Forma[],
+): { continente: string; formas: Forma[] }[] {
+  const grupos = new Map<string, Forma[]>();
+  for (const forma of formas) {
+    grupos.set(forma.continente, [...(grupos.get(forma.continente) ?? []), forma]);
+  }
+  return [...grupos].map(([continente, itens]) => ({ continente, formas: itens }));
 }
 
 /** Alguns códigos trazem também ilhas do país, como ES, PT e US: vale o registro de maior área. */

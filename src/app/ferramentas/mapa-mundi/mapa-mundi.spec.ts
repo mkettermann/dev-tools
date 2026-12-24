@@ -5,12 +5,12 @@ import { MapaMundi } from './mapa-mundi';
 describe('MapaMundi', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('começa com o foco na lista e sem país escolhido', async () => {
+  it('começa sem foco forçado e sem país escolhido', async () => {
     const fixture = TestBed.createComponent(MapaMundi);
     document.body.append(fixture.nativeElement);
     await fixture.whenStable();
     const elemento = fixture.nativeElement as HTMLElement;
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('País');
+    expect(elemento.contains(document.activeElement)).toBe(false);
     expect(elemento.querySelectorAll('svg path')).toHaveLength(175);
     expect(elemento.textContent).toContain('Nenhum país escolhido');
   });
@@ -30,13 +30,14 @@ describe('MapaMundi', () => {
     expect(elemento.querySelector('ui-skeleton')).toBeNull();
     expect(elemento.querySelector('[role=alert]')?.textContent).toContain('não foi configurada');
     expect(rede).not.toHaveBeenCalled();
-    expect(elemento.querySelector('.escolhido')?.getAttribute('data-code')).toBe('BR');
+    expect(elemento.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('BR');
+    expect(elemento.querySelector('g.escolhido')?.getAttribute('data-continente')).toBe('América');
 
     [...elemento.querySelectorAll('button')]
       .find(({ textContent }) => textContent?.includes('Limpar'))!
       .click();
     await fixture.whenStable();
-    expect(elemento.querySelector('.escolhido')).toBeNull();
+    expect(elemento.querySelector('path.escolhido')).toBeNull();
     expect(elemento.textContent).toContain('Nenhum país escolhido');
   });
 });

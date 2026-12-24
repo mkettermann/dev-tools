@@ -7,6 +7,7 @@ avaliada: 5.5.0. Quando uma sugestão for atendida, registre a versão da biblio
 | --- | --- | --- |
 | [`ui-mapa`](#ui-mapa) | Componente novo | Aberta |
 | [`ui-lista-descricao`](#ui-lista-descricao) | Componente novo | Aberta |
+| [Foco do `ui-select`](#foco-do-ui-select) | Correção | Aberta |
 | [Tecla Espaço](#tecla-espaço-em-ui-button-ui-copiar-e-ui-select) | Correção | Aberta |
 
 ## `ui-mapa`
@@ -22,7 +23,7 @@ componente serve para estados, plantas de loja ou assentos.
 
 | Entrada | Tipo | Padrão | Uso |
 | --- | --- | --- | --- |
-| `regioes` | `{ codigo: string; nome: string; desenho: string; tema?: ITiposTema; disabled?: boolean }[]` | obrigatória | `desenho` é o atributo `d` do `<path>` |
+| `regioes` | `{ codigo: string; nome: string; desenho: string; grupo?: string; tema?: ITiposTema; disabled?: boolean }[]` | obrigatória | `desenho` é o atributo `d` do `<path>`; `grupo` reúne regiões, como os países de um continente |
 | `viewBox` | `string` | obrigatória | Área do desenho |
 | `ariaLabel` | `string` | obrigatória | Nome do mapa para leitores de tela |
 | `value` | `model<string \| undefined>` | `undefined` | Código da região escolhida |
@@ -38,6 +39,9 @@ componente serve para estados, plantas de loja ou assentos.
 **Aparência.** Só tokens `--sys-*`, para acompanhar os temas claro e escuro. A região escolhida tem cor e contorno, para
 a cor não ser a única informação. O contorno é desenhado por cima, senão as regiões vizinhas o cobrem, e usa
 `vector-effect: non-scaling-stroke`, para não engrossar com o zoom.
+
+Com `grupo`, escolher uma região tinge o grupo dela com 15% da cor principal, e passar o ponteiro clareia o grupo em 15%.
+A região escolhida e a que está sob o ponteiro continuam com o destaque próprio.
 
 **Acessibilidade.** O mapa é uma única parada do Tab. As setas vão para a região mais próxima naquela direção, digitar
 vai para a região pelo nome, e Enter ou Espaço escolhe. O nome aparece em uma dica visual, também ao focar, e é lido pelo
@@ -82,6 +86,20 @@ ganha um `ui-copiar`.
 
 **Pronto quando.** Valores longos quebram a linha sem criar rolagem lateral, zero é mostrado como valor, e não como
 vazio, e a altura não muda entre o carregamento e o resultado de uma linha.
+
+## Foco do `ui-select`
+
+**Problema.** O foco fica no `<input>` interno, que não ocupa o campo todo. O contorno aparece só em volta do texto e deixa
+a seta de fora. Além disso, o componente não tem borda própria, e o campo se confunde com texto comum.
+
+**Onde fez falta.** Lista de países do Mapa-múndi. A solução local usa `:focus-within` no `ui-select` e `::ng-deep` para
+tirar o contorno do `<input>`.
+
+**Sugestão.** Desenhar a borda e o contorno de foco no próprio componente, com os tokens do tema, acompanhando o raio da
+borda, e tirar o contorno do `<input>` interno.
+
+**Pronto quando.** Pelo teclado, há um único contorno, em volta do campo inteiro, com contraste de pelo menos 3:1 nos dois
+temas, e quem usa o componente não precisa de CSS para isso.
 
 ## Tecla Espaço em `ui-button`, `ui-copiar` e `ui-select`
 

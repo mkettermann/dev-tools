@@ -9,6 +9,33 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.5.0 (2026-12-24)
+
+O Mapa-múndi destaca o continente inteiro.
+
+### Adicionado
+
+- Escolher um país tinge o continente dele com 15% da cor principal.
+- Passar o mouse em um país clareia o continente dele em 15%. O país sob o mouse continua com o destaque próprio.
+
+### Corrigido
+
+- O foco da lista de países contorna o campo inteiro, e não só o texto. A página também não abre mais com o foco na lista.
+
+### Validação da versão anterior (1.4.0)
+
+Sem falhas no site publicado, com o Chrome e a API real: placeholder, dados, cliques seguidos, Kosovo, lista pelo teclado e
+sem acento, uso sem internet, celular e os dois temas. O aviso de versão nova apareceu da 1.3.0 para a 1.4.0 e manteve o
+texto digitado. A instalação pelo menu do navegador depende de teste manual e continua na lista abaixo.
+
+### A validar
+
+- [ ] Escolher um país, no mapa ou na lista, tinge o continente dele, e Limpar desfaz.
+- [ ] Passar o mouse clareia só o continente do país, também quando outro continente está tingido.
+- [ ] Os destaques são visíveis nos temas claro e escuro, e no celular nenhum clareamento fica preso após o toque.
+- [ ] A página abre sem foco na lista. Pelo teclado, o foco contorna o campo inteiro, e Limpar volta para ele.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.4.0 (2026-12-24)
 
 Nova ferramenta: Mapa-múndi, a primeira que consulta uma API.

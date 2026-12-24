@@ -1,4 +1,11 @@
-import { descrever, escolherPrincipal, lerMapa, Pais, textoParaCopiar } from './mapa-mundi.logica';
+import {
+  agruparPorContinente,
+  descrever,
+  escolherPrincipal,
+  lerMapa,
+  Pais,
+  textoParaCopiar,
+} from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
 const PAIS: Pais = {
@@ -22,6 +29,12 @@ describe('lógica do Mapa-múndi', () => {
     expect(formas.filter(({ codigo, nome }) => codigo === nome)).toEqual([]);
     expect(formas[0].nome).toBe('Afeganistão');
     expect(formas.find(({ codigo }) => codigo === 'BR')?.nome).toBe('Brasil');
+  });
+
+  it('separa os países pelos continentes da API', () => {
+    const grupos = agruparPorContinente(lerMapa(mapa));
+    const total = Object.fromEntries(grupos.map((g) => [g.continente, g.formas.length]));
+    expect(total).toEqual({ África: 50, América: 32, Ásia: 45, Europa: 41, Oceania: 7 });
   });
 
   it('mantém o SVG só com o desenho, sem textos, marcadores nem cores', () => {

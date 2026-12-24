@@ -8,7 +8,7 @@
       [value]="codigo()"
       (valueChange)="escolher($event)"
     />
-    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!codigo()" (click)="limpar()">
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!codigo()" (click)="limpar($event)">
       Limpar
     </ui-button>
   </div>
@@ -20,15 +20,22 @@
       role="img"
       aria-label="Mapa-múndi. Pelo teclado, use a lista de países."
     >
-      @for (forma of formas; track forma.codigo) {
-        <path
-          [attr.d]="forma.desenho"
-          [attr.data-code]="forma.codigo"
-          [class.escolhido]="forma.codigo === codigo()"
-          (click)="escolher(forma.codigo)"
+      @for (grupo of continentes; track grupo.continente) {
+        <g
+          [attr.data-continente]="grupo.continente"
+          [class.escolhido]="grupo.continente === escolhida()?.continente"
         >
-          <title>{{ forma.nome }}</title>
-        </path>
+          @for (forma of grupo.formas; track forma.codigo) {
+            <path
+              [attr.d]="forma.desenho"
+              [attr.data-code]="forma.codigo"
+              [class.escolhido]="forma.codigo === codigo()"
+              (click)="escolher(forma.codigo)"
+            >
+              <title>{{ forma.nome }}</title>
+            </path>
+          }
+        </g>
       }
       <!-- Repetido por cima, para os vizinhos não cobrirem o contorno. -->
       @if (escolhida(); as forma) {

@@ -14,6 +14,16 @@ ui-select {
   background: var(--sys-surface);
 }
 
+/* O foco contorna o campo inteiro, e não só o texto dentro dele. */
+ui-select:focus-within {
+  outline: 2px solid var(--sys-primary-texto);
+  outline-offset: 2px;
+}
+
+ui-select ::ng-deep input:focus-visible {
+  outline: none !important;
+}
+
 .colunas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -26,21 +36,39 @@ svg {
   height: auto;
 }
 
+/* Cada continente tem a sua cor de fundo, e os estados se somam sobre ela. */
+g {
+  --terra: color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background));
+}
+
+g.escolhido {
+  --terra: color-mix(
+    in srgb,
+    var(--sys-primary) 15%,
+    color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background))
+  );
+}
+
 path {
-  fill: var(--sys-on-surface-variant);
-  fill-opacity: 0.45;
+  fill: var(--terra);
   stroke: var(--sys-background);
   stroke-width: 0.5;
   cursor: pointer;
 }
 
-path:hover {
-  fill-opacity: 0.8;
+/* No toque, o hover ficaria preso depois de escolher. */
+@media (hover: hover) {
+  g:hover path {
+    fill: color-mix(in srgb, white 15%, var(--terra));
+  }
+
+  g path:hover {
+    fill: color-mix(in srgb, var(--sys-on-surface-variant) 80%, var(--sys-background));
+  }
 }
 
-path.escolhido {
+g path.escolhido {
   fill: var(--sys-primary);
-  fill-opacity: 1;
 }
 
 path.contorno {

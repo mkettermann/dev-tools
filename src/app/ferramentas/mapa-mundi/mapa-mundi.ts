@@ -1,5 +1,4 @@
 import {
-  afterNextRender,
   Component,
   computed,
   ElementRef,
@@ -19,7 +18,13 @@ import {
 } from '@masterkeymaterial/ui';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { consultarPais } from './mapa-mundi.api';
-import { descrever, lerMapa, ROTULOS, textoParaCopiar } from './mapa-mundi.logica';
+import {
+  agruparPorContinente,
+  descrever,
+  lerMapa,
+  ROTULOS,
+  textoParaCopiar,
+} from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
 const FORMAS = lerMapa(mapa);
@@ -32,7 +37,7 @@ const FORMAS = lerMapa(mapa);
 })
 export class MapaMundi {
   protected readonly rotulos = ROTULOS;
-  protected readonly formas = FORMAS;
+  protected readonly continentes = agruparPorContinente(FORMAS);
   protected readonly opcoes = FORMAS.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
 
   protected readonly codigo = signal<string | undefined>(undefined);
@@ -67,17 +72,16 @@ export class MapaMundi {
   private readonly toast = inject(UiToastService);
   private readonly seletor = viewChild.required('seletor', { read: ElementRef });
 
-  constructor() {
-    afterNextRender(() => this.focarSeletor());
-  }
-
   protected escolher(valor: unknown): void {
     this.codigo.set(typeof valor === 'string' && valor ? valor : undefined);
   }
 
-  protected limpar(): void {
+  protected limpar(evento: MouseEvent): void {
     this.codigo.set(undefined);
-    this.focarSeletor();
+    // Pelo teclado (`detail` zero), o foco se perderia: o botão fica desabilitado.
+    if (evento.detail === 0) {
+      this.seletor().nativeElement.querySelector('input')?.focus();
+    }
   }
 
   protected async copiar(): Promise<void> {
@@ -91,9 +95,5 @@ export class MapaMundi {
     } catch {
       this.toast.error('Não foi possível copiar. Selecione o texto e copie manualmente.');
     }
-  }
-
-  private focarSeletor(): void {
-    this.seletor().nativeElement.querySelector('input')?.focus({ preventScroll: true });
   }
 }
