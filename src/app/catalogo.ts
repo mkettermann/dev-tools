@@ -65,6 +65,28 @@ export const CATALOGO: readonly Ferramenta[] = [
       'população',
     ],
   },
+  {
+    slug: 'mapa-pais',
+    titulo: 'Mapa do país',
+    descricao:
+      'Mostra regiões, estados e cidades do país no mapa, com população, área, DDD e códigos.',
+    icone: 'map',
+    categoria: 'Consultas',
+    palavrasChave: [
+      'brasil',
+      'estado',
+      'uf',
+      'cidade',
+      'município',
+      'região',
+      'ibge',
+      'siafi',
+      'ddd',
+      'capital',
+      'gentílico',
+      'geografia',
+    ],
+  },
 ];
 
 export function tituloDaPagina(titulo: string): string {

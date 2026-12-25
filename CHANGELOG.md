@@ -9,6 +9,41 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.7.0 (2026-12-25)
+
+Nova ferramenta: Mapa do país, que começa pelo Brasil.
+
+### Adicionado
+
+- Mapa do país: clicar em um estado mostra, ao lado, a região dele e, abaixo, o estado dividido em cidades, com os dados
+  do estado. O estado também pode ser trocado no mapa da região.
+- Clicar em uma cidade mostra população, área, densidade, gentílico, DDD, regiões do IBGE, fuso e os códigos IBGE e
+  SIAFI/TOM.
+- Listas de estados e de cidades com busca, que fazem o mesmo que o clique e funcionam pelo teclado.
+- Botão Ir para o país, no Mapa-múndi, que abre a ferramenta nova com o país na URL. Por enquanto, só vale para o Brasil.
+  Sem país na URL, a ferramenta mostra uma lista para escolher.
+- Mapas do IBGE com os 27 estados e os 5.571 municípios, publicados com o site: funcionam sem internet. Os dados vêm da
+  API MasterKey, que recebe o código do estado ou da cidade escolhida.
+
+### Validação da versão anterior (1.6.0)
+
+Sem falhas no site publicado, com o Chrome e a API real: consulta única por país, Singapura, Antártida, Kosovo, Porto
+Rico, texto copiado, mapa que acompanha a rolagem, largura do celular e os dois temas. O toque em um celular real e a
+instalação pelo menu do navegador dependem de teste manual e continuam na lista abaixo.
+
+### A validar
+
+- [ ] No Mapa-múndi, Ir para o país só fica disponível com o Brasil escolhido e abre `/mapa-pais?pais=BR`.
+- [ ] Abrir ou recarregar `/mapa-pais?pais=BR` mostra o Brasil, e `/mapa-pais` mostra a lista de países.
+- [ ] Clicar no Paraná marca o estado no país e na Região Sul e mostra as 399 cidades e os dados do estado.
+- [ ] Trocar o estado pelo mapa da região atualiza o país, o estado e os dados, e limpa a cidade.
+- [ ] Clicar em uma cidade mostra os dados dela, e a lista de cidades encontra nomes sem acento.
+- [ ] Em Pernambuco, Fernando de Noronha aparece no quadro e pode ser escolhido.
+- [ ] No celular, os mapas e os dados descem na vertical e cabem na tela, nos temas claro e escuro.
+- [ ] Sem internet, os mapas abrem, e os dados mostram um erro com Tentar de novo.
+- [ ] Em um celular real, nenhum clareamento fica preso após o toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.6.0 (2026-12-25)
 
 O Mapa-múndi usa os dados corrigidos e ampliados da API MasterKey.

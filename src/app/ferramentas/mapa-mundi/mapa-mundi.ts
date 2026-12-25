@@ -7,48 +7,52 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import {
-  UiButton,
-  UiCard,
-  UiEmptyState,
-  UiIcon,
-  UiSelect,
-  UiSkeleton,
-  UiToastService,
-} from '@masterkeymaterial/ui';
+import { Router } from '@angular/router';
+import { UiButton, UiSelect } from '@masterkeymaterial/ui';
+import { consultarApi } from '../../compartilhado/api-masterkey';
+import { Ficha } from '../../compartilhado/ficha';
+import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
-import { consultarPais } from './mapa-mundi.api';
+import { PAISES_COM_MAPA } from '../../compartilhado/paises';
 import {
   agruparPorContinente,
+  caminhoDoPais,
   descrever,
   lerMapa,
+  Pais,
   posicionar,
   ROTULOS,
-  textoParaCopiar,
 } from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
-const FORMAS = lerMapa(mapa);
+const LUGARES = lerMapa(mapa);
 
 @Component({
   selector: 'app-mapa-mundi',
-  imports: [PaginaFerramenta, UiButton, UiCard, UiEmptyState, UiIcon, UiSelect, UiSkeleton],
+  imports: [Ficha, Mapa, PaginaFerramenta, UiButton, UiSelect],
   templateUrl: './mapa-mundi.html',
   styleUrl: './mapa-mundi.css',
 })
 export class MapaMundi {
   protected readonly rotulos = ROTULOS;
-  protected readonly continentes = agruparPorContinente(FORMAS.filter(({ desenho }) => desenho));
-  protected readonly opcoes = FORMAS.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
+  protected readonly continentes = agruparPorContinente(LUGARES);
+  protected readonly opcoes = LUGARES.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
+  protected readonly vazio = {
+    icone: 'globe-americas',
+    titulo: 'Nenhum país escolhido',
+    descricao: 'Clique em um país no mapa ou escolha na lista.',
+  };
 
   protected readonly codigo = signal<string | undefined>(undefined);
   protected readonly escolhida = computed(() =>
-    FORMAS.find(({ codigo }) => codigo === this.codigo()),
+    LUGARES.find(({ codigo }) => codigo === this.codigo()),
   );
+  protected readonly temMapa = computed(() => PAISES_COM_MAPA.includes(this.codigo() ?? ''));
 
   protected readonly consulta = resource({
     params: () => this.codigo(),
-    loader: ({ params, abortSignal }) => consultarPais(params, MASTERKEY_CHAVE, abortSignal),
+    loader: ({ params, abortSignal }) =>
+      consultarApi<Pais>(caminhoDoPais(params), MASTERKEY_CHAVE, abortSignal),
   });
   private readonly dados = computed(() =>
     this.consulta.hasValue() ? this.consulta.value() : undefined,
@@ -59,29 +63,13 @@ export class MapaMundi {
     return dados ? descrever(dados) : null;
   });
 
-  private readonly posicao = computed(() => {
+  /** Só para o lugar sem desenho. `null` quando ele fica fora da área do mapa. */
+  protected readonly posicao = computed(() => {
     const dados = this.dados();
     return dados && !this.escolhida()?.desenho ? posicionar(dados) : undefined;
   });
-  /** Marca o lugar que o mapa não desenha. O traço tem comprimento zero: só aparece a ponta redonda. */
-  protected readonly ponto = computed(() => {
-    const posicao = this.posicao();
-    return posicao ? `M${posicao.x},${posicao.y}h0` : null;
-  });
-  protected readonly foraDoMapa = computed(() => this.posicao() === null);
 
-  /** Lido em voz alta por leitores de tela. */
-  protected readonly situacao = computed(() => {
-    if (!this.codigo()) {
-      return '';
-    }
-    if (this.consulta.isLoading()) {
-      return `Buscando os dados de ${this.nome()}.`;
-    }
-    return this.valores() ? `Dados de ${this.nome()} carregados.` : '';
-  });
-
-  private readonly toast = inject(UiToastService);
+  private readonly router = inject(Router);
   private readonly seletor = viewChild.required('seletor', { read: ElementRef });
 
   protected escolher(valor: unknown): void {
@@ -96,16 +84,9 @@ export class MapaMundi {
     }
   }
 
-  protected async copiar(): Promise<void> {
-    const valores = this.valores();
-    if (!valores) {
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(textoParaCopiar(this.nome(), valores));
-      this.toast.success('Dados copiados.');
-    } catch {
-      this.toast.error('Não foi possível copiar. Selecione o texto e copie manualmente.');
+  protected irParaPais(): void {
+    if (this.temMapa()) {
+      this.router.navigate(['/mapa-pais'], { queryParams: { pais: this.codigo() } });
     }
   }
 }

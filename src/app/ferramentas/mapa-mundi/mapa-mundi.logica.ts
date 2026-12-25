@@ -1,4 +1,15 @@
-export interface Forma {
+import type { Forma, GrupoDeFormas } from '../../compartilhado/mapa';
+import { nomeDoPais } from '../../compartilhado/paises';
+import {
+  comDetalhes,
+  descreverDensidade,
+  descreverFusos,
+  descreverPopulacao,
+  formatar,
+  preencher,
+} from '../../compartilhado/valores';
+
+export interface Lugar {
   /** ISO 3166-1 alfa-2. */
   readonly codigo: string;
   readonly nome: string;
@@ -46,7 +57,7 @@ export interface Pais {
   readonly _localidades: readonly { readonly codigo: string }[];
 }
 
-export const CAMPOS = [
+const CAMPOS = [
   'iso2',
   'iso3',
   'num3',
@@ -72,6 +83,11 @@ export const CAMPOS = [
   'latitude',
   'longitude',
 ] as const satisfies readonly (keyof Pais)[];
+
+/** Uma consulta traz tudo o que a tela mostra. */
+export function caminhoDoPais(codigo: string): string {
+  return `pais/codigo/${codigo}?incluir=idiomas,localidades&campos=${CAMPOS}`;
+}
 
 /** Rótulos na ordem da tela. A lista já aparece enquanto a API não responde. */
 export const ROTULOS = [
@@ -106,12 +122,10 @@ const SEM_DESENHO: Readonly<Record<string, string>> = {
   Oceania: 'AS CC CK CX FM GU HM KI MH MP NF NR NU PF PN PW TK TO TV UM WF WS',
 };
 
-const NOMES = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
-
 const MOEDAS = new Intl.DisplayNames(['pt-BR'], { type: 'currency' });
 
 /** Junta o SVG do projeto aos lugares sem desenho e ordena pelo nome, que vem do navegador e não depende da API. */
-export function lerMapa(svg: string): Forma[] {
+export function lerMapa(svg: string): Lugar[] {
   const desenhadas = [...svg.matchAll(/<g data-continente="([^"]+)">(.*?)<\/g>/gs)].flatMap(
     ([, continente, grupo]) =>
       [...grupo.matchAll(/<path data-code="([A-Z]{2})" d="([^"]+)"/g)].map(
@@ -122,18 +136,19 @@ export function lerMapa(svg: string): Forma[] {
     codigos.split(' ').map((codigo) => ({ codigo, continente, desenho: null })),
   );
   return [...desenhadas, ...semDesenho]
-    .map((forma) => ({ ...forma, nome: NOMES.of(forma.codigo) ?? forma.codigo }))
+    .map((forma) => ({ ...forma, nome: nomeDoPais(forma.codigo) }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
-export function agruparPorContinente(
-  formas: readonly Forma[],
-): { continente: string; formas: Forma[] }[] {
+/** Só os países que o mapa desenha. */
+export function agruparPorContinente(lugares: readonly Lugar[]): GrupoDeFormas[] {
   const grupos = new Map<string, Forma[]>();
-  for (const forma of formas) {
-    grupos.set(forma.continente, [...(grupos.get(forma.continente) ?? []), forma]);
+  for (const { codigo, nome, continente, desenho } of lugares) {
+    if (desenho) {
+      grupos.set(continente, [...(grupos.get(continente) ?? []), { codigo, nome, desenho }]);
+    }
   }
-  return [...grupos].map(([continente, itens]) => ({ continente, formas: itens }));
+  return [...grupos].map(([nome, formas]) => ({ nome, formas }));
 }
 
 /** Limites do desenho na projeção de Miller, em metros, e o meridiano central, em graus. */
@@ -166,14 +181,14 @@ export function posicionar({
 
 export function descrever(pais: Pais, agora = new Date()): Record<string, string> {
   const foraDaIso = pais.iso_oficial ? '' : ' (uso comum, fora da ISO)';
-  const valores: Record<(typeof ROTULOS)[number], string | null> = {
+  return preencher(ROTULOS, {
     'Nome oficial': pais.nome_oficial,
     Capital: pais.capital,
     Continente: pais.continente,
     'Sub-região': pais.sub_regiao,
-    População: descreverPopulacao(pais),
+    População: descreverPopulacao(pais.populacao, pais.populacao_ano, pais.populacao_fonte),
     Área: descreverArea(pais),
-    Densidade: pais.densidade === null ? null : `${formatar(pais.densidade)} habitantes por km²`,
+    Densidade: descreverDensidade(pais.densidade),
     Idiomas: descreverIdiomas(pais._idiomas),
     Moeda: pais.moeda && descreverMoeda(pais.moeda),
     DDI:
@@ -189,33 +204,7 @@ export function descrever(pais: Pais, agora = new Date()): Record<string, string
     'Código SPED': pais.sped,
     'Códigos de localidade': pais._localidades.map(({ codigo }) => codigo).join(', '),
     'Fusos horários IANA': pais.fusos.join(', '),
-  };
-  return Object.fromEntries(ROTULOS.map((rotulo) => [rotulo, valores[rotulo] || 'Não informado']));
-}
-
-export function textoParaCopiar(nome: string, valores: Readonly<Record<string, string>>): string {
-  return [nome, ...ROTULOS.map((rotulo) => `${rotulo}: ${valores[rotulo]}`)].join('\n');
-}
-
-function formatar(numero: number): string {
-  return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(numero);
-}
-
-function comDetalhes(texto: string, detalhes: readonly (string | null)[]): string {
-  const presentes = detalhes.filter(Boolean).join(', ');
-  return presentes ? `${texto} (${presentes})` : texto;
-}
-
-function descreverPopulacao(pais: Pais): string | null {
-  if (pais.populacao === null) {
-    return null;
-  }
-  return pais.populacao === 0
-    ? 'Sem população permanente'
-    : comDetalhes(
-        `${formatar(pais.populacao)} habitantes${pais.populacao_ano ? ` em ${pais.populacao_ano}` : ''}`,
-        [pais.populacao_fonte],
-      );
+  });
 }
 
 function descreverArea(pais: Pais): string | null {
@@ -250,26 +239,4 @@ function descreverIdiomas(idiomas: readonly Idioma[]): string {
 function descreverMoeda(codigo: string): string {
   const nome = MOEDAS.of(codigo);
   return nome && nome !== codigo ? `${nome} (${codigo})` : codigo;
-}
-
-/** Diferenças para o UTC na data informada, já com o horário de verão, sem repetir. */
-function descreverFusos(fusos: readonly string[], agora: Date): string {
-  const diferencas = new Map<number, string>();
-  for (const timeZone of fusos) {
-    try {
-      const texto =
-        new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' })
-          .formatToParts(agora)
-          .find(({ type }) => type === 'timeZoneName')?.value ?? '';
-      const [, sinal, horas, minutos] = /([+-])(\d+):(\d+)/.exec(texto) ?? ['', '+', '00', '00'];
-      const total = Number(`${sinal}1`) * (Number(horas) * 60 + Number(minutos));
-      diferencas.set(total, `UTC${sinal === '-' ? '−' : '+'}${horas}:${minutos}`);
-    } catch {
-      // Navegador antigo, que não conhece o fuso: ele continua na lista IANA.
-    }
-  }
-  return [...diferencas]
-    .sort(([a], [b]) => a - b)
-    .map(([, texto]) => texto)
-    .join(', ');
 }

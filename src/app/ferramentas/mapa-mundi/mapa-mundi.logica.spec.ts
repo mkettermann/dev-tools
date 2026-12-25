@@ -1,12 +1,13 @@
 import {
   agruparPorContinente,
+  caminhoDoPais,
   descrever,
   lerMapa,
   Pais,
   posicionar,
   ROTULOS,
-  textoParaCopiar,
 } from './mapa-mundi.logica';
+import { textoParaCopiar } from '../../compartilhado/valores';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
 const PAIS: Pais = {
@@ -50,9 +51,15 @@ describe('lógica do Mapa-múndi', () => {
   });
 
   it('separa os países pelos continentes da API', () => {
-    const grupos = agruparPorContinente(lerMapa(mapa).filter(({ desenho }) => desenho));
-    const total = Object.fromEntries(grupos.map((g) => [g.continente, g.formas.length]));
+    const grupos = agruparPorContinente(lerMapa(mapa));
+    const total = Object.fromEntries(grupos.map((g) => [g.nome, g.formas.length]));
     expect(total).toEqual({ África: 50, América: 32, Ásia: 45, Europa: 41, Oceania: 7 });
+  });
+
+  it('busca tudo em uma consulta', () => {
+    expect(caminhoDoPais('BR')).toMatch(
+      /^pais\/codigo\/BR\?incluir=idiomas,localidades&campos=iso2,iso3,num3,/,
+    );
   });
 
   it('mantém o SVG só com o desenho, sem textos, marcadores nem cores', () => {
@@ -79,7 +86,7 @@ describe('lógica do Mapa-múndi', () => {
     expect(valores['Moeda']).toMatch(/^real brasileiro \(BRL\)$/i);
     expect(valores['Fusos horários hoje']).toBe('UTC−03:00, UTC−02:00');
     expect(valores['ISO 3166-1 numérico']).toBe('076');
-    expect(textoParaCopiar('Brasil', valores)).toMatch(
+    expect(textoParaCopiar('Brasil', ROTULOS, valores)).toMatch(
       /^Brasil\nNome oficial: República Federativa do Brasil\n/,
     );
   });

@@ -1,0 +1,60 @@
+:host {
+  /* Os mapas são quase quadrados: sem limite, não caberiam inteiros na tela. */
+  --mapa-altura: 75vh;
+}
+
+h2 {
+  margin: 0;
+  font: var(--sys-text-title);
+}
+
+small {
+  font: var(--sys-text-body);
+}
+
+p {
+  margin: 0;
+}
+
+.fonte {
+  font: var(--sys-text-caption);
+}
+
+section,
+.dados,
+.fixo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--sys-space-md);
+}
+
+.territorios,
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sys-space-lg);
+}
+
+.estado {
+  padding-top: var(--sys-space-lg);
+  border-top: 1px solid var(--sys-outline);
+}
+
+/* No celular, tudo desce na vertical. */
+@media (min-width: 1024px) {
+  .territorios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colunas {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  /* A coluna de dados é mais alta: o mapa a acompanha, abaixo do topo fixo. */
+  .fixo {
+    position: sticky;
+    top: calc(48px + var(--sys-space-md));
+  }
+}

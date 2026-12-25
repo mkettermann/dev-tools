@@ -1,146 +1,8 @@
-.controles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sys-space-xs);
-}
-
-ui-select {
-  flex: 1 1 220px;
-  max-width: 360px;
-  --ui-height: 38px;
-  padding: 0 var(--sys-space-xs);
-  border: 1px solid var(--sys-on-surface-variant);
-  border-radius: var(--sys-radius-md);
-  background: var(--sys-surface);
-}
-
-/* O foco contorna o campo inteiro, e não só o texto dentro dele. */
-ui-select:focus-within {
-  outline: 2px solid var(--sys-primary-texto);
-  outline-offset: 2px;
-}
-
-ui-select ::ng-deep input:focus-visible {
-  outline: none !important;
-}
-
 .colunas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--sys-space-lg);
-}
-
-svg {
-  width: 100%;
-  height: auto;
-}
-
-/* Cada continente tem a sua cor de fundo, e os estados se somam sobre ela. */
-g {
-  --terra: color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background));
-}
-
-g.escolhido {
-  --terra: color-mix(
-    in srgb,
-    var(--sys-primary) 15%,
-    color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background))
-  );
-}
-
-path {
-  fill: var(--terra);
-  stroke: var(--sys-background);
-  stroke-width: 0.5;
-  cursor: pointer;
-}
-
-/* No toque, o hover ficaria preso depois de escolher. */
-@media (hover: hover) {
-  g:hover path {
-    fill: color-mix(in srgb, white 15%, var(--terra));
-  }
-
-  g path:hover {
-    fill: color-mix(in srgb, var(--sys-on-surface-variant) 80%, var(--sys-background));
-  }
-}
-
-g path.escolhido {
-  fill: var(--sys-primary);
-}
-
-path.contorno {
-  fill: none;
-  stroke: var(--sys-on-background);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-}
-
-/* Mesmo tamanho em qualquer tela, porque o traço não acompanha a escala do mapa. */
-path.ponto {
-  fill: none;
-  stroke: var(--sys-primary);
-  stroke-width: 12;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-}
-
-path.ponto.borda {
-  stroke: var(--sys-on-background);
-  stroke-width: 16;
-}
-
-h2 {
-  margin: 0;
-  font: var(--sys-text-title);
-}
-
-p {
-  margin: 0;
-}
-
-dl {
-  margin: var(--sys-space-xs) 0 var(--sys-space-sm);
-}
-
-dl > div {
-  padding: var(--sys-space-xs) 0;
-  border-bottom: 1px solid var(--sys-outline);
-}
-
-dt {
-  font: var(--sys-text-caption);
-}
-
-/* A altura de uma linha evita que a coluna pule quando os dados chegam. */
-dd {
-  display: grid;
-  align-items: center;
-  min-height: calc(1em * var(--sys-line-height-normal));
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sys-space-xs);
-  margin: var(--sys-space-sm) 0;
-  padding-left: var(--sys-space-xs);
-  border-left: 4px solid var(--sys-error);
-}
-
-.so-leitor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (min-width: 1024px) {
@@ -149,7 +11,7 @@ dd {
   }
 
   /* A coluna de dados é mais alta: o mapa a acompanha, abaixo do topo fixo. */
-  svg {
+  app-mapa {
     position: sticky;
     top: calc(48px + var(--sys-space-md));
   }

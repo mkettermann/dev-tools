@@ -43,6 +43,33 @@ ui-drawer:not(.aberto) .drawer-panel {
 }
 
 /* O mapa precisa de mais largura que o texto: países pequenos são difíceis de clicar. */
-#conteudo:has(app-mapa-mundi) {
+#conteudo:has(app-mapa) {
   max-width: 1600px;
+}
+
+/* Lista e botões no topo das ferramentas de mapa. */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sys-space-xs);
+}
+
+.controles ui-select {
+  flex: 1 1 220px;
+  max-width: 360px;
+  --ui-height: 38px;
+  padding: 0 var(--sys-space-xs);
+  border: 1px solid var(--sys-on-surface-variant);
+  border-radius: var(--sys-radius-md);
+  background: var(--sys-surface);
+}
+
+/* O foco contorna o campo inteiro, e não só o texto dentro dele. */
+.controles ui-select:focus-within {
+  outline: 2px solid var(--sys-primary-texto);
+  outline-offset: 2px;
+}
+
+.controles ui-select input:focus-visible {
+  outline: none !important;
 }

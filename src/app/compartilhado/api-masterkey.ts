@@ -1,5 +1,4 @@
-import { API_MASTERKEY } from '../../catalogo';
-import { CAMPOS, Pais } from './mapa-mundi.logica';
+import { API_MASTERKEY } from '../catalogo';
 
 const LIMITE_MS = 15_000;
 
@@ -14,27 +13,24 @@ const MENSAGENS: Readonly<Record<string, string>> = {
   SUBSCRIPTION_INACTIVE: 'O acesso à API está suspenso.',
 };
 
-/** Devolve `null` quando a API não tem o país. */
-export async function consultarPais(
-  codigo: string,
+/** Consulta um registro da API pública, como `estado/codigo/PR`. Devolve `null` quando ele não existe. */
+export async function consultarApi<T>(
+  caminho: string,
   chave: string,
   cancelar: AbortSignal,
-): Promise<Pais | null> {
+): Promise<T | null> {
   if (!chave) {
     throw new ErroDaApi(MENSAGENS['API_KEY_MISSING']);
   }
   const sinal = AbortSignal.any([cancelar, AbortSignal.timeout(LIMITE_MS)]);
   let resposta: Response;
-  let corpo: { dados?: Pais | null; erros?: string[] };
+  let corpo: { dados?: T | null; erros?: string[] };
   try {
-    resposta = await fetch(
-      `${API_MASTERKEY}/api/publica/v1/pais/codigo/${codigo}?incluir=idiomas,localidades&campos=${CAMPOS}`,
-      {
-        headers: { Authorization: `Bearer ${chave}`, 'X-Pagina-Origem': document.baseURI },
-        credentials: 'omit',
-        signal: sinal,
-      },
-    );
+    resposta = await fetch(`${API_MASTERKEY}/api/publica/v1/${caminho}`, {
+      headers: { Authorization: `Bearer ${chave}`, 'X-Pagina-Origem': document.baseURI },
+      credentials: 'omit',
+      signal: sinal,
+    });
     corpo = await resposta.json();
   } catch {
     throw new ErroDaApi('A API não respondeu. Confira sua internet e tente de novo.');

@@ -14,8 +14,9 @@ avaliada: 5.5.0. Quando uma sugestão for atendida, registre a versão da biblio
 
 **Problema.** Não há componente para mostrar um mapa com regiões clicáveis. O `ui-chart` não cobre mapas.
 
-**Onde fez falta.** Ferramenta Mapa-múndi. A solução local é um SVG em
-[src/app/ferramentas/mapa-mundi](src/app/ferramentas/mapa-mundi/), com um `ui-select` ao lado para uso pelo teclado.
+**Onde fez falta.** Ferramentas Mapa-múndi e Mapa do país, esta com três mapas na mesma tela e até 853 regiões em um deles.
+A solução local é o componente [src/app/compartilhado/mapa.ts](src/app/compartilhado/mapa.ts), com um `ui-select` ao lado
+para uso pelo teclado.
 
 **O que faz.** Desenha regiões a partir dos caminhos recebidos, destaca a região sob o ponteiro e a escolhida, e avisa
 qual foi escolhida. O desenho vem de quem usa: a biblioteca não precisa embutir mapas nem saber de países, e o mesmo
@@ -53,7 +54,7 @@ leitor de tela. Regiões pequenas precisam de uma área de toque maior que o des
 <ui-mapa ariaLabel="Mapa-múndi" viewBox="0 0 900 441" [regioes]="paises" [(value)]="codigo" zoom />
 ```
 
-**Pronto quando.** Escolher funciona por mouse, toque e teclado; 200 regiões não travam a página; o contraste entre
+**Pronto quando.** Escolher funciona por mouse, toque e teclado; 900 regiões não travam a página; o contraste entre
 regiões e fundo é de pelo menos 3:1 nos dois temas; e sem `regioes` aparece um `ui-empty-state`.
 
 ## `ui-lista-descricao`
@@ -61,8 +62,8 @@ regiões e fundo é de pelo menos 3:1 nos dois temas; e sem `regioes` aparece um
 **Problema.** Não há componente para mostrar pares de rótulo e valor, comuns em telas de detalhe. O `ui-table` serve para
 várias linhas com as mesmas colunas, não para os campos de um único registro.
 
-**Onde fez falta.** Resumo do Decodificador de JWT e coluna de dados do Mapa-múndi, cada um com o próprio `<dl>` e o
-próprio CSS.
+**Onde fez falta.** Resumo do Decodificador de JWT e fichas do Mapa-múndi e do Mapa do país
+([src/app/compartilhado/ficha.ts](src/app/compartilhado/ficha.ts)), cada solução com o próprio `<dl>` e o próprio CSS.
 
 **O que faz.** Mostra os pares em um `<dl>` semântico. Durante o carregamento, os rótulos continuam na tela, e cada valor
 vira um `ui-skeleton` da mesma altura, para o conteúdo não pular quando chegar.

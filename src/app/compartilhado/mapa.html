@@ -1,0 +1,33 @@
+<svg
+  [attr.viewBox]="viewBox()"
+  role="img"
+  [attr.aria-label]="rotulo()"
+  [class.agrupado]="grupos().length > 1"
+>
+  @if (quadro(); as desenho) {
+    <path class="quadro" [attr.d]="desenho" />
+  }
+  @for (item of grupos(); track item.nome) {
+    <g [attr.data-grupo]="item.nome" [class.escolhido]="item.nome === grupo()">
+      @for (forma of item.formas; track forma.codigo) {
+        <path
+          [attr.d]="forma.desenho"
+          [attr.data-code]="forma.codigo"
+          [class.escolhido]="forma.codigo === codigo()"
+          (click)="codigo.set(forma.codigo)"
+        >
+          <title>{{ forma.nome }}</title>
+        </path>
+      }
+    </g>
+  }
+  <!-- Repetido por cima, para os vizinhos não cobrirem o contorno. -->
+  @if (escolhida(); as forma) {
+    <path class="contorno" [attr.d]="forma.desenho" />
+  }
+  <!-- O traço tem comprimento zero: só aparece a ponta redonda. -->
+  @if (ponto(); as lugar) {
+    <path class="ponto borda" [attr.d]="'M' + lugar.x + ',' + lugar.y + 'h0'" />
+    <path class="ponto" [attr.d]="'M' + lugar.x + ',' + lugar.y + 'h0'" />
+  }
+</svg>

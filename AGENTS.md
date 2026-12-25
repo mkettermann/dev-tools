@@ -6,10 +6,11 @@ em português do Brasil, com acentuação correta.
 ## Regras inegociáveis
 
 1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje usam a
-   rede o service worker, para baixar os arquivos do próprio site, e o Mapa-múndi, que consulta a API MasterKey. Cada API
-   nova libera na CSP apenas o endereço de que precisa.
+   rede o service worker, para baixar os arquivos do próprio site, e o Mapa-múndi e o Mapa do país, que consultam a API MasterKey.
+   Cada API nova libera na CSP apenas o endereço de que precisa.
 2. **O que a pessoa digita só é guardado no IndexedDB**, e só por `src/app/compartilhado/banco.ts`. Nunca vai para
-   URL, título, `localStorage`, `sessionStorage`, cookie ou console. O `localStorage` só guarda o tema e as
+   URL, título, `localStorage`, `sessionStorage`, cookie ou console. A exceção, pedida pelo usuário do projeto, é o código
+   do país em `/mapa-pais?pais=BR`. O `localStorage` só guarda o tema e as
    ferramentas fixadas, com o prefixo `dev-tools:`, e só é acessado por `src/app/compartilhado/armazenamento.ts` (e
    lido por `public/tema-inicial.js`). O Cache Storage só guarda os arquivos publicados do site, com o prefixo
    `dev-tools:app:`, e só é acessado pelo service worker.
@@ -29,11 +30,14 @@ em português do Brasil, com acentuação correta.
 - `src/app/layout/`: topo, menu, tema e página não encontrada.
 - `src/app/inicio/`: busca, cartões e ferramentas fixadas.
 - `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
+- `src/app/compartilhado/mapa.ts`, `ficha.ts` e `api-masterkey.ts`: mapa clicável, cartão de dados e cliente da API,
+  usados pelas ferramentas de mapa.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
 - `scripts/ng.ts`: executa o Angular CLI com a chave da API. É o que `npm start` e `npm run build` usam.
+- `scripts/gerar-mapas.ts`: baixa do IBGE os mapas do Brasil. Roda à mão, com `npm run mapas`: não edite os SVG gerados.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
 - `scripts/gerar-pwa.ts`: chamado pelo anterior, cria o manifesto e o `sw.js` com a lista de arquivos do cache.
 - `src/service-worker/sw.js`: política de cache, descrita no [README](README.md#aplicativo-instalável-e-cache). Os
@@ -54,7 +58,7 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 - Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.
 - Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
 - Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar e erro em
-  linguagem clara junto do campo. O Mapa-múndi não usa foco automático, porque a entrada principal é o clique no mapa.
+  linguagem clara junto do campo. Os mapas não usam foco automático, porque a entrada principal é o clique.
 - Tudo funciona por teclado, com foco visível, e cor nunca é a única informação.
 
 ## Cuidados com o build

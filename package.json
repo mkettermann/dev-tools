@@ -1,10 +1,11 @@
 {
   "name": "dev-tools",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "scripts": {
     "ng": "ng",
     "start": "node scripts/ng.ts serve",
     "build": "node scripts/ng.ts build && node scripts/gerar-paginas.ts",
+    "mapas": "node scripts/gerar-mapas.ts",
     "test": "ng test --watch=false && node --test \"scripts/*.test.ts\"",
     "test:watch": "ng test"
   },

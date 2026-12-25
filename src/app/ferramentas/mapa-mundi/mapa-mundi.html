@@ -11,90 +11,38 @@
     <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!codigo()" (click)="limpar($event)">
       Limpar
     </ui-button>
+    <ui-button
+      tipo="outlined"
+      iconeNome="arrow-right"
+      [disabled]="!temMapa()"
+      [title]="codigo() && !temMapa() ? 'Este país ainda não tem mapa próprio' : ''"
+      (click)="irParaPais()"
+    >
+      Ir para o país
+    </ui-button>
   </div>
 
   <div class="colunas">
     <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
-    <svg
+    <app-mapa
+      rotulo="Mapa-múndi. Pelo teclado, use a lista de países."
       viewBox="0 0 900 441"
-      role="img"
-      aria-label="Mapa-múndi. Pelo teclado, use a lista de países."
-    >
-      @for (grupo of continentes; track grupo.continente) {
-        <g
-          [attr.data-continente]="grupo.continente"
-          [class.escolhido]="grupo.continente === escolhida()?.continente"
-        >
-          @for (forma of grupo.formas; track forma.codigo) {
-            <path
-              [attr.d]="forma.desenho"
-              [attr.data-code]="forma.codigo"
-              [class.escolhido]="forma.codigo === codigo()"
-              (click)="escolher(forma.codigo)"
-            >
-              <title>{{ forma.nome }}</title>
-            </path>
-          }
-        </g>
-      }
-      <!-- Repetido por cima, para os vizinhos não cobrirem o contorno. -->
-      @if (escolhida(); as forma) {
-        <path class="contorno" [attr.d]="forma.desenho" />
-      }
-      @if (ponto(); as desenho) {
-        <path class="ponto borda" [attr.d]="desenho" />
-        <path class="ponto" [attr.d]="desenho" />
-      }
-    </svg>
-
-    <ui-card [elevacao]="1">
-      @if (!codigo()) {
-        <ui-empty-state
-          iconeNome="globe-americas"
-          titulo="Nenhum país escolhido"
-          descricao="Clique em um país no mapa ou escolha na lista."
-        />
-      } @else {
-        <h2>{{ nome() }}</h2>
-        @if (consulta.error(); as erro) {
-          <div class="aviso" role="alert">
-            <ui-icon name="x-circle" />
-            <p>{{ erro.message }}</p>
-          </div>
-          <ui-button iconeNome="arrow-clockwise" (click)="consulta.reload()">
-            Tentar de novo
-          </ui-button>
-        } @else if (consulta.isLoading() || valores()) {
-          @if (foraDoMapa()) {
-            <p>Este lugar fica fora da área do mapa.</p>
-          }
-          <dl [attr.aria-busy]="consulta.isLoading()">
-            @for (rotulo of rotulos; track rotulo) {
-              <div>
-                <dt>{{ rotulo }}</dt>
-                <dd>
-                  @if (valores(); as valores) {
-                    {{ valores[rotulo] }}
-                  } @else {
-                    <ui-skeleton [linhas]="1" largura="70%" />
-                  }
-                </dd>
-              </div>
-            }
-          </dl>
-          <ui-button
-            tipo="outlined"
-            iconeNome="clipboard"
-            [disabled]="!valores()"
-            (click)="copiar()"
-          >
-            Copiar
-          </ui-button>
-        } @else {
-          <p role="alert">A API não tem dados deste lugar.</p>
-        }
-      }
-    </ui-card>
+      [grupos]="continentes"
+      [grupoEscolhido]="escolhida()?.continente"
+      [ponto]="posicao()"
+      [(codigo)]="codigo"
+    />
+    <div class="dados">
+      <app-ficha
+        [nome]="nome()"
+        [rotulos]="rotulos"
+        [valores]="valores()"
+        [carregando]="consulta.isLoading()"
+        [erro]="consulta.error()"
+        [aviso]="posicao() === null ? 'Este lugar fica fora da área do mapa.' : ''"
+        [vazio]="vazio"
+        (tentarDeNovo)="consulta.reload()"
+      />
+    </div>
   </div>
-  <p class="so-leitor" role="status">{{ situacao() }}</p>
 </app-pagina-ferramenta>

@@ -25,7 +25,7 @@ if (chave && !/^mk_[\w-]+$/.test(chave)) {
   process.exit(1);
 }
 if (!chave) {
-  const aviso = 'Sem a variável MASTERKEY, o Mapa-múndi não consegue consultar os países.';
+  const aviso = 'Sem a variável MASTERKEY, os mapas não conseguem consultar os dados.';
   console.warn(process.env['GITHUB_ACTIONS'] ? `::warning::${aviso}` : aviso);
 }
 

@@ -1,0 +1,126 @@
+<app-pagina-ferramenta slug="mapa-pais">
+  @if (mapa(); as mapa) {
+    <div class="controles">
+      <ui-select
+        #seletorDeEstado
+        ariaLabel="Estado"
+        textEmpty="Escolha um estado"
+        [options]="estados()"
+        [value]="uf()"
+        (valueChange)="escolherEstado($event)"
+      />
+      <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!uf()" (click)="limpar($event)">
+        Limpar
+      </ui-button>
+    </div>
+
+    <!-- Pelo teclado, as listas fazem o mesmo que o clique nos mapas. -->
+    <div class="territorios">
+      <section>
+        <h2>{{ nomeDoPais() }}</h2>
+        <app-mapa
+          [rotulo]="'Mapa: ' + nomeDoPais() + '. Pelo teclado, use a lista de estados.'"
+          [viewBox]="mapa.viewBox"
+          [grupos]="mapa.grupos"
+          [(codigo)]="uf"
+        />
+      </section>
+      <section>
+        @if (regiao(); as regiao) {
+          <h2>Região {{ regiao.nome }}</h2>
+          <app-mapa
+            [rotulo]="'Mapa: Região ' + regiao.nome + '. Pelo teclado, use a lista de estados.'"
+            [viewBox]="regiao.caixa"
+            [grupos]="[regiao]"
+            [(codigo)]="uf"
+          />
+        } @else {
+          <h2>Região</h2>
+          <ui-card [elevacao]="1">
+            <ui-empty-state
+              iconeNome="map"
+              titulo="Nenhum estado escolhido"
+              descricao="Clique em um estado no mapa ou escolha na lista."
+            />
+          </ui-card>
+        }
+      </section>
+    </div>
+
+    @if (uf()) {
+      <section class="estado">
+        <h2>
+          {{ nomeDoEstado() }}
+          @if (cidades().length; as total) {
+            <small>{{ total }} {{ total === 1 ? 'cidade' : 'cidades' }}</small>
+          }
+        </h2>
+        <div class="controles">
+          <ui-select
+            ariaLabel="Cidade"
+            textEmpty="Escolha uma cidade"
+            [options]="cidades()"
+            [value]="codigoDaCidade()"
+            (valueChange)="escolherCidade($event)"
+          />
+        </div>
+        <div class="colunas">
+          <div class="fixo">
+            @if (mapaDoEstado(); as mapa) {
+              <app-mapa
+                [rotulo]="'Mapa: ' + nomeDoEstado() + '. Pelo teclado, use a lista de cidades.'"
+                [viewBox]="mapa.viewBox"
+                [quadro]="mapa.quadro"
+                [grupos]="mapa.grupos"
+                [(codigo)]="codigoDaCidade"
+              />
+              @if (mapa.quadro) {
+                <p>Fernando de Noronha aparece ampliado no quadro, fora da posição real.</p>
+              }
+            } @else if (arquivo.error(); as erro) {
+              <p role="alert">{{ erro.message }}</p>
+            } @else {
+              <ui-skeleton formato="retangulo" altura="60vh" />
+            }
+          </div>
+          <div class="dados">
+            <app-ficha
+              [nome]="nomeDaCidade()"
+              [rotulos]="rotulosDaCidade"
+              [valores]="valoresDaCidade()"
+              [carregando]="cidade.isLoading()"
+              [erro]="cidade.error()"
+              (tentarDeNovo)="cidade.reload()"
+            />
+            <app-ficha
+              [nome]="nomeDoEstado()"
+              [rotulos]="rotulosDoEstado"
+              [valores]="valoresDoEstado()"
+              [carregando]="estado.isLoading()"
+              [erro]="estado.error()"
+              (tentarDeNovo)="estado.reload()"
+            />
+          </div>
+        </div>
+      </section>
+    }
+    <p class="fonte">
+      Mapas: IBGE, malhas territoriais simplificadas. O mapa do país não mostra as ilhas oceânicas.
+    </p>
+  } @else {
+    <div class="controles">
+      <ui-select
+        ariaLabel="País"
+        textEmpty="Escolha um país"
+        [options]="paises"
+        [value]="undefined"
+        (valueChange)="escolherPais($event)"
+      />
+    </div>
+    @if (pedido()) {
+      <p role="alert">Este país ainda não tem mapa. Escolha um da lista.</p>
+    } @else {
+      <p>Por enquanto, só o Brasil está disponível.</p>
+    }
+  }
+</app-pagina-ferramenta>

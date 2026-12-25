@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: var(--mapa-altura, none);
+}
+
+/* Cada grupo tem a sua cor de fundo, e os estados se somam sobre ela. */
+g {
+  --terra: color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background));
+}
+
+.agrupado g.escolhido {
+  --terra: color-mix(
+    in srgb,
+    var(--sys-primary) 15%,
+    color-mix(in srgb, var(--sys-on-surface-variant) 45%, var(--sys-background))
+  );
+}
+
+/* O traço em porcentagem tem a mesma proporção em qualquer `viewBox`. */
+path {
+  fill: var(--terra);
+  fill-rule: evenodd;
+  stroke: var(--sys-background);
+  stroke-width: 0.07%;
+  cursor: pointer;
+}
+
+/* No toque, o hover ficaria preso depois de escolher.
+   O `:where` não soma especificidade: a área escolhida, mais abaixo, precisa vencer. */
+@media (hover: hover) {
+  :where(.agrupado) g:hover path {
+    fill: color-mix(in srgb, white 15%, var(--terra));
+  }
+
+  g path:hover {
+    fill: color-mix(in srgb, var(--sys-on-surface-variant) 80%, var(--sys-background));
+  }
+}
+
+g path.escolhido {
+  fill: var(--sys-primary);
+}
+
+path.contorno,
+path.quadro {
+  fill: none;
+  stroke: var(--sys-on-background);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+path.quadro {
+  stroke: var(--sys-on-surface-variant);
+  stroke-width: 1;
+  stroke-dasharray: 4;
+}
+
+/* Mesmo tamanho em qualquer tela, porque o traço não acompanha a escala do mapa. */
+path.ponto {
+  fill: none;
+  stroke: var(--sys-primary);
+  stroke-width: 12;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+path.ponto.borda {
+  stroke: var(--sys-on-background);
+  stroke-width: 16;
+}

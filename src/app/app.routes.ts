@@ -10,6 +10,9 @@ export const rotasDeFerramentas: Routes = [
   rotaDeFerramenta('mapa-mundi', () =>
     import('./ferramentas/mapa-mundi/mapa-mundi').then((m) => m.MapaMundi),
   ),
+  rotaDeFerramenta('mapa-pais', () =>
+    import('./ferramentas/mapa-pais/mapa-pais').then((m) => m.MapaPais),
+  ),
 ];
 
 export const routes: Routes = [

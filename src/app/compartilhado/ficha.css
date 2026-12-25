@@ -1,0 +1,53 @@
+/* Sem caixa própria, a ficha vazia não ocupa espaço na coluna. */
+:host {
+  display: contents;
+}
+
+h2 {
+  margin: 0;
+  font: var(--sys-text-title);
+}
+
+p {
+  margin: 0;
+}
+
+dl {
+  margin: var(--sys-space-xs) 0 var(--sys-space-sm);
+}
+
+dl > div {
+  padding: var(--sys-space-xs) 0;
+  border-bottom: 1px solid var(--sys-outline);
+}
+
+dt {
+  font: var(--sys-text-caption);
+}
+
+/* A altura de uma linha evita que a coluna pule quando os dados chegam. */
+dd {
+  display: grid;
+  align-items: center;
+  min-height: calc(1em * var(--sys-line-height-normal));
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sys-space-xs);
+  margin: var(--sys-space-sm) 0;
+  padding-left: var(--sys-space-xs);
+  border-left: 4px solid var(--sys-error);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

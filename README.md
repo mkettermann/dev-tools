@@ -12,14 +12,15 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
+| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, só com o Brasil |
 
 ## Dados e rede
 
 - O botão Salvar das ferramentas grava os campos de entrada no banco do navegador (IndexedDB `dev-tools`), sem
   criptografia. Eles só aparecem no mesmo navegador e somem se os dados do site forem apagados.
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
-- O Mapa-múndi envia o código do país escolhido e o endereço do site à API MasterKey (`https://www.mk.app.br`). Nenhuma
-  outra ferramenta envia dados.
+- O Mapa-múndi e o Mapa do país enviam à API MasterKey (`https://www.mk.app.br`) o código do país, do estado ou da cidade
+  escolhida e o endereço do site. Nenhuma outra ferramenta envia dados.
 - Em produção, uma Content Security Policy faz o próprio navegador bloquear conexões com qualquer outro endereço.
 - O service worker baixa e guarda no navegador somente os arquivos do próprio site, para ele abrir sem internet.
 - O `localStorage` guarda somente o tema (`dev-tools:tema`) e as ferramentas fixadas (`dev-tools:fixadas`).
@@ -40,7 +41,7 @@ A CSP, as páginas por ferramenta, o manifesto e o service worker são criados p
 
 ## Chave da API MasterKey
 
-O Mapa-múndi precisa de uma chave, lida da variável `MASTERKEY` no momento do build:
+Os mapas precisam de uma chave, lida da variável `MASTERKEY` no momento do build:
 
 - **No computador:** crie um arquivo `.env`, que o Git ignora, com `MASTERKEY=mk_...`.
 - **No site publicado:** cadastre o Secret `MASTERKEY` em Settings > Secrets and variables > Actions. Para trocar a chave,
@@ -54,7 +55,23 @@ chave só para este site, com:
 - o endereço `https://mkettermann.github.io/dev-tools` liberado, e `http://localhost:4200` só na chave de desenvolvimento;
 - data de expiração.
 
-Sem a chave, o build funciona, e o mapa avisa que ela não foi configurada.
+Sem a chave, o build funciona, e os mapas avisam que ela não foi configurada.
+
+## Mapas do Brasil
+
+Os SVG de [mapas/](src/app/ferramentas/mapa-pais/mapas/) vêm das malhas territoriais do IBGE (API de malhas v4), com os nomes
+da API de localidades. Eles ficam no repositório: nem o build nem o site consultam o IBGE. Quando o IBGE publicar uma
+malha nova, rode:
+
+```bash
+npm run mapas  # baixa do IBGE, confere os municípios e regrava os 28 arquivos
+```
+
+- O desenho é simplificado, na projeção policônica: serve para localizar, não para medir.
+- As ilhas oceânicas ficam fora do mapa do país. Em Pernambuco, Fernando de Noronha aparece ampliado em um quadro.
+- Para adicionar um país, inclua o mapa em `mapas.ts`, da ferramenta Mapa do país, e o código ISO 3166-1 alfa-2 em
+  `PAISES_COM_MAPA`, em [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts). O botão do Mapa-múndi passa a
+  valer para ele.
 
 ## Aplicativo instalável e cache
 

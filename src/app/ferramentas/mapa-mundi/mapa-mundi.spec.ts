@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { MapaMundi } from './mapa-mundi';
 import { ROTULOS } from './mapa-mundi.logica';
 
@@ -32,7 +33,7 @@ describe('MapaMundi', () => {
     expect(elemento.querySelector('[role=alert]')?.textContent).toContain('não foi configurada');
     expect(rede).not.toHaveBeenCalled();
     expect(elemento.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('BR');
-    expect(elemento.querySelector('g.escolhido')?.getAttribute('data-continente')).toBe('América');
+    expect(elemento.querySelector('g.escolhido')?.getAttribute('data-grupo')).toBe('América');
 
     [...elemento.querySelectorAll('button')]
       .find(({ textContent }) => textContent?.includes('Limpar'))!
@@ -40,5 +41,28 @@ describe('MapaMundi', () => {
     await fixture.whenStable();
     expect(elemento.querySelector('path.escolhido')).toBeNull();
     expect(elemento.textContent).toContain('Nenhum país escolhido');
+  });
+
+  it('só vai para o país que já tem mapa, com o código na URL', async () => {
+    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(MapaMundi);
+    await fixture.whenStable();
+    const elemento = fixture.nativeElement as HTMLElement;
+    const botao = [...elemento.querySelectorAll('button')].find(({ textContent }) =>
+      textContent?.includes('Ir para o país'),
+    )!;
+    expect(botao.disabled).toBe(true);
+
+    elemento.querySelector('[data-code=AR]')!.dispatchEvent(new MouseEvent('click'));
+    await fixture.whenStable();
+    expect(botao.disabled).toBe(true);
+
+    elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
+    await fixture.whenStable();
+    expect(botao.disabled).toBe(false);
+    botao.click();
+    expect(navegar).toHaveBeenCalledExactlyOnceWith(['/mapa-pais'], {
+      queryParams: { pais: 'BR' },
+    });
   });
 });
