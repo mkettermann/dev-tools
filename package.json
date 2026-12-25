@@ -1,6 +1,6 @@
 {
   "name": "dev-tools",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "scripts": {
     "ng": "ng",
     "start": "node scripts/ng.ts serve",

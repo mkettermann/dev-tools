@@ -9,6 +9,32 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.10.1 (2026-12-25)
+
+Correção do zoom no Mapa-múndi.
+
+### Corrigido
+
+- Ao aproximar a esfera, os países crescem junto com ela. Antes, ficavam menores que o fundo, como uma esfera dentro da
+  outra, e a Antártida sumia antes da borda. Com o zoom alto, os países saíam da tela e não podiam ser clicados.
+
+### Validação da versão anterior (1.10.0)
+
+No site publicado, com o Chrome, passaram: mapa novo na esfera e no plano, Antártida inteira, pontos de Singapura e do
+Vaticano, Rússia sem emenda e dados do país. Falhou o clique em Barbados com o zoom no máximo, pelo defeito corrigido
+nesta versão. O teste em um celular real e a instalação pelo menu do navegador dependem de teste manual e continuam na
+lista abaixo.
+
+### A validar
+
+- [ ] Ao aproximar a esfera, em qualquer nível, os países acompanham o tamanho dela e a grade.
+- [ ] Aproximar uma vez e arrastar para cima até o polo sul mostra a Antártida inteira, sem corte dentro da esfera.
+- [ ] Clicar em uma ilha pequena com o zoom no máximo, como Barbados, a escolhe.
+- [ ] O mapa plano continua cabendo na altura da tela.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.10.0 (2026-12-25)
 
 Mapa novo e mais detalhado no Mapa-múndi, com todos os lugares desenhados.
