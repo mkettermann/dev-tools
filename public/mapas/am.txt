@@ -1,0 +1,12 @@
+1000
+AG	Aragatsotn	Província		iqnAkguAbB`A|AjBr@_AfAe@A{BlBZ^k@\h@`BdGIXcAz@ArA`@h@@pA{@fEz@pDbAt@p@lA?j@bCz@|CcDr@[}@sBPaAi@k@CYj@k@PsAn@wARkAbAoB@kFMk@QUiAJIWb@gA_@_CrAiDRsBWOqAZm@q@_Ax@e@eAcBiA[q@gANuE_BqAOYvBgA~BiCTw@d@w@xCEdA`@h@Nv@Gd@k@x@
+AR	Ararat	Província		emmAk}vA@fCx@nE`AtC`@rDKd@u@r@xAvA`@xAaAdAYbB]R}@CSXDXNB`@zApAnAbBs@t@EjAeDjAsBhAiAn@O\o@t@MK[~@gAVwArDeDQw@YwFeAiCSkAf@qAuBGqB}@oCp@kABUf@wD~A
+AV	Armavir	Província		qlmAoxuAgAj@SrBsAhD^~Bc@fAHVhAKPTLj@AjFcAnBSjAo@vAQrAk@j@BXh@j@Q`A|@rBV`@tB_BXPLzARXx@Wd@{Af@wD|AyE\oFu@oCZ}@i@oFNmCp@mBu@DcBr@qAoAa@{A
+ER	Erevan	Cidade		gjmAoevAc@\I`Bq@G}@{@_AjAVjBHtDPPVNfAk@EYRY|@B\SXcB`AeAa@yA
+GR	Gegharkunik	Província		sknAynvAd@EbAVhBUVQ@eAn@o@`B@r@qAvGcBvAZhDmDfD\vD_BTg@jACnCq@sBeE]wABeD[wFc@gB{@cA\_ASB}@_Ch@gIKkCe@g@kB_@cAqAiE{@sArAKZH|BiAvAiEpMsAtB_CpAe@z@sARwApBm@Zc@?Kf@{@lAUdAs@x@SjCjAnDjAn@Zz@HpB{@dC glnA_|wARpAf@Nf@ONeAg@aAs@[
+KT	Kotayk	Província		qlnAgmvA?lD{@tDLpAWr@b@xEhCUfA_CXwBpANtE~AfAOZp@bBhAd@dA~@y@l@p@pA[QQIuDWkB~@kA|@z@p@FHaBb@]t@s@Je@a@sDaAuCy@oEAgCiDlDwA[wGbBs@pAaBAo@n@AdAWPiBTcAWe@D
+LO	Lori	Província		oooAkrvA\JDr@CdH]zBLj@lAlAGh@s@Zt@zBOvAq@bCd@hADl@}@dCOjAJVr@Nf@dAIfDb@|BlDNd@wAfAaA^w@\Cd@d@PMT}B~@Nd@d@j@LJh@KdAbBl@XEjAo@TcBn@a@DqBAo@j@y@Fe@Ow@a@i@DeAv@yCv@e@c@yEVs@MqAz@uD?mDsBAmBh@U[g@eCoCgAaAmAw@x@_@hCq@dAa@D_AmATqAGe@wAgCk@Za@fA}@Pi@Gg@iA_@As@vA
+SH	Shirak	Província		ykoAs{tAJdFXtAjAbC_@tJ@tAb@~BCf@n@FvBo@Zg@HsA^uAjBmCbDo@pDyBjDOrAx@l@MjArAh@Zn@COj@ZODn@Th@|@dAXIxAyBP@?k@q@mAcAu@{@qDz@gEAqAa@i@@sAbA{@HYaBeG]i@_@j@mB[@zBgAd@s@~@}AkBcBaAEpBo@`@UbBkAn@YDcBm@JeAKi@k@Me@e@_AOU|BQLe@e@]B_@v@gA`Ae@vA
+SU	Syunik	Província		_hlAygxACy@Nu@r@_ArADzAQtBjAf@J\OTqBtA}Bv@oCl@u@Z?~@|@p@Jr@QnDeCbFiBjDsBMcCuAqDUmDtAoGiClAuCg@oBDaAXaBdD}@@a@m@FeAn@yBw@uBE{@_@V_BpCyAl@mBnF}@Zs@Y]_A]iDa@Ou@L]s@YQa@Di@x@AdEsAfBCbAt@hCJdAIj@uBfB_@lBg@~@wBjAg@v@iAhF{AhBj@`AfDxBhBa@jE|@
+TV	Tavush	Província		uknA{rwAo@?cAq@o@mAwAkFk@s@sAe@k@BYxBkBtB}@|BaAQm@JBt@h@pBEj@YvAG|AcCjEz@PWpAa@X_AUDeEe@cA_@@yAbCSdEWJi@SuBhAt@|ASjGZf@\Qf@wABo@r@wA^@f@hAh@F|@Q`@gAj@[vAfCFd@UpA~@lA`@Ep@eA^iCv@y@`AlAnCfAf@dCTZlBi@rB@\q@e@kFz@eCIqB[{@kAo@kAoDRkCr@y@TeAz@mA }boAo|vAShAWVy@DO]LoAx@U
+VD	Vayots Dzor	Província		szlAkbwApB|@tBFbDyCxDFPg@KiAi@w@Mu@bCiBN{BhAwBOwA_BuEm@uFk@NkE}@iB`@gDyBk@aAmCxAe@h@Sv@OnEU~@[@]~@z@bAb@fBZvFCdD\vA

@@ -1,0 +1,14 @@
+1000
+AL	Aileu	Município		tdPontFCg@e@gAc@c@Ia@Bs@}AFqDtAcAK_@z@CjApA~Ch@|DMPz@`@f@[|@Tl@jBVB^_@j@Nf@^\[Xu@bAYMeBWaAq@g@c@MIi@_@q@C{A
+AN	Ainaro	Município		rsPe}sFz@i@J[p@UlAE^YZkAxCl@o@_Cu@qAG_@LyBuARcAYk@N[\q@lBm@XaADmCi@Wo@?aAQ]_F_@o@EBzA^p@Hh@b@Lp@f@V`ALdBPIp@D^b@tAx@p@?Nz@
+BA	Baucau	Município		p}OwjuFZqA@iBc@_BEaB|@iEWa@}@FoBSd@g@vAa@Xu@KqADs@Ra@KYo@UUo@^oB|@_A{AaA{@oA_@NsCzC}@Wi@t@q@Nk@\nBtGeAhAUxBk@lALrAb@`AR~@pA`CNbE\e@f@SjDOj@J
+BO	Bobonaro	Município		faP}isFnBLVZ`@xA`EzBh@h@d@bAn@CdBZv@YPWDaAsAkDWY_AUC_@fA}AfAm@h@?|B`@r@Od@iBn@WDiAMoB}@OcAt@CcBg@S}BQg@m@Ku@gBCLn@B|Bm@RcBNeGhC]hBc@LBhA
+CO	Cova Lima	Município		d|PamsFZBDvAl@`AAZk@p@Cv@J`Af@^z@FdBWVMpAcBx@AdAk@vC_@gBiC[_D}BiBWu@sAgBk@gAoAyEyCm@[jA_@XmADq@TKZ{@h@Jt@f@l@|BPf@RBbBbAu@|@NLnBEhAo@V
+DI	Díli	Município		tqOiwtF|@~DNjB?z@Ob@t@t@MjADn@l@fBrAMR]LQi@}DqA_DBkA^{@Mq@{BqB f_OagtFXLlA~Al@Rh@[p@oBc@m@wHkBOd@b@t@
+ER	Ermera	Município		jpPi}sFO{@q@?uAy@_@c@q@EQHcAXYt@]Zg@_@k@O_@^WCm@kB}@Ug@ZAt@VfAbAvA`@pD~@nCR~Ab@M\iBdGiCbBOl@SC}B
+LA	Lautém	Município		pbPoovFOkF]y@{A_C_@cDqCoCmCuDyA{AmBqCa@Sg@LYd@WxAWj@q@ZAf@|@~A?`BkBrFRj@nClEd@tAPtAKfAb@~@j@]p@Oh@u@|@VrC{C^Oz@nAzA`Az@T
+LI	Liquiçá	Município		bbPunsFS_B_AoCa@qDcAwAWgA@u@{@a@S\sALJl@EjDd@bCh@pAIhAVt@XbCdAx@l@PdBD^mA
+MF	Manufahi	Município		p}PkmtFgAqCQsCo@aAN{CKe@iCiEcA^oBlDgBlAaA`Cq@|@yATuBKCr@H`@b@b@d@fABf@~E^P\?`AVn@lCh@`AEl@Yp@mBZ]j@ObAX
+MT	Manatuto	Município		`uP_euFqBsDuBvA{@TuAHsCvAe@E{@_AqBm@Ye@Jy@eAaAk@KkDNg@R]d@d@pCEt@g@nAc@nED|ALj@l@a@zBpBLp@bAJpDuA|AGtBJxAUp@}@`AaCfBmAnBmD
+OE	Oecusse	Município		v|PearFHzA`@d@d@bEf@dCZz@pA~@zA`GnBaAn@u@H}@{A{AO{@J[r@s@bAa@zBGWgBk@k@cADy@_@y@EUMMa@q@{@aAs@cEo@
+VI	Viqueque	Município		nqPsjuFWw@aAoOWsA}@gA{BgAwAmAMqA{@_BOoBeA?{@U}@~@_@nBTn@n@TJXS`@Er@JpAYt@wA`@e@f@nBR|@GV`@}@hED`Bb@~AAhB[pAKx@Xd@pBl@z@~@d@DrCwAtAIz@U

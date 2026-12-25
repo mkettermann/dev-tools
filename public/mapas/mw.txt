@@ -1,0 +1,29 @@
+1000
+BA	Balaka	Distrito		dy[{icAXHpAMjCd@fDrBx@CbSrCTgLSoAwA_AqA{Ao@_@sH}AsBiAe@s@k@K_DS_BBuATs@t@
+BL	Blantyre	Distrito		th^wccAOu@u@aAwBsAOyA}BuEuBv@iF?iCZ}CkAEn@WJ{Au@E~@MRuBrAe@l@iAh@`@|Bt@hAn@^lEhAn@\fAbCVV`@BzBCh@XP\xEY^kFbAUv@\jADnA\JeATEn@Pf@M
+CK	Chikwawa	Distrito		t{^opcAeCZgHhGqDpBBRg@Lo@QUDKdAoA]kAEw@]cAT_@jFIhLyCdKh@`BtAzAp@TlCDv@UbAwBvEiEv@GbEn@nDqAd@g@N}Cj@k@hCw@tB{BjAc@nAyCxBqAjA}AbBq@l@sAuAw@gAiBq@Du@WiDgD
+CR	Chiradzulu	Distrito		`j]kscA|CjAhC[hF?tBw@?kAL_@dBaB|By@l@_A_Bo@qLXqBg@]zAa@l@aCfA}@rA{@@Vz@
+CT	Chitipa	Distrito		twQcv`Ac@tD|@zCCrAa@dAoBx@qBtCKb@\`AO|Ab@x@m@hCuE`G@f@r@bAnCMNSOo@j@{@t@?nC`@t@WHY_@gAHU~@UNk@sCc@Vm@BkBZg@lAe@\Cv@Tx@Wt@gAbBeAt@mBfCm@bFnBdBJb@[fAaDbBoBPs@jBgB~E?xBs@xAwAxAg@b@]Du@rBQqFcPaWlNCtCoAlBSlAcBdBo@AUy@{@_Ba@]Ii@g@g@eAe@s@{@]cAqBP{@ZgAE
+DE	Dedza	Distrito		t`Zw}aAx@b@~AxBnCfApCtBnA`@`CbCb@|Bn@XzBPPNf@tDdAxAnAbDfAh@jCP`Aj@hAzAx@]^y@MSaDWm@]Ki@nAkBDw@yAmDMu@ZmGoAu@[_ACoCcAeEA_A]k@XiAVOg@cAN}Az@_BEs@m@qBmEwHaMVIrJpAjBm@v@qE`CsCtC
+DO	Dowa	Distrito		niY{g`An@y@tBJjEk@\Sl@{A@uBwAoInDq@RUHkBOyBLoAf@oBpAgBSqCg@sABuB]u@i@}AYSS@o@j@gA@KXh@rA?r@eC~C{ASqC\`@fBk@dCBvA_@lCh@`CCtBWTuCPoBj@oAp@iB`CeAN`B~@b@v@pA`AAl@c@t@DZRDlAY
+KR	Karonga	Distrito		jtSyrbAGh@kAd@s@?_AWoCv@oFi@mDf@sCbAcALqAYyAX}BrA{FhEeBbBcBZUz@iE`EYx@eDbDcAdC~AfBp@\xAc@bCPXFvAlA_B|AwAxCsAhBn@tBDr@~Aw@fADz@[pBQ\bAr@z@dAd@f@f@Hh@`@\z@~ATx@n@@bBeBRmAnAmBBuC`WmNdGgIOw@RwA
+KS	Kasungu	Distrito		jdWsm`A^r@^LD^~@HVPVz@jB~Ad@xAYr@L|A|Av@l@nAb@Z?Ru@^Q`@Hl@^r@k@l@z@`A~EdCxA`@pCKbBsBn@Qv@HxBt@|E^bAIdBu@ZHPz@|@p@lAb@nB\U_Nh@UtADtDqAhGuGaBeBq@IaAHi@Qg@y@qEcBmAXSEE[b@u@@m@qAaAc@w@aB_Aw@gD_@Sc@w@gBmAw@wAc@M_@a@eAqCyA{@iAaBOAgC`Bc@h@Ir@L`COVi@L_AA{CYVx@y@tAh@pBE`AYt@yAdASlAmADmA_@uAp@aCBsBw@WV
+LI	Lilongwe	Distrito		vrYib`AhDdB~@Cp@\`ADx@Xv@U`A_AhDuAnAFlAMdBTnEy@d@DxIgEx@mB`BcAx@cBdBk@iA{AaAk@kCQgAi@oAcDeAyAg@uDQO{BQo@Yc@}BaCcCoAa@qCuBoCgA_ByBy@c@C|@l@hBIZY@]U}@gBw@C\t@CtBf@rARpCqAfBg@nBMnANxBIjBSToDp@vAnIAtBm@zA]RkEj@uBKo@x@f@x@h@P`AIp@H
+LK	Likoma	Distrito		~lVkwbAPXdCp@h@?h@YLg@_@uAuAu@s@Eg@NU^ tkVcobA^f@^CxBgB@]i@i@cAQ}@Z_@x@
+MC	Mchinji	Distrito		laYqg_AvD|@b@|ATNnBJPXHhA|@nAIzANPf@H~@WLgCVu@~BuAlAnBt@K|@_EX]tBcBzAWLOAe@XYxBHvAy@Gc@_CyAa@aBcAc@KSV]xC_B|AyCv@UfC?nAq@bAqAe@EoEx@eBUmALoAGiDtAaA~@w@Ty@YaAEq@]_ABiDeBiGtGuDpAuAEi@T
+MG	Mangochi	Distrito		znZ_zbA`MWjEMjC[~Cw@lHgF`ByC@yPmAFkAa@Pm@`BwAj@kC?{@_CmDw@KoAHi@c@a@eA_@oEOm@k@w@oPfM{FdCaZfVqIzJe@z@
+MH	Machinga	Distrito		fy[u{cAr@u@tAU~AC~CRj@Jd@r@rBhArH|An@^l@WHa@m@mARmBaA{AF_Ar@_D[_Bi@y@FcOmAHq@MgOaFAbAQLeM^uE~Dj@v@Nl@^nE`@dAh@b@nAIv@J~BlD?z@k@jCaBvAQl@jA`@
+MU	Mulanje	Distrito		ds]y_dApBf@pLY~An@vDYv@Fz@t@x@Pp@_@_D{DKm@JoATa@p@_@Js@{@[{@oFBy@Kg@aCmDi@S{BHs@MIp@\jAcBhCPp@bAlAoDfACXi@j@eAPwDLM`@qBaA]IWNnBzB
+MW	Mwanza	Distrito		f{]{zbAyEXQ]i@Y{BBgAnTnAD~@VdDzBxCeK
+MZ	Mzimba	Distrito		|lTu_`Ax@ErBo@|AqAnB_ArBl@rEjCn@A`@p@lA?ZPi@p@\R`EGbBh@Zg@?cB^[bJa@hADjAZfB_@bDd@vDlAdCB^MnAoAjE{@z@e@VgAk@qCXoBFWh@Ab@XXwBVWrBv@`CCtAq@lA^lAERmAxAeAXu@DaAi@qBx@uAWy@mDyBo@{Cu@uAS{AgA]w@u@YZHpBq@xBK~A_An@gBRcCvAi@t@E~@Wd@aBNu@a@kBaCAfCk@j@[z@[NiAm@c@eBwA_AuEd@mDk@uChBiB?mBUk@WsBiCMm@VyAEq@]a@qAe@e@g@LqAa@yAOGa@AiAVk@b@sDl@i@t@WDaEs@oCSwBnAiBlClBXJPUvEXdCPLt@Oj@n@Kr@w@f@BhC_AxA?l@nBzA~@|AYTuAQqAVU|C
+NB	Nkhata Bay	Distrito		hsTooaAnCR`Er@VEh@u@rDm@j@c@hAW`@@NF`@xAMpAd@f@pAd@\`@Dp@WxALl@rBhCj@VlBThB?tCiBlDj@tEe@vA~@b@dBhAl@ZOZ{@j@k@@gC?iAt@eAb@oA`@sC?mSeBEcBi@aPoJcEoA_DS{BLYSOcAFsRuCFwFrCy@tA[vAXbA_Bx@e@g@o@v@eB\[ZGb@q@XoA~AoEv@q@Iq@g@?|V|@nA
+NE	Neno	Distrito		tn]u{bAa@CWWgAcCo@]mEiAo@_@u@iAa@}Bs@wAUfLVTATwBNg@v@yAbMlCSr@Fr@b@p@lA\TbB`@Vf@|@d@Pb@^XzDQ
+NI	Ntchisi	Distrito		bzXet`AdAOhBaCnAq@nBk@tCQVUBuBi@aC^mCCwAj@eCa@gB]a@iGPyCh@yAU}BVMHOdAg@Fq@IKL^zAhAVTVMp@YVs@AgBx@aB@dApC^`@b@Lv@vAfBlAb@v@^R
+NK	Nkhotakota	Distrito		|uVebaAjB`Ct@`@`BOVe@D_Ah@u@bCwAfBS~@o@J_Bp@yBIqBX[v@t@fA\RzAt@tAn@zClDxBzCX~@@h@MNWMaCHs@b@i@fCaBN@hA`BxAz@`BAfBy@r@@XWLq@UWiAW_@{AJMp@Hf@GNeALI|BWxATxCi@hGQkAuE_BmD?}N{CjAmIGo\lBc]rG?lSa@rCc@nAu@dA
+NS	Nsanje	Distrito		xr_@mccAnAc@b@uAnBqBBuD^k@|@QhCBt@VxAhC|@L~A_Ar@DZ]NiBDiEKqBqA_@sCP_A]u@jAUH[[uB?g@q@_Cp@kDLuBlBa@`BmDrAgC_EmCQ[|ARf@Ib@uBnBrHdAhDfDt@Vp@EfAhB
+NU	Ntcheu	Distrito		||ZwzbAlEvHl@pBDr@{@~AO|Af@bAfD{AzCwC|@_@bAAtBX~DiArFObCaA`@BpB`AjAUv@VvCUxAcMf@w@vBO@UWUcSsCy@BgDsBkCe@qALYIaBxCmHfF_Dv@kCZ
+PH	Phalombe	Distrito		ln]mkdAVO\HpB`ALa@vDMdAQh@k@BYnDgAcAmAQq@bBiC]kAHq@iASiZ}@FdFj@zBhAjAjBfD
+RU	Rumphi	Distrito		flSwhaApFbPv@^pB`DjB`BpBt@\fAn@|@M~A`@dClA|@P\?~@~@PHOCs@V[zBUr@aCT}CpAWtAPXU_A}AoB{A?m@~@yACiCv@g@Js@k@o@u@NQMYeCTwEKQmBYhBmCvBoA_DuG}@oA?}V}B{@wA?}BYs@Fc@c@YD}@n@i@Yk@@yA|@kANDhZSvANv@
+SA	Salima	Distrito		bjYktaA\`@pC]zARdC_D?s@i@sAJYfAAn@k@RAXRh@|Av@B|@fB\TXAH[m@iBB}@xBwArCuCpEaCl@w@qAkBHsJcb@_Ga@hCA~GKRoBz@_Av@?|N~AlD
+TH	Thyolo	Distrito		|__@iycAuAy@kAZ{AMkAc@q@k@q@^y@Q{@u@w@GwDXm@~@}Bx@eB`BM^?jA|BtENxAvBrAt@`ANt@pDqBfHiGdC[tBoBHc@Sg@
+ZO	Zomba	Distrito		zv\iucApAzAvA~@RnAr@vAhAi@d@m@tBsALSD_AzAt@VKDo@?i@W{@z@A|@sA`CgA`@m@\{Ag@wFoB{B}@WkBgDiAkAk@{BGeFsAE{KfBGbOh@x@Z~As@~CG~@`AzASlBl@lAI`@

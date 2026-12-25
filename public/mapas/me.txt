@@ -1,0 +1,22 @@
+1000
+01	Andrijevica	Município		qsrAwle@D~@d@\f@{@lBKr@@hAfAz@{@g@qAPm@j@_@dAQkAwCgAgAs@cBwAbBa@?Ye@k@jEo@vAa@xA
+02	Bar	Município		wrqAkid@k@|B`@b@h@F?n@c@zChAm@tAcBXIr@z@^UJc@h@U?kAf@]Rg@ZP\OlAoBj@CPiEs@OaCdA?u@XmBc@qCsBnD_@Ra@U_B`CGx@a@hB
+03	Berane	Município		{|rAaif@EVwAxBfAx@xAhGQzBL~@\p@d@vCr@f@VNxAIAU`@yAn@wAj@kEXd@`@?vAcBc@_G_@Vg@Ci@y@s@N_BOc@c@
+04	Bijelo Polje	Município		y_sAodf@s@fA_AvBeA|@EVFRl@dA?dCe@vAqB|APx@UbCg@jA}@`AvCf@bAv@Vv@t@Vf@@NmBZ}@ZyC\s@f@]lAH~@qAe@wC]q@M_AP{ByAiG
+05	Budva	Município		gqqAiuc@]y@XYWm@J_AzBu@lAsBs@{@YHuAbBiAl@c@Pe@x@i@nDJDZP
+06	Cetinje	Município		igrAolc@dAc@b@c@dA[bA}Bz@UjABZNlC_AKEh@oDd@y@b@Qb@{C?o@i@Ga@c@j@}BgAq@eAOaDvEsAtCUFI]F[k@A}@g@i@p@k@tAc@@i@Fa@d@aAjBG|B[x@QpAb@Np@x@`AJTZ
+07	Danilovgrad	Município		wfrAq~c@b@Aj@uAh@q@|@f@j@@^oBD{HgDk@s@{@q@Ug@BeAqAg@lAu@Du@ZQbAfBCXdA[rEHj@`@fAl@`@x@BXX
+08	Herceg-Novi	Município		kerAucc@Nf@d@QJFI`ATj@bC?v@c@l@kAr@ET[Hg@Q`@y@OSd@O?TuEMyAwAh@s@j@s@jB exqAemc@}@Zi@bDFXTHn@aALLp@{ABgA
+09	Kolašin	Município		cwrA}le@g@hED`GeAxC`Ax@SdFP`@ZTx@Qd@S~AX~@IPcAt@[t@Ef@mA\_CYcDaA_Bg@GUgADkArAURo@d@g@iAgAs@AmBJg@z@e@]E_AyAH
+10	Kotor	Município		g|qA{lc@}@aAJ@Zm@dAs@dBf@d@h@d@g@ZAX]h@_Af@a@IS_CF[QmC~@[OkAC{@TcA|BeAZc@b@eAb@H|ACrBv@fAbBcBr@kBr@k@
+11	Mojkovac	Município		wxrAene@_ApAmAIg@\]r@[xC[|@OlBA`AJ\`@z@J~@TZh@DfASf@{@dAyCEaGf@iE
+12	Nikšić	Município		ifsAyjc@pEc@GfEPnBj@z@lAd@`@?rCmAx@x@`@A~Ak@rAeA~@kAt@SrALBsBI}ACk@U[aAKq@y@c@OPqAZy@F}B`AkB`@e@h@GCyAYYy@Cm@a@a@gAIk@ZsEYeAgBB_AH_BYe@RK|Ba@nBoAzCUbAk@~Fo@bAgF|C[`A
+13	Plav	Município		akrAi{e@r@bBfAfAjAvCRAl@^~@C|@c@p@aBCeAgAoC@_BKs@eAgAWi@Ts@YWuA@cBw@[RoApB
+14	Pljevlja	Município		elsAwde@k@fAgBlAyAtB{ArAkBrHa@r@s@^y@@m@g@EnCl@t@JpAG`@iAjABl@t@jAVv@^HV_A\Yf@HGk@hAsAvB{@rA{@V|A`Dq@b@o@GmCXwAfCkGn@iAfBiBK]@aAg@Au@WWw@cAw@
+15	Plužine	Município		oosA{ad@}@|@m@Bi@bAIn@FtBLd@`@YJt@hC|F^^Po@vAtAp@^z@N^eDZaAfF}Cn@cAj@_GKSoAFm@|Aw@JqAg@m@s@GiAFUa@?u@h@q@R
+16	Podgorica	Município		qirAwie@e@f@Sn@sATEjATfAf@F`A~AXbD]~BdApAf@Cp@Tr@z@fDj@EzH_@nBGZH\TGrAuC`DwEdANfAp@`As@`@iBFy@~AaC_GiFs@Ek@[wBaCo@gAeB}@o@mAgBa@cBiB
+17	Rožaje	Município		worAodf@Qg@z@uEg@q@y@AUQ[{ASaD_CQ_@`@m@xBw@hBQv@MbCjFlBb@b@~AN
+18	Šavnik	Município		kdsAadd@GTFhAl@r@pAf@v@Kl@}AnAGJRTcAnA{C`@oBJ}By@P[UQa@ReFaAy@g@z@gARq@|CaArA?|@Lj@cAhADlBY^
+19	Tivat	Município		exqAemc@@e@Vc@^Be@i@eBg@eAr@[l@b@BjAm@v@LUZ[pA
+20	Ulcinj	Município		gaqAikd@t@ENJ^k@|@StAwGtAmBiA?a@`@]Dc@Om@LOg@a@Ik@`@e@DiAK{@c@WHb@pCYlB?t@`CeAr@N
+21	Žabljak	Município		aqsA}cd@l@f@LTIBxEGp@St@i@`@?Pq@X_@EmBbAiAMk@?}@`AsAp@}Ci@EU[K_Aa@{@gBhBo@hAgCjGYvAFlCc@n@

@@ -1,0 +1,16 @@
+1000
+CE	Central	Distrito		n_h@qsm@~xBk`BjUiQXi@r@oDpAyA~IkGzVqj@sDgD?cAqDmBh@[mAgAGq@w@CqCiAMSFSl@[?a@S]gBNLY}AkAJo@WGYZg@?Dk@POi@[T_@Ge@e@\WWUiAy@oByBkB|@Uk@m@Uu@BM\LL[w@w@KkBc@sAc@]m@Ii@JOSu@Me@e@w@QTmAeAeBx@w@JYM]_Bg@Q]m@Z_@@D_AI_@c@Js@_Dk@cAw@_@aCPSWe@uBo@y@sAa@_ALg@qBw@Ya@kAYMqAB{AgA_@mBoAgA}@gBSkAIcD\}Bk@kA?_CUeAkAoCi@kDU[_A_@FcCYa@yBkAkCNmBsB}@i@ScG_AiBEs@ZgDKc@{BvCgBdABzDKhAc@hA{@z@kAd@uANsAGiCoAe@DW^m@rBc@nF}BdH[zAaAfBSzBl@pDqB|GKhAClFa@hGs@tAKrCw@pBLjGk@hD?lCeAzCqB`B}BfAwDh@}JzC_CdAoBtAgEZkC?wHgAqBi@cCFaH_@iFb@yG~B_@lAObCqAhAc@`AQjEmB`FS`DQ`@wAnAu@zC[ZqA^a@`@q@nAk@xCsB|Aw@pCkAi@gAz@a@xEm@lAgAp@aO~DyGhDwA@uBe@?~{@f}@AxC_JfNJh@JjBtg@C~AXlBQn@oBtAwAjBgBt@Nr@Md@wAfB`@jCh@v@T~@~@|@f@@^pCe@jA v}i@eku@MZNb@_ADMcAcA[ESZO`@BPUl@P |cg@edr@MkALm@nAFIfBs@~Cm@K
+FR	Francistown	Cidade		~lh@ext@Sg@}@@]f@[F}@c@OZb@tAd@XVl@tA^LGHmAWI
+GA	Gaborone	Cidade		tzn@}tq@fFfF~BSh@WNeAQaC_As@q@?gCaBm@A
+GH	Ghanzi	Distrito		n_h@i~g@f{@GhAX?b}@vpACBk_ENogC}UiK_yBj`B
+JW	Jwaneng	Cidade		~zn@{mo@eBzIlKBOmJ
+KG	Kgalagadi	Distrito		|zm@y_l@gUDqCb@GpCmEFkAGOOEoBa@g@kD]Cj_E~x@Af`@IzAuA`C}CZeBrAyCzEwGrFiC~@TXS`@kA`AEh@}@v@Hv@c@rAYj@{Ax@QC]|@HFSQu@TY`@z@^Lt@@hAwAr@Oj@v@b@BT{@tANz@wAb@SbCi@v@TOy@tCkAlDQlCBd@EvBiA^DlBtArCrAbCpBbBz@fAtA`Cb@lB?|Au@tDl@dCK~Bo@`AgArA_@iDaIMoBlAcDr@gG?}@m@oDBoBg@gDA{Al@oCBiD\aDOk@eBuCgA_@}CPUWYsBAaE[}B_AuB{AcBiBkAeFeBiAqAg@S{@}DuEwEI_APyAMa@wBeAkAuAsBsA{@Do@_BiBa@k@?}@b@_CoBi@L]`@[@sAg@sBcBgBAe@k@mAd@kD}@}@uAwB_Ac@gAq@WgAmAWo@Fo@l@a@{AaEY}AEcBx@eF]_CF[rAkA`A_CvCsEh@g@^oBhAs@`@kAxAkAvB_DQ}BXi@j@Dy@yF?gBl@yArCiCx@sALcB_@gC\wAiDZe@t@OxBsEfFmA`Aa^f@_An@qFdGK|@J|z@Ix@m@L
+KL	Kgatleng	Distrito		z_m@gyq@de@|BbH|@dBr@pBZ~AOv@qBfBcD`B}ChBkBaAaFK}AT{C{BaCcDiA{@q@wBwDoCkCiAyEo@iAc@UoDe@wACsOkCu@Gg@L_By@OBFp@lAfAi@ZpDlB?bArDfD
+KW	Kweneng	Distrito		nyk@}tp@|UhKOngCjD\`@f@DnBNNjAFlEGFqCpCc@fUEz[ebBdB{IzJyg@vBkFLkEcHgHgFgFw@pB_BNqB[eBs@cH}@ee@}B_JjGqAxAs@nDYh@
+LO	Lobatse	Cidade		|dp@mdq@UJdCj@?w@]c@S?IT_@WWL
+NE	Nordeste	Distrito		~ai@ktu@kAd@Gb@k@ASZy@YUDqBx@s@l@}@F[PaFtD}BhD}BrAuDYoBLqBEy@c@aD_@oAD_Dp@mCi@mAEc@Ng@~@?nA_@dARpBS~C?`FFdAd@jAbCGpBh@vHfAjC?fE[nBuA~BeA|J{CvDi@|BgApBaBdA{C?mCj@iDMkGv@qB ~lh@ext@a@~AVHIlAMFuA_@Wm@e@Yc@uAN[|@b@ZG\g@|@A
+NW	Noroeste	Distrito		nbd@}uq@}Cr@uEzFuCfAqCJgAT_CvDaC~AeA~AeCbCaA`@}Bb@cB~@cFhBsA`Cw@t@gCpAyDfAw@?kDqAWbC?nA~@`AX`A@|@i@R`@t@BXWNJ^e@p@[K@Tl@j@v@zEd@n@Nr@ZJ^nA`At@bA`BlDrCRhC{@bA_@B]d@_A`@UVGl@F~AjClBYhA?pA^dAnB~An@`ARxA`CjDKf@l@dAdADvArBhAx@H^`EzDVfAdAdAVdA?b@SXsANqBn@i@[g@RcA~@_@OqAp@UjAiAdAPRMl@w@?qDzB}@?Kb@u@HUb@h@nRzGrn@rGlm@d@h^tpACztAG?gtD}j@Ed@kA_@qCg@A_A}@U_Ai@w@a@kCvAgBLe@Os@fBu@vAkBnBuAPo@YmBB_BkBug@i@KgNKyC~Ig}@@
+SE	Sudeste	Distrito		|}n@azq@l@@fC`Bp@?~@r@P`COdAi@V_CRbHfHlCd@bA`AlAFnD~@JC?aBFSZ?pVjFj@KlAqEqHsAeJoDcCk@aB{@iACyDoAsGP_@}ABeBy@_BwAoHiBjB |dp@mdq@CWVM^VHUR?\b@?v@eCk@
+SO	Sul	Distrito		`ko@mdq@MjEwBjF{Jxg@vGMNlJmKC{[dbBnr@Fl@MHy@K}z@J}@pFeG~@o@`^g@lAaArEgFNyBd@u@hD[p@wC`AiBLeAMqCXyBq@yEqAwBg@yAImAp@{Fe@_LaAoCuDaGyHcCmApEk@JqVkF[?GR?`BKBoD_AmAGcAaA
+SP	Selebi-Phikwe	Cidade		v}i@eku@W}@m@QQTa@C[NDRbAZLbA~@EOc@
+ST	Sowa	Cidade		|cg@edr@[hCl@Jr@_DHgBoAGMl@

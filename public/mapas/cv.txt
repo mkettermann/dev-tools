@@ -1,0 +1,23 @@
+10000
+BR	Brava	Concelho		_`bHdoaN~BjHn@lJ`CjFxJoA?lGvIqB|IpBiCsCrFiCxF}JjEuC?sCiE{B{F}I}HgAaTdAaH|B
+BV	Boa Vista	Concelho		_vyHh_zL{VcAoIjA{EhLkOhEgCfEwJtj@z@dJrHvCrDhEs@lMcIrYkDpF{FfDjRnDru@wEjJzJfBfHfGnEbJjBzJNjL{B|EuF~Jy\jI}Mg@ki@qBqJ{JyU{_@qk@wJsA}DsDuErA
+CA	Santa Catarina	Concelho		_qgHhgoMfCxBt@~DhTaGdGO|XxK`Dq@dGsErOsCfFwQ|CcFlSCxIsHaJsIyCyJiGoDk@eLyAyC_Hk@{EgE{MhHwJhA}MqQaJl@}CvBtFtGk@xCuHj@uQzUaJUvAdW
+CF	Santa Catarina do Fogo	Concelho		wacHlsyM`@vUbDpU~UzD`M_E~H_L_AaSeMeM{E`A{EcBcGM
+CR	Santa Cruz	Concelho		c`fHlhlMzCoVfIMjC{HsAcHdKoMhGyLmBiGyF}Bs]tO}G?A|HyH`JyErCd@jHiJbNfWzT|CwB
+MA	Maio	Concelho		y`jHzubMyBhFfB~LcC~GyBuCuCtCnGlGoG?nGbPpBu@b@}ArN|GvHnLdHnB^gIvEoAbG|B`DxGfF_D~UhH|FyBhFeFnP{ZdAiGYuGkAgBmIiD{BaPyN}HeP[sb@|EuYD
+MO	Mosteiros	Concelho		wacHlsyMkNpB_T`GyHtDoFxG}AnLd@|KpJpZ`q@ya@cDqU
+PA	Paul	Concelho		_gmIruhN~C}ZtO_YaJqGuEa@oChAiKxL{BtMyAhB
+PN	Porto Novo	Concelho		mumIjalNjQnTVbVxDxG~OlN~G~AlIoBlEaPnMoGph@IvFs@lDqFBsDsByK?uVgBcZuIqNmNgKePePaPud@qGaGsEgPsQwPuO~X_D|ZfExWbJn[sLnS
+PR	Praia	Concelho		gdbH`wjM}Ei[eZwMiCtC{A_CyFdK`AlKjI|NnBhPxJgA`IaG
+RB	Ribeira Brava	Concelho		evdIva{MfLsDhGdEfGeE`@sPhHkJtRsB|i@fFtQYqV{Dm^aQiIyGiHkW~DyXvSio@Kck@q@aFoT?jAzAaLxQkD`McCpr@yK|`@zCfh@yBvFePbU{B`L
+RG	Ribeira Grande	Concelho		mumIjalNdQ}`@rLoScJo[gEyWqRm\gMF{ClAiCxDkA~GN~N_FlMhA~HxPbe@nBlM
+RS	Ribeira Grande de Santiago	Concelho		ijcH|dnMrScWzIw_@tAae@zB}MiJdDaI`GyJfA{CjIqO`AmIrFgGtH_ID^zIzEfE~Gj@xAxCj@dLhGnDxCxJ
+SD	São Domingos	Concelho		mecHpfkMoBiPkI}NaAmKxFeKsFoIeEiCiH}AwAnD}HnDkC`EgO|GxF|BlBhGiGxLnBjIjRxSzElKlIsFpOaA
+SF	São Filipe	Concelho		q{bHv`{Maq@xa@xIxTvIdNhLbJ|MtGzKnB|KsBzJsGh\}b@vIiT`BaW}HgYmR{TeEeCcFH_F`BdMdM~@`S_I~KaM~D
+SL	Sal	Concelho		{acIvy~LyFeP_DcCyKdCeFsFmBg@yX}BcNxKyJx@ad@y@eD~CeOeHuCjAuMtM`Qx\xH|K~Z_@|DaCdAmFhC?dExDhJz@dKY`HsAoEeLvQmH
+SM	São Miguel	Concelho		gqgHtrmM`JTtQ{UtHk@j@yCuFuGgW{ToNtMcNnHmChDcAxI
+SO	São Lourenço dos Órgãos	Concelho		iedHrzkM{EmKkRySoBkIeKnMrAbHkCzH~NdB~GlKLjC~HE
+SS	São Salvador do Mundo	Concelho		qvdHjolM_@{IMkC_HmK_OeBgIL{CnV|MpQvJiA
+SV	São Vicente	Concelho		m~hIxueNqAcBuDpA}DpDgBfErF|Id@fEyGxB?fCjCtBdHrPnG{BpB~FJpRvAlGlFbH~IfFhLtAyBcGbEaB`GgJhN{j@sGmKcC{_@iDgNsF_IaE]uGt@eJ~DuAzG{D~G{DfD eucIli_Nx@dFfFy@tAgOaHsB mdgIlzbNdG`H~G?bGaHpCwJfFsBjDmD[oVoC{IeG[uAfFnCfFuAvJqLhEaHbG
+TA	Tarrafal	Concelho		_qgHhgoMnAm[wAeWi[sQuCwC_Qn]oJjGmFaGwIjB{D~H~EtJeLzB?tCdLlPfCeLdGbPzBcFzH}EdKeDnIcAvIpF
+TS	Tarrafal de São Nicolau	Concelho		evdIva{MfHj\fM`D~LwBpIgIfDcS|AgBtRiBvMiJdVyGrFmDuQX}i@gFuRrBiHjJa@rPgGdEiGeE

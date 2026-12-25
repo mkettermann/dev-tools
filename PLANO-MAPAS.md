@@ -20,9 +20,9 @@ Medido no Natural Earth e na API, em dezembro de 2026:
 
 | Grupo | Lugares | O que fazer |
 | --- | --- | --- |
-| Com divisões | 177, com o Brasil | Um arquivo por país |
+| Com divisões | 176, com o Brasil | Um arquivo por país |
 | Sem divisões, menores que 500 km² | 49, com Mônaco | Só o contorno |
-| Sem divisões, só com divisões pequenas | 11: AX BH DM FM HK LC MU SG TC TO UM | Só o contorno |
+| Sem divisões, só com divisões pequenas | 12: AX BH DM FM HK KI LC MU SG TC TO UM | Só o contorno |
 | Sem divisões, com uma divisão só | 7: EH FK FO GS GU IM PR | Só o contorno |
 | Sem divisões próprias na fonte | 5: GF GP MQ RE SJ | Só o contorno |
 | Antártida | 1 | Só o contorno: as divisões são reivindicações |
@@ -74,7 +74,7 @@ do mundo somam 3,9 MB, ou 1,6 MB compactadas. Hoje, o site guarda cerca de 3 MB 
 
 **Pronto quando** os seis abrem pelo clique, pelo teclado e pelo link, e os mapas abrem sem internet.
 
-### Fase 2, versão 1.15.0: todos os países com divisões
+### Fase 2, versão 1.15.0: todos os países com divisões (concluída)
 
 - Os 171 restantes, por continente, com as tabelas de correção completas. É a fase mais trabalhosa, pela conferência de nomes
   e códigos.
@@ -85,7 +85,7 @@ do mundo somam 3,9 MB, ou 1,6 MB compactadas. Hoje, o site guarda cerca de 3 MB 
 
 ### Fase 3, versão 1.16.0: países sem divisões e o que sobra
 
-- Os 71 lugares sem divisões que faltam, além de Mônaco e Singapura. Os 14 grosseiros vêm do OpenStreetMap. O limite
+- Os 72 lugares sem divisões que faltam, além de Mônaco e Singapura. Os 14 grosseiros vêm do OpenStreetMap. O limite
   administrativo dele inclui o mar, então o contorno sai da linha da costa.
 - Distrito Federal direto em Brasília. `#estado-DF` continua valendo e leva ao mesmo lugar, com os dados dos dois.
 - `PAISES_COM_MAPA` removido, e README, AGENTS e licença atualizados.

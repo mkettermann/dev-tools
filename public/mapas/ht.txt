@@ -1,0 +1,11 @@
+1000
+AR	Artibonite	Departamento		kud@n_lCmBt@y@Hu@IgA`@e@nAcAjA}BH_@bA@`@`@d@Af@r@?Pz@[dAaBrB_D|@Sn@a@VcAQ]h@Dh@k@D_@h@o@VGz@r@pAHh@bBzBXvCg@rFFlA|A|ApBLv@kECa@v@eAjCoHdBkBN{BhAe@a@dBtAOPh@]p@XFnAC^uAt@[Cv@Nt@lBbAhCqAr@aBb@K\PPvB^rAr@GxEwEy@}@ZuJz@i@f@eBrAeBD{DYo@_Ca@wCPeB[kBPi@Qq@t@qCK
+CE	Centro	Departamento		owd@tqkCvCxGBd@cA~@Sx@xBzApCJp@u@h@PjBQdBZvCQ~B`@Xn@EzD`As@|AaEpBwBp@wCq@}C[aDbAyEx@yA{@_BgAe@iAK_DPe@HmAnAeAl@RbCa@D_AaDkDsCgAaBcAa@wBIgAzC_A`ADnDObB
+GA	Grand'Anse	Departamento		q~b@nboCkAc@o@k@O^YHgAs@Hb@Oj@Nn@s@nAGnBe@pAHd@c@XEpBmBdGOnAEfCDT\PAfB`@xAv@pArAW^b@zAVXb@XO`BdA|@s@hASG}E}@uHOkEfAeGF_Bo@Be@[A{A ikc@fcoCt@CZo@?_AYm@k@?[p@C`A
+ND	Norte	Departamento		_oe@~ukCYb@ExAe@r@HvBS`@o@QUZ@d@n@b@Jd@SpAf@KLJ?YZXPGEj@aA`@Ji@K?uA`B]JDXMv@g@~AP^Qv@a@r@q@h@tBpBUhADZb@Dn@W^i@j@EEi@\i@bAP`@WRo@~C}@`BsBZeAQ{@s@?@g@a@e@Aa@^cA|BIbAkAd@oAfAa@t@Hx@IlBu@Ry@bA_ACe@wCyGeB`@aBbBShA[Su@E}CpAcB?Uy@{@i@
+NE	Nordeste	Departamento		_td@jckCw@j@g@Hu@wAwBy@wAA{CV}Bv@aCByAVM~CJLd@CTy@n@Ni@z@JdBe@RAoAc@[ILa@nEdAbB]x@lBXz@h@Tx@bB?|CqAt@DZRRiA`BcBdBa@dBuDNcB
+NI	Nippes	Departamento		s`c@~tmCDrAy@hC?lFw@dDWzHJtAf@dAO\H~@Ob@i@Ha@nAQsAPoAK?Fu@Yg@a@?QfA\bDx@dAfAr@XIN_@n@j@jAb@DcC\iAc@k@CwB|@_ATk@lAd@VeBW}Fi@eCVwHMm@Lo@rBkCtAO`As@wADsBa@e@\o@N_@`@Ap@u@Bq@]
+NO	Noroeste	Departamento		qff@dhmCLbBh@tBV[d@}AFi@OcA~@oE`@iEm@Uo@nAmBjG yie@`ymCqBM}A}AGmAf@sFYwCcB{BIi@s@qAF{@c@EE[TiAuBqByAxEm@jEB~Bd@tBMd@Bl@Rd@\L[p@LfCYlBDx@c@l@t@f@n@fAhBrF@tBV^?mBL?n@zB`CpAhBS~@qARiAF_EIuAe@g@l@eAViA
+OU	Oeste	Departamento		ezc@xilCsAdBg@dB{@h@[tJx@|@p@kBz@cAlEgCf@eAEo@fBsBJ_Bv@mBVIx@b@nC?nATF`@cAxAXZ[lIL|@v@p@bCfAj@t@PlAc@jDX|Ba@Ie@lDVjCl@Kp@\t@C@q@^a@n@Od@]nAu@K{C^URk@i@w@d@eCm@g@u@ORaAe@m@EkASW[qCgAeA]aADgAh@yACy@|@s@FeDIiDfAyIFoH|@eB]qDe@WUVw@fCo@hAkA~@a@jBc@Ji@_@]BcFrEWa@OkAZuCYkA}BcBy@xAcAxEZ`Dp@|Cq@vCqBvB}A`E {zc@tanCr@g@\o@l@qDjBqD~@iJ~@q@IUe@Us@E}ATcAx@aCdHyC~K@xA|@bBTFj@S
+SD	Sul	Departamento		yqb@frmCaAr@uANsBjCMn@Ll@WvHh@dCV|FWdBmAe@Uj@}@~@BvBb@j@]hAEbC`@~B@zAd@Zn@CG~AgAdGNjE|@tHF|E\Mb@kAd@_@d@uAFc@u@}BJe@MMh@uBf@KLUb@yBfCaElAoAlD_C\GXu@E}CuAPuArAu@c@a@c@_AmCaAwAW@Hi@w@w@`BZU[s@YG[x@@HSMc@L[cA]OYv@o@u@gC?aDLeCJ?HbBXHBQKwBh@iGf@iAPkF {ib@xxnC?|@[^NVOVZN|@qAHoBQaA[?OZ
+SE	Sudeste	Departamento		exb@jqmCrB`@vAEnAGVyBv@yBSu@HmBa@w@Lw@g@LQ{GVkBQQmAJGI\_A[}CAqNYmFjB_Hh@eAvFiF_B]yA@cB\e@EyDiB\pD}@dBGnHgAxIHhDGdD}@r@Bx@i@xAEfA\`AfAdAZpCRVDjAd@l@S`At@Nl@f@e@dCh@v@Sj@_@TJzC

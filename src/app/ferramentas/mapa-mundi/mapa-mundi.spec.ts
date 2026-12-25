@@ -91,7 +91,7 @@ describe('MapaMundi', () => {
     )!;
     expect(botao.disabled).toBe(true);
 
-    elemento.querySelector('[data-code=FR]')!.dispatchEvent(new MouseEvent('click'));
+    elemento.querySelector('[data-code=AD]')!.dispatchEvent(new MouseEvent('click'));
     await fixture.whenStable();
     expect(botao.disabled).toBe(true);
 

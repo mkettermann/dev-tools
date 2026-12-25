@@ -1,0 +1,44 @@
+1000
+BA	Baranya	Condado		g`yAcuc@{@lEyEpEPlAaAbBDp@`AnBkD\eAf@}@jAy@@G|@NjFlAfAKdBTd@j@L\f@RbFfDvD`@|@@`BTzAn@x@xBE~@b@h@tBxBy@f@^z@W|BcCx@DNl@At@RSv@_HZy@v@g@g@_A?iDf@qEYaB?cDf@cB?k@b@eAUaB\a@B[YaAiAeBLk@Ms@s@uAgBeBm@Q_@m@Cc@t@kE}@y@Na@[h@g@m@mCw@oDz@ q}xAszb@KdBbC~AVt@WfAsAnCo@]i@b@mASkA{BPaDc@sAhEcB
+BC	Békéscsaba	Cidade com estatuto de condado		{czA_jh@aAmAcAb@mAWyAxA}@~DdBrA|@tAnEw@
+BE	Békés	Condado		mjyAerg@OiB`@eAO_AZmBGiAh@cAIc@oA_BOyAcAi@cC[[a@K{BWm@yBfAg@EcBuAqBSY]AsBOk@_BoAU_Be@c@e@Ea@~@]AeCsAYi@Y{AYQ_BBcAuBcBk@s@hAb@dC|AfC?tAXhCI`AWd@q@Qa@tA_@XgEEy@f@k@`C[nDmBtFLf@hA`ALp@rArAJjBtBvCXTd@I~@lAvB_@z@Rj@lCe@v@Zl@Kx@t@v@EhCn@lAx@T`A]x@gGf@}@rJLf@_@Py@rBdAf@MXRrA@K_At@b@@cBSiBVQCg@bAw@~AR^O {czA_jh@FhIoEv@}@uAeBsA|@_ExAyAlAVbAc@
+BK	Bács-Kiskun	Condado		alzAydf@Kr@Fd@OZsAGk@k@QcAB{@e@[Qd@_@@ZcBq@c@QrAOJq@oAqAjCj@pBdArAm@xBH~@bAxA@f@t@B^|@?dA~@z@xA?pA|@k@lAqBn@{ElCqAg@b@eB]g@}C|Cq@hAMhCzAx@h@tBx@h@Lz@i@f@w@Os@m@y@Fi@x@MfA`AtEpAtCTzDbAh@jAXzCWp@v@vAVh@AdBqBfCa@~@f@f@x@h@fCf@t@fF{Bz@EtD|@|Ai@hDAV^`@rCT@?o@XM|@f@J^I\RNf@WNk@l@tA@gAnD{@lCv@f@l@Zi@o@aCJiEu@JWo@?uA{@Ae@]Mm@Jm@f@]Pk@DeFeAo@Ug@MoCs@s@c@aBi@e@Ss@q@T{@{BScE\_C_EtBw@Ek@]{A@Sg@B}C[w@KiBcC{@{AVm@|AqABc@kAPmDs@eA{Ec@c@NUf@qAuA
+BU	Budapeste	Capital		wq{Au_d@dAJ]cFh@cBD{@oDaIkAm@oBzEDj@WDoBlEB~Ap@dBJvBtBQfCeA
+BZ	Borsod-Abaúj-Zemplén	Condado		cp}A{gj@Ep@r@hADb@GvBLpDhAvGBz@M|@}@bBgC`CiBh@MjCeAl@m@vBRhFNf@|@p@J\_@rAz@|Es@pCGrDk@lBIzAc@x@I~@tAzQ|A?bBxB|DdBjBzAv@fBe@tAt@rBEfAvAz@r@dCfAsBMk@z@uAB{@l@{@?eAa@y@CgA`@cAoB}BjAmBs@_AEkBaDoHf@uA?gA^iA`C_B|@?v@m@j@Ir@`AVtD_BrE{@`AR|E^hAnAXzApBf@Mz@_Af@Gb@`@pD_DhA}AjBcAx@iIMyAIqCeAcBkBiAMmBgAHm@s@gBA}AcBm@Os@Kg@c@e@uAEsAc@[A_@n@{ASwEa@q@}@U{@`@c@Cw@e@e@y@EqGVmA@kA_AwCEw@{@gBOeDeCcDLqAWu@
+CS	Csongrád-Csanád	Condado		aryAmfg@x@`@z@dAlBv@p@|AGtB_@tALhEn@CGzB\XbA_@Vg@h@BFn@yApACn@VXfAX^m@S_AJc@~@mBgAoAEaIu@q@b@_Dr@eBO_Cc@eA_AU@u@IOoAR}@gBm@z@_@N_BScAv@Bf@WPRhB elzAm{f@h@fCb@~@MhAm@fAr@dFaArC|@`BpAtATg@b@OzEb@r@dAQlDb@jApACl@}AzAWbCz@JhBZv@C|CRf@zAAj@\v@D~DuBz@{CeAuGH_C^sACw@mCKUSs@RWtBiBGa@mALuBu@eAlAoAA{@}@@c@b@wAPqBQTm@pAa@m@o@eDeAV}Co@kD^eAhCqDYSg@LsBeAQx@g@^sJMg@|@
+DE	Debrecen	Cidade com estatuto de condado		ob|Asai@M\iBYnA|BvG`CdBE?gC~Ag@j@qBnAY?wB_BoBIkAv@qAiBgCkAg@}BEqA`AaAjANfAv@~@`@zAq@v@uDnAHdB
+DU	Dunaújváros	Cidade com estatuto de condado		exzAu_d@i@rBlAlBlBZbA_@nAeDwAWq@w@
+EG	Eger	Cidade com estatuto de condado		au|Ak{f@m@t@}ARM|AdA^Rp@hCe@dDXjAk@?wAe@m@y@?_@k@KcAc@a@g@F{@~@
+ER	Érd	Cidade com estatuto de condado		qo{Ai_d@eAKsBtDNr@dCo@|@tA`BaBDeA]s@
+FE	Fejér	Condado		qzzAo`d@aB`CeCn@qAC}Au@cBUa@^EdAaB`BkBlAy@Ms@TuAdBkBnALpI^`AbAh@fA|B`@dBZZj@k@PhBoBrDAf@d@`@H~AhBLv@b@vAaALdAt@Jt@Wv@sAnBgAVw@n@[bCNp@U`B\pAjA~BsAjCNv@MW}ElAkCd@eDCYs@o@UqAxCkCH{@}@_DiDaEg@wAS{AoAdDcA^mB[mAmBh@sB wi{Accc@?u@f@kAxBRh@m@v@?dChBW`Ap@xBcCl@gAz@gA|AwCoEu@s@Fe@
+GS	Győr-Moson-Sopron	Condado		qg|Aw|a@DrB]fDo@`CoArBI\F|@sAzAUxAcE`Fc@|@i@pHbBdEZSn@j@PYpAd@d@~BT?\gAp@_@T\jCSl@o@r@vIIjAs@\jAhBKnB_@n@r@x@`AFQxD`@`ANoCfAs@d@H^{@XOv@V`@nAnAGLZf@w@NgBb@u@Ey@_AuCZq@PaDsAuEHq@zAb@cA}DXs@r@m@SmAq@gAOwD`@cAFeAQ[IyAi@g@JgBYw@XoAm@uAS{ATeAUc@NgAe@AjAcCaB_@w@TKQHk@a@Um@l@oAi@a@x@oDD cf|A}ra@EyAdC_Ad@NnApE?~Bf@lA_@fADZeA`A{@sBaBe@m@aE
+GY	Győr	Cidade com estatuto de condado		cf|A}ra@M~Al@`E`Bd@z@rBdAaAE[^gAg@mA?_CoAqEe@OeC~@
+HB	Hajdú-Bihar	Condado		qt|Asfh@l@N|AbBfB@l@r@fAILlBjBhAdAbBHpCbBo@t@kAXaCf@}@tLeB~BHbBv@lBuFZoDj@aCx@g@fED^Y`@uAp@PVe@HaAYiC?uA}AgCc@eCgAkAcBwDgA_@_AoAsAGcDkAiBqB_@}Bw@g@eEXo@e@kBwDUkBe@j@sBf@a@`@bAzAa@r@s@IeAx@s@hC@bAzBlBm@lAgAnHaCzE{E_@i@RM|@\lANbIVxAwAbD ob|Asai@{@YIeBtDoAp@w@a@{Aw@_AOgA`AkApAaA|BDjAf@hBfCw@pAHjA~AnB?vBoAXk@pB_Bf@?fCeBDwGaCoA}BhBX
+HE	Heves	Condado		qo|A_}f@JbA^j@x@?d@l@?vAkAj@eDYiCd@Sq@eA_@L}A|ASl@u@{AqBoAY{ABW`@kAlBnB|Ba@bABfA`@x@?dAm@z@Cz@{@tALj@fAhCTrAXHRe@t@k@~@MDz@\p@~A^x@jBQX@`@`Ap@Vp@Y~@Zv@rBdBNhAvCzD\[Jq@t@b@xDqCa@kBEkBXeAyBoCFm@S_BNmA|Co@p@iBQaBk@p@c@}DL[vAy@ZmA|@_@j@Jb@U\c@|@_DIo@i@u@OiAkAu@aDaJo@K[i@WJ]oAy@o@y@hIkBbAiA|A
+HV	Hódmezővásárhely	Cidade com estatuto de condado		_vyAseg@iCpD_@dAn@jDW|CdDdAl@n@qA`@Ul@pBPvAQb@c@|@At@YZN`@}AMiE^uAFuBq@}AmBw@{@eAy@a@u@c@J~@
+JN	Jász-Nagykun-Szolnok	Condado		gg{Ae_h@cBw@_CIuLdBg@|@Y`Cu@jAcBn@LxAx@n@\nAVKZh@n@J`D`JjAt@NhAh@t@Hn@}@~C]b@c@Tk@K}@^[lAwAx@MZb@|Dj@q@P`Bq@hB}Cn@OlAR~AGl@xBnCYdADjB`@jBz@Rt@e@Z}@CkAdAIdIaNxBKd@a@wD{EbByBjAgCbAs@XL\|@x@g@ReA`AB\|@JbB{ArEOtB~AHzA_AbAoB^}Bx@nBp@nANKPsAp@b@[bB^APe@d@ZCz@PbAj@j@rAFN[Ge@Js@`AsCs@eFl@gALiAc@_Ai@gCaA\y@Uo@mADiCu@w@Jy@[m@d@w@k@mC{@SwB^_AmAe@HYUuBwCKkBsAsAMq@iAaA
+KE	Komárom-Esztergom	Condado		}t{As|a@nBDZkClAa@Fm@a@cFw@c@iBMI_Be@a@@g@nBsDQiBk@j@[[a@eBgA}Bk@fBy@dAg@Sq@Vg@u@VuD`AaAh@NMqIa@q@yAkA[u@u@^IgBFiBeBTSqAHk@Se@QZ{@HqA`AIdA]`AR|AvAtCBx@]dCCvA^xKh@tCBhAOtFPhMdAUnDE`@y@nAh@l@m@`@TIj@JPv@U
+KM	Kecskemét	Cidade com estatuto de condado		cuzAuue@CbBaAvC}@zA\f@c@dBpAf@zEmCpBo@j@mAqA}@yA?_A{@?eA_@}@
+KV	Kaposvár	Cidade com estatuto de condado		muyA_va@]t@b@TjBLh@n@jBu@tBQi@mA\aAoBaAc@aAkBP}Bz@
+MI	Miskolc	Cidade com estatuto de condado		a~|Aq~f@Va@zAC_@iAS}Ez@aA~AsEWuDs@aAk@Hw@l@}@?aC~A_@hA?fAg@tA`DnHDjB
+NK	Nagykanizsa	Cidade com estatuto de condado		kryA{h`@y@PGo@oAx@iANc@t@wARBrAnAJFx@bFIf@oAHgB
+NO	Nógrád	Condado		ab}Akcf@PpAvAvDdBnD`Av@SzCaDk@w@cAu@M[`@DjCw@tACh@l@xEjC`Al@Ap@jBClGt@jCSvFHlEVzB~@aAzAEh@dAfAo@tBwFAaDt@iLVmAbBaAbCSm@wBO{BwC{DOiAsBeB[w@X_AWq@aAq@Aa@PYy@kB_B_@]q@E{@_ALu@j@Sd@YIUsAgAiC
+NY	Nyíregyháza	Cidade com estatuto de condado		kv|Asti@EhB{@?[x@b@jAYb@DbBvAt@|E\p@aG\aAMmBaAm@eAEIaAsC?]h@
+PE	Pest	Condado		gyzA}je@|@{A`AwCBcBAg@cAyAI_Al@yBeAsAk@qBpAkCy@oB_@|BcAnB{A~@_BIyAu@oAfAWp@e@`@yBJeI`NeAHBjA[|@u@d@{@SyDpCu@c@Kp@]ZNzBl@vBcCRcB`AWlAu@hL@`DuBvFgAn@i@eA{AD_A`AZ~DR`@hAt@j@dBd@W|BXb@MlAcC\aAHeApAaAz@IP[Rd@Ij@RpAdBUGhBHfBt@_@Zt@xAjA`@p@jBoAtAeBr@Ux@LjBmA}@uAeCn@Os@rBuDuAe@gCdAuBPKwBq@eBC_BnBmEVEEk@nB{EjAl@nD`IEz@i@bB\bFbBf@\r@`@_@bBT|At@pABdCo@`BaCcAi@U{DqAuCaAuELgAh@y@x@Gr@l@v@Nh@g@M{@y@i@i@uB{Ay@LiCp@iA
+PS	Pécs	Cidade com estatuto de condado		q}xAszb@WOiEbBb@rAQ`DjAzBlARh@c@n@\rAoCVgAWu@cC_B
+SD	Szeged	Cidade com estatuto de condado		ejyAyqf@a@|A[Ou@X@z@mAnAt@dAMtB`@lAhBFVuBr@STRlCJQs@Bs@gAYWYBo@xAqAGo@i@CWf@cA^]YF{B
+SF	Székesfehérvár	Cidade com estatuto de condado		wi{Accc@u@f@Gd@t@r@vCnEfA}AfA{@bCm@q@yBVaAeCiBw@?i@l@yBSg@jA
+SH	Szombathely	Cidade com estatuto de condado		mj{Aep_@Gr@^~BMhAVHpEwA`@{@c@w@LeBaDa@_Bj@
+SK	Szolnok	Cidade com estatuto de condado		_b{Aodf@NuBzAsEKcB]}@aACSdAy@f@]}@YMcAr@kAfCcBxBvDzEVq@nAgA
+SN	Sopron	Cidade com estatuto de condado		ad|Ays_@u@\KVi@~CErAThAhAb@n@rBO^x@|@j@sCGw@X_Ba@aAPyDaAG
+SO	Somogy	Condado		mtyAyi`@Fn@x@Qr@a@l@H^d@l@nEg@p@RlAf@SpAgBnAcA|@iBt@q@z@}BJyDhAoAfCu@J_ANQLt@J?XiAYUx@MMwADU^KYi@DiDb@}CvAmBnAQ@u@Om@y@E}BbC{@Vg@_@yBx@i@uB_Ac@yBDo@y@U{AAaBa@}@gDwDScF]g@k@MUe@}Dx@Qj@qAP{Ae@oA{@wCU{Bw@gAcA]sBw@LkCO_CrA_@bBEjBrAtFlA|BNxArCfJtBvKHdB\pAEdCl@nAxAlAfGMtDzA muyA_va@KcC|B{@jBQb@`AnB`A]`Ah@lAuBPkBt@i@o@kBMc@U
+SS	Szekszárd	Cidade com estatuto de condado		qpyAatc@eATg@d@Bl@d@NAvAt@hAv@Vd@]a@_Av@KV_AuAgAl@mF?m@WQa@PLr@c@TCRXXY\
+ST	Salgótarján	Cidade com estatuto de condado		w~|Aa{e@y@tBIn@PfASd@v@bA`Dj@R{CaAw@
+SZ	Szabolcs-Szatmár-Bereg	Condado		{|{Asgj@qBwAeAScBaCUgAAmD}Aw@G{@r@sCFeA]uCyAcCU_BUOk@L[Uu@oCyAsA_AzA[a@eAYwA|@wAhDZhBHnD_D`BcCtCJ|AOlANn@KZeB`Bg@TeACQN@bA{A]]jC^vArD|CVt@MpAdCbDNdDz@fBDv@~@vCAjAWlADpGd@x@v@d@b@Bz@a@|@T`@p@RvEo@zA@^b@ZDrAd@tAf@b@r@JLqCvAcDWyAOcI]mAL}@h@SzE^`C{EfAoHl@mA{BmBAcAr@iCdAy@r@H`@s@cA{A`@a@rBg@ kv|Asti@Yq@\i@rC?H`AdAD`Al@LlB]`Aq@`G}E]wAu@EcBXc@c@kAZy@z@?
+TB	Tatabánya	Cidade com estatuto de condado		ax{A{`c@cAi@_@aAi@OaA`AWtDf@t@p@Wf@Rx@eA
+TO	Tolna	Condado		_ozA}}c@RzAf@vAhD`E|@~CIz@yCjCTpAr@n@BXe@dDmAjCV|E\rBfAbAzBv@vCTnAz@zAd@pAQPk@|Dy@JeBmAgAOkFF}@x@A|@kAdAg@jD]aAoBEq@`AcBQmAxEqEz@mEm@uAOj@g@VSOH]K_@}@g@YL?n@UAa@sCW_@iD@}Ah@uD}@{@DgFzBg@u@i@gCg@y@_Ag@gC`@eBpB qpyAatc@?cAX]YYBSb@UMs@`@QVP?l@m@lFtAfAW~@w@J`@~@e@\w@Wu@iA@wAe@OCm@f@e@
+VA	Vas	Condado		kt{Aen_@f@jAbAtEg@p@\l@jACZVN]vBcAZJf@zAnBNRy@|@NJYScBVYnBnBZON_AT@p@fCJuAd@c@RjCYv@C`Fr@ZVv@p@Pj@hBtA~AXx@LqAOqGh@{@Fm@ZE`Bz@`A_@x@y@C[`@ADOoBkBcAP?_Bg@sAs@g@y@{AwB{AYkAGgEa@eAHqAe@UUiFa@qAkAc@@o@XS@k@u@w@g@sFiJn@yA_A]@s@uCu@lBiAxAs@l@Yr@bA|D{Ac@Ip@rAtEQ`D[p@~@tCDx@c@t@OfB mj{Aep_@A_@~Ak@`D`@MdBb@v@a@z@qEvAWILiA_@_C
+VE	Veszprém (condado)	Condado		kq{Acr`@hAyAt@mBr@tC\AxA~@hJo@f@rFhAmBbA`@`MYjCX~@}@_@iByAmAm@oADeC]qAIeBuBwKsCgJOyAmA}BsAuFDkB^cBqAkAaB]q@TcCOo@ZWv@oBfAw@rAu@Vu@KMeAwA`A`@bFGl@mA`@[jCoBEkAbCd@@OfATb@UdARzAl@tAYnAXv@KfBh@f@HxAPZGdAa@bANvDp@fA c|zAmdb@SpAtAd@\j@MxA}ClB_Ae@s@Ca@d@_@CEsB}@WMaAh@y@vA}@
+VM	Veszprém (cidade)	Cidade com estatuto de condado		c|zAmdb@qE\wA|@i@x@L`A|@VDrB^B`@e@r@B~@d@|CmBLyA]k@uAe@
+ZA	Zala	Condado		oezA{}^PmAd@Kp@tAZOp@kBlAiAf@cAtA[|@}BW_@d@aCdBiBX}@b@W[[PmAXg@OSl@u@|A[SmAf@q@m@oE_@e@m@Is@`@XlAIfBg@nAcFHGy@oAKCsAvASb@u@hAOnAy@e@_FuD{AgGL^hB_A|@kCYaMXcAa@iAlBt@v@Aj@YRAn@jAb@`@pAThFd@TIpA`@dAFfEXjAvBzAx@zAr@f@f@rA?~AbAQ yjzAsy_@oA?a@dA{BFQuC~@cBxCa@
+ZE	Zalaegerszeg	Cidade com estatuto de condado		yjzAsy_@e@mEyC`@_AbBPtCzBG`@eA

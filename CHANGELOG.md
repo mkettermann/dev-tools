@@ -9,6 +9,48 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.15.0 (2026-12-25)
+
+O Mapa do país chega a todos os países com divisões grandes o bastante para um mapa: são 178 lugares na lista.
+
+### Adicionado
+
+- Mapa das divisões de mais 170 países, com o nome em português ou no idioma local, o tipo e o código de cada uma. O clique, a
+  lista e o link funcionam como nos países da versão anterior.
+- Quadros abaixo do mapa para as ilhas distantes, como Canárias, Galápagos, Okinawa, San Andrés e Chatham.
+- Todos os mapas novos abrem sem internet. O aplicativo guarda cerca de 1,7 MB a mais.
+
+### Alterado
+
+- Dez países aparecem por região, como França, Itália e Filipinas, porque as divisões da fonte são miúdas demais.
+- A fonte ainda não traz algumas reformas recentes, como as do Quênia, do Nepal e do Vietnã. A lista está no
+  [README](README.md#mapas-dos-outros-países).
+- Kiribati fica sem divisões, porque nenhum dos arquipélagos dele passa de 500 km². O contorno chega na próxima versão.
+
+### Corrigido
+
+- Buenos Aires aparecia como distrito federal. Agora aparece como província.
+
+### Validação da versão anterior (1.14.0)
+
+A 1.14.0 ainda não foi publicada. Os itens dela continuam na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.13.0 aberta, a publicação da versão nova recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
+      por 3 segundos.
+- [ ] Argentina, Estados Unidos, Portugal, Reino Unido e Ucrânia abrem pelo clique, pela lista e pelo link da divisão.
+- [ ] Singapura e Mônaco levam às ruas do país inteiro.
+- [ ] Os dados do país aparecem ao lado das ruas, com a chave de produção.
+- [ ] Sem internet, depois da primeira visita, os mapas dos países abrem.
+- [ ] No Brasil, a sequência país, região, estado e cidade continua igual.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+- [ ] Alemanha, Japão, Nigéria, Rússia e Fiji abrem pelo clique no Mapa-múndi, com o mapa inteiro visível.
+- [ ] Em um celular real, um mapa com muitas divisões, como o da Turquia, abre sem demora.
+
 ## 1.14.0 (2026-12-25)
 
 O Mapa do país começa a chegar ao mundo inteiro: Argentina, Estados Unidos, Portugal, Reino Unido, Singapura e Ucrânia.

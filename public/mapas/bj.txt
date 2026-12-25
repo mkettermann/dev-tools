@@ -1,0 +1,13 @@
+1000
+AK	Atakora	Departamento		oiU}|Bb@~@EdAw@fCHj@I`@d@tBC|BlAhFkAh@@b@u@KOzDYdA\JPl@j@h@x@O`AtBd@PvAc@Zb@UZTZy@x@VHt@]|@\g@`BL|Aq@^r@f@VH|@c@dBQYpAt@`@RjA\AIg@h@?L[bAGj@c@f@Hi@`@MpALh@s@t@It@jAx@z@EP[x@JC|@a@|@zBp@f@DrAWx@\vALjCdC`A\`GOnB\zFX\OdVcb@pAY]iCl@iKWcBeC{E[kANwPw@Dq@k@YsD[oAm@u@mEH{Bb@{Af@_A|@m@V{@CiAc@aAs@a@u@KU}SDgBcAaBuBmAvAY~AkC`B
+AL	Alibori	Departamento		mwSynFiBHe@P[nAmBn@gAx@kCm@y@AqDf@oBj@wBSON?t@m@n@gPdKm@@eFkAgFiCm@k@s@n@_Bb@gCtBqBbFCVZt@e@dAmBhAeCb@sIxJcDjB_@~BkB~@iBhC\VF|B`AhA?~@bBt@HPQdAXp@Kb@p@zBWNCh@p@`@Qb@b@^BbBTn@`@P|CUxDcAt@m@Ts@z@CAv@x@j@Dr@n@Ft@Y`EfAr@ZrAjAx@TjAFrAdCtBpCfGfGzToKjCaBX_BlAwA`BtBfBbA|SEJT?_Bo@sHT{Hi@_I@mBz@cHg@aN_BaN
+AQ	Atlantique	Departamento		qoLatCBxQn@QdCt@vAt@bBBv@XjBLtAr@`FCnEdA|@Ej@]fBWu@}Mk@iGq@Qm@{@WiC}Be@{AF[v@e@T{P\qAR
+BO	Borgou	Departamento		kpS}kC`@t@`Ar@hAb@z@Bl@W~@}@zAg@zBc@lEIl@t@ZnAXrDp@j@v@Eh@Or@VfCQ`D`@|@AvBi@pBcB~@QxOtAd@l@@dC^jAtAZtDJdC]d@_@h@qAd@QjEn@`BBzAQj@a@j@iA~@yEJKdANJ_`@e@KYk@cAHuBa@e@\q@a@u@IsD@JyCC[k@w@EsA`@iBa@gCa@q@cKuCaC?wCj@u@G}@e@a@}@}CyBq@Jq@OI_@HiAc@aAs@MaDn@uAUqAoDSmAJwBkEwCg@UiDK_@K}@uA{AYw@ViCfCm@\e@@eD{AkAOy@s@Kg@Fi@`A_CE_@c@]e@KeBAyCeAsBMrAtV~A`Nf@`N{@bHAlBh@~HUzHn@rH
+CO	Collines	Departamento		qcPehC|@Nr@a@pD_@jDXz@WVLj@dAHpAUlAErAcAfC_Az@MtBqAtAUp@t@fFAtErACjBeA`@FjB~@bBL^[jDUng@DS{LPwAl@mBrBuCV}Hj@kCbDgJaBRcCuAUo@cCBqA]?wLiHKqA~@aBh@gA_@wKi@gBs@k@AyEjAwBQiAB}AaAaAOaPj@
+DO	Donga	Departamento		_rRwaCOvPZjAdCzEVbBm@hK\hChOG|AOfBHhBv@f@ElAq@Oa@x@WhEMnA[hAo@dH{GvBy@t@Ix[K@uEu@gFTq@pAuALuB~@{@bAgCDsATmAIqAk@eAWM{@VkDYqD^s@`@}@OeAOKJ_AxEk@hAk@`@{APaBCkEo@e@Pi@pAe@^eC\uDKuA[_@kAAeCe@m@yOuA_APqBbBwBh@}@@aDa@gCPs@W
+KO	Kouffo	Departamento		_vMmdBt`@EHzDlCe@nAiApCHzBc@r@Vv@uBBmAqBeLRaC|@yBw@YcBCwAu@eCu@o@PKLVbAw@rA_Br@O^mBjAg@v@i@XsDj@iEtCk@n@uCj@}EhBkAv@
+LI	Littoral	Departamento		wnKgyCVhCl@z@p@PWwFa@BSb@
+MO	Mono	Departamento		_cLibBrAl@rA{@dAAv@{@Bu@d@Gj@m@nAAl@gApAs@hHkA|@hHTh@h@OyBqOWmEgBVk@\}@DoEeAaFBuAs@kBM}@xBS`CpBdLClA
+OU	Ouémé	Departamento		atLo|CBrDP^pAt@f@BnBcApASzP]d@UZw@zAG|Bd@h@FRc@`@Cg@wLyB?uC]cClAsB~B}@f@iFf@gF~AcBR
+PL	Plateau	Departamento		u}M{hD?vLpA\bCCTn@bCtA`BS|BIr@[lDe@`A]lAiBbJs@LN?~@dBBbBSfF_BhFg@|@g@rB_CbCmAuCg@}BNi@WgAgAoBJ]hA{@V}BYiFj@gAs@]eASG}@~@o@XuAm@m@GkNh@_@SDgAqBIyElC
+ZO	Zou	Departamento		coMwvCcDfJk@jCW|HsBtCm@lBQvARzLjD?JaAjAw@|EiBtCk@j@o@hEuCrDk@h@Yf@w@lBkAN_@~As@v@sAWcAJMCyQg@CqAu@Q_@CsD?_AMOcJr@mAhBaA\mDd@s@Z

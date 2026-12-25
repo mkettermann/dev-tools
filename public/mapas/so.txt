@@ -1,0 +1,15 @@
+1000
+BK	Bakool	Região		krHibvAgAff@nAvFnCxRbKpXvGjIxAf@jCb@~@\`Az@z\{OfJf@fEcQoAsI{EgEcGkC{@oAoAsD?kCjCkMnPcGfJ?bBz@~CcGSoKf@cBg@oF{YR_I{@ka@nF
+BN	Banaadir	Região		e{BclwAgKgTXbHf@jC
+BR	Bari	Região		ygOk~`BiD_CmBs@[cAc@YiAa@{C?i@MsB}AeA_@uF_A}@c@_CmBkD{EeAy@iA[kDL]K_CsAwA}CkFiCoA?_Cn@eDLu@c@sD]w@JoG_BWDiCYs@UqDb@wCy@qBT{BO_Aa@kBsDq@qCe@mHJ_@rA_@Hw@Ie@RoBYD]q@eBe@SZk@NIjAT|@M`AyAnCkAxArAa@vAG^m@d@?Gz@z@nHEf@]NcAs@[oBaA]wAHc@IU}ASM}Cl@wRl@{AQ{CoAi@s@i@^CtAu@xA{AXuEOuEwAqBFeH}F{@O}ALoEwA]zAMbCo@hB?|CKf@}AtBUlE{AhCpApGKf@ZZd@dBX\~A~@pD^~CvCXd@PzA~CnETtA\t@?fAjBpD?zEMh@v@xBl@z@LzA_@jFZrA?fCJb@`@\tAj@`BlERdDS`Av@p@`@jAdBxQdw@?dp@?MqFzYg@~M{@bGkC~C{EfE_IRkMbBgEnKwBcGsDf@oF
+BY	Bay	Região		kdF_fsAnZf@rI?f@rI{@rS~dAnKjCoFnUwVvB_DwQod@oFwQgTco@gOz@{OoAwBf@_NcBoKz@g@bBRnK_DbGcB{@gJ?oPbGkCjM?jCnArDz@nAbGjCzEfEnArI
+GA	Galguduud	Região		swKewyAx`@d`@n[bY|Y_K~CsScB{JvGf@nKfEjRoAnKsNfTRhYsg@e\a[wFqDqPmOiHhTwj@{EwVvGgJnFc`@sN
+GE	Gedo	Região		omGkvrAr@jA^rAfDx]BbIN~@rEbI\b@|BTTZvp@ta@lUtUv@\jk@Eru@?{@g[oi@wLSon@_eAoKz@sSg@sIsI?oZg@gJg@
+HI	Hiiraan	Região		iyI{{wAjf@~b@Vx@e@vRv^eDja@oF~Hz@zYSf@cQnA_DRoFcB{h@{OsDcVoUgTSoKrNkRnAoKgEwGg@bBzJ_DrS
+JD	Jubbada Dhexe	Região		wmAw{oAwBc~@nd@oKrXgEKm[eEgE{KmJeBiBkUtN{YbQwB~CoUvVkCnFRnn@
+JH	Jubbada Hoose	Região		{kAo_oA`lA?fu@Wzj@}`@pA_@bDFuAoAwBgAw@qAuCkAgMeHiAIoBX?Kv@M\i@Ck@u@WVn@e@AmBwAo@Mw@w@yAe@YAc@`@kARyBM?Kb@KnDM_AwA_Bi@gAeAqASGd@SQM_Ce@}@u@q@}BqAKWi@IqIgHs@]sAiBh@MGEa@USXa@KiBmAU_As@IcAo@iCgCgEsF_U_SyD}DJl[sXfEod@nKvBb~@
+MU	Mudug	Região		{wMwy{At^x_@p_@v`@bOyeAb`@rNfJoFvVwGvj@zEhHiTgFuEwHwEoQcHuI}FaGmFkIgEiCoCgAu@uEaByMsH_SsJwCeAmD]_CVwAAeOuFqGaBkC{AaHsCkLsHuCcC{DkBaIxGSvBoFrNS~HvQb`@
+NU	Nugaal	Região		{wMwy{AvHo{@wQc`@R_InFsNRwB`IyGgJmEyBOa@QqCsBuAQk@Hk@f@uEi@y@c@qDmD{CaG}@aAmAk@oDw@yAq@uEfFg@nFbGrDoKvBcBfESjMgE~H_DzEcGjC_Nz@{Yf@LpF~E?ll@~\ll@~\
+SD	Shabeellaha Dhexe	Região		crFkryAbVnUzOrDbBzh@SnFoA~CbLcB~RwLv`@Rz@wBg@kCYcH{FwLcH{Ly@]u@sAsBiAeE}Dw@gBoBy@Si@u@YwA{BwCsCeFsGqDsCmFkGyM{K
+SH	Shabeellaha Hoose	Região		kkEwmvAf@nFnK{@~MbBvBg@zOnAfO{@fTbo@nFvQvQnd@zYcQjUuNiGsGgAwA[}@eC_Bu@kAyBaFuB{Aw@kBiDcDSm@y@Gg@_@eA}BcF_FqIqL}C{FgMiSqFqOeIwF{@vBw`@S_SvLcLbB
+SOMALILANDIA	Somalilândia	Área em disputa		utQuq~Aep@?ew@?CbBw@nDgAxC_@hCZhCC~Bl@tAh@nGd@p@v@Z`@fD\FPf@pAdAP|@VjJOlBDzFx@pBM~@}CtHK`AXhBI|@VlAfBnEt@fAZzAxGxInArFt@f@d@vA|@nAnAnDv@bAv@fGb@v@\fBGzCYdAeCnC]p@G|@p@pEw@vFsAzD?^b@GA^yAlAQ~AJ\v@^T~@hA`AjAfEfAz@hAnBr@zCWnCP^xBhCvB|D\zAbCzE?X`@Kt@~@F|B_@fHvAhIa@pFFvCc@pAsArCkEvF{@fB}BjCoCrE}CvDuDrC{D`EkJ~Da@bAgBpAaAPyD]_@H@Tx@b@{@zAUjAkBnBiBhAlAICh@s@r@p]xR|Cz@~@tB\^fBb@xB|BhDr@^Vt@hBh@CxAg@pAs@pCmCt@UvDW~Be@xBw@|@s@xB_En@o@z@c@~EoAt@w@nAmF~@e@|Hy@nA[n@k@ReAtAs@|@mA|Bw@fBM^YxCaGQuBN]pSuUj@mAbOap@lMak@`M_i@jN}l@x@sB?o}@ml@_]ml@_]

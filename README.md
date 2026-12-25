@@ -12,7 +12,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
-| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com 8 países |
+| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com 178 países |
 
 ## Dados e rede
 
@@ -133,7 +133,17 @@ npm run mapas-do-mundo -- AR PT  # só alguns
 - As correções de nomes, códigos e fronteiras, os quadros das divisões distantes e a lista de países ficam em
   [scripts/mapas-do-mundo.tabelas.ts](scripts/mapas-do-mundo.tabelas.ts). O script falha se houver código repetido, nome ou
   tipo vazio e divisão sem desenho.
-- O código faz parte do link: depois de publicado, não muda.
+- O script também compara as divisões com o contorno do Mapa-múndi e falha se sobrar ou faltar mais de 1% da área.
+- O código faz parte do link: depois de publicado, não muda. É o final do ISO 3166-2 ou, para divisão sem código oficial, o
+  `adm1_code` da fonte, como em `?pais=KE#divisao-KEN-1196`.
+- Bósnia e Herzegovina, Eslovênia, Filipinas, França, Itália, Kosovo, Letônia, Macedônia do Norte, Reino Unido e Uganda
+  aparecem por região, porque as divisões da fonte são miúdas demais.
+- A fonte traz divisões anteriores a reformas em Angola, Argélia, Bangladesh, Burkina Faso, Burundi, Camboja, Cazaquistão,
+  Chade, Congo, Costa do Marfim, Etiópia, Filipinas, Gana, Groenlândia, Indonésia, Iraque, Laos, Líbia, Luxemburgo, Madagascar,
+  Mali, Marrocos, Mauritânia, Namíbia, Nepal, Panamá, Papua-Nova Guiné, Quênia, República Centro-Africana, República Democrática
+  do Congo, Serra Leoa, Tanzânia, Tunísia e Vietnã. Elas só serão corrigidas se a fonte publicar as novas.
+- Ilhas muito distantes, como a de Páscoa, ficam fora do desenho, mas continuam no mapa de ruas. As desabitadas da Nova Zelândia
+  não estão no arquivo.
 - Para adicionar um país, inclua-o nas tabelas e em `PAISES_COM_MAPA`, em
   [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts).
 

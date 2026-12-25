@@ -1,0 +1,12 @@
+10000
+AA	A'ana	Distrito		xioG|k{gBwUkAmTtDuh@|AQ|LdGbt@`EbP~ZwKjYvi@t@cMlCiFfN}I_AgIlFqEdSaLvE_HfBuHa@eUmf@qA tvmGvm_hBnD}MiCqGmMfEpB`I
+AL	Aiga-i-le-Tai	Distrito		ramGjf~gBxFbUlMgEhCpGoD|MlM`DfLu@rDwKkYwi@
+AT	Atua	Distrito		llnGv|ugB`GpKm@dFsMwGyCpLaB`Zxc@rHzfAgGRkImDeIlE}K`@gKkAmYlCek@Q}N_HtCsRqE}UvRbMrH_InTfChWqGlTwXiCq@mOkEa@
+FA	Fa'asaleleaga	Distrito		tkiGjmdhB|gAyb@`ImJ|P_MySl@mMkAkYiRyLcBeNdH}JzAkMNkLhB_BtA{D|ImK?`Anm@
+GE	Gaga'emauga	Distrito		f}eGzoehBxkB~\JoMTgZPwUso@sGaAom@og@`c@uItK_EnLmAvL fwlGhwzgB`a@y@zA{K{`@P dnpGxo{gBkc@{Bi@vMlf@pA
+GI	Gaga'ifomauga	Distrito		f}eGzoehBrAjMtGlY|@vK?dp@zIbW~Cx[|FxMro@oClSe`@tAyeB
+PA	Palauli	Distrito		bkiGbdehB|qAcQ]_LfBeEjM}M`BsEp@iTwAyB}P~LaIlJ}gAxb@ `jiGzmfhBuAxeBvd@|QvCmFze@wLdH_NdLkJfCaEgIs_BcByGqzAxU
+SA	Satupa'itea	Distrito		ljiGj_fhBpzAyU}FqU}qAbQ |rhGzujhBqHnN~Rh\tCkEbEcO~\qT|E_Nwd@}Q
+TU	Tuamasaga	Distrito		fwlGhwzgBsAfKUrMth@}AlTuDvUjAjc@zBXaIbH_ThDuQpI_CnByBt@mDFmEaGyY]aIxCwR{fAfGyc@sHga@xwAz`@Q{AzK
+VF	Va'a-o-Fonoti	Distrito		zyoGh_tgBkNj^zA~Z_FpB_GyEp@lOvXhCpGmTgCiW~HoT llnGv|ugB_G~IrMvGl@eF
+VS	Vaisigano	Distrito		hbgGjzjhB|@zLSdTqGhV?hTbE`IrLyBhMqHhGeFJoJ|@qB~KiCrGoH_Si\pHoN

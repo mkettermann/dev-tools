@@ -1,0 +1,78 @@
+1000
+ABS	Absheron	Distrito		sbnA}e_BdB`B`@v@v@tDjAdANbAnCrDgAhDfAQjCmDzBqB\iIr@o@`AOrBsAhAUjAkAkBg@mA_AqALqAy@gBYqB}AmBGsETq@_AIsAqAcBM}GTwA_AuG_@e@}@lFTfAGl@_@f@XbBGdBqCfCg@jAhCpCjAPj@~B u|mAyz_BlAq@B{Ac@cAoA~@BpA
+AGA	Agstafa	Distrito		eboAkswAKiAl@K`APXu@{@UkAgAYyBo@{@eAUsBp@a@}@?qBsA{Au@iCgAvBw@n@i@k@WiAK@a@nDuA~GeA|ALfCy@dDA~@N~@|DnHXGtAcCNwAz@_CRgFhAM|Br@^KZV
+AGC	Aghjabadi	Distrito		srlAsu{AwA`A]s@{@Xi@a@S}@a@c@?_Bc@cCm@y@eGgA_FcCIh@mAV?Vz@z@KVJz@i@f@En@n@fBaDvBvDnIPbAaAlB^C~@pAl@|Al@Ff@{@d@v@PhAlBFZr@`Bk@ZeDa@kDv@m@fAj@N\vAs@n@aBlA]rAt@
+AGM	Agdam	Distrito		cdmAsezAf@eAQqAd@aBvAq@r@eAZqAt@PbDzBu@yCiB{@OwAvA_ERoB_Ay@C_AJ_AO]gAk@w@l@`@jD[dDaBj@[s@mBGQiAe@w@g@z@m@Gm@}A_AqAD|GDv@Kr@s@Pc@d@Ll@]`BXL^KrAhFbANh@p@t@\fAFBdA
+AGS	Agdash	Distrito		itnA}h{AdFpAfA@z@Y|@RZ^\i@TPj@Cw@qARc@fAP|@mAR?AcBn@Nd@x@\kBTOl@f@Je@IkAXUhAX^k@oAeBiBy@m@\Wv@q@\cC]]{@EkARkAcAGeBy@y@z@eApBmDJHnAa@pCLtA
+AGU	Agsu	Distrito		uwmAst}AqAqA_BMu@uAq@oC]]mA`DAhCWjAw@x@sAU_BuBa@@kAm@cDbC`Bd@rA|@bAtBfAdEb@XfAhC^b@z@LRd@Qd@fDv@d@u@IeAv@mAgAqBEyA\mAxCGd@sBbAk@j@cA
+AST	Astara	Distrito		icjAox}A`BoAn@_ADeBIo@}A}DT_EoIH`@`DDrD`@vACj@\xAXb@
+BA	Baku	Cidade		qenAs``B^g@Fm@UgA|@mF^d@~@tGUvAL|GpAbBHrAp@~@rEUlBFpB|AfBXpAx@pAMlA~@jBf@tB}@|@w@dBKjA\tEa@m@q@g@oA{Av@s@@]KYg@cAFy@s@{Bd@m@U}@aBcAdAoA^]Sa@kBuBF}BgDi@yCs@sBWcC_@qAk@w@o@L}@iB`@}Bv@w@?g@w@eBMqCl@yFlAkCvCaC[E_Bf@mEf@eAbA_@pAuBjA}@`GqBpBEbFl@bEk@bG u|mAyz_B]_ACqAnA_Ab@bACzA wumAuzaBs@CWZNx@OXv@OP] c|mAglaBc@McA~@g@BMLAv@n@?bAaAn@H
+BAB	Babek	Distrito		ywkAsbwA|@k@~Ba@Ks@t@oEOw@p@?ViATK\Pt@cAjAa@f@mAjANj@aAp@wCkAHu@g@}BxA}@e@gACq@tBNlDoAhCm@kACiJ]{@w@VB`@[Pe@Ck@h@cArDuAf@_@hAwBeC_A`BOzBuB|AbA|@nDz@`Dy@h@Vn@[j@Fr@pC
+BAL	Balakan	Distrito		uupAkfzAb@pCz@bB?d@Ub@a@JuB?Ob@O|DfDvB`BpBNhAMhC^d@bAPdB?xAY`@u@k@g@A[xAs@^kBC}@{@kB[kC]y@m@m@uBw@iBgEu@aAcA[
+BAR	Barda	Distrito		smmAyf{A_@B`AmBQcAwDoIy@oAM|COB_@j@iAYYTHjAKd@m@g@UN]jBe@y@o@O@bBS?}@lAgAQSb@v@pAk@BUQ]h@d@dArBdAZnFnB`B|AYtAuA^o@Ny@|BHnCY
+BEY	Beylagan	Distrito		cjmA}i|AoANIr@~EbCdGfAl@x@b@bC?~A`@b@R|@h@`@z@Y\r@vAaAx@_@LaA`B{ApA_CpA?iBoFcAuAaAS_BiD}@McCnE]hAaCm@q@z@][}@wBmAAsBfC
+BIL	Bilasuvar	Distrito		uplAkt|AXaAvAyBvHoI`BiCbCcBDTVU~AE\gAi@s@QmAeBaC?gAv@k@fAU^aAm@}@sBIiAgATcDiB]oAlAgBKgBi@oAxGKvAhApA}AtEnAlBlBtEmBhFcB`CoAlCGvB
+CAB	Jabrayil	Distrito		wrkAmmzAdAcAv@QMaATmBy@cCkFcDm@_BeA}Eu@pANpBeBlA{@lCr@h@vAWDdAV`@Dp@c@XcA|Bq@Hk@pBTh@~@]`AX]vC`@n@|@LxAcA~@Ex@_@
+CAL	Jalilabad	Distrito		_|kAok}AbAzCP|BZ`Ah@x@x@d@bABjBkAtAqBb@qBV]|BgAt@HCcCS_B`@cAt@w@ScBiBsBgA_Dm@^m@A@kAm@UJqAgCU_CfAkANkAOkB_BUbDhAfArBHl@|@_@`AgATw@j@?fAdB`CPlAh@r@]fA_BD
+CUL	Julfa	Distrito		yskAu|wAfAh@h@rAp@uBfAB|@d@|ByAt@f@jAIVwD@qD^eBs@e@uAbCmBWqAuA{CwAiBa@uBaCaBzC_@vB`BdBGp@e@l@xAfFv@W
+DAS	Dashkasan	Distrito		qumAunxAfAuAAu@gAOa@qBXgGKkCiBo@kA{A{@?sAdC{@r@_DiCcCtFg@~Ap@lAhD~C`AnC~B`@jBcA
+FUZ	Fizuli	Distrito		k{kAyh{A[{@aEgFc@sAg@wDoBgDqA?qA~BaBzAM`Ay@^z@rHl@rG`ArBRhCl@b@BkCj@j@NpAZ`@`@KCm@m@aBl@Oj@b@lASLfAn@Nz@mCdBmAOqB
+GA	Ganja	Cidade		ipnAioyAfCtA|@SDkAs@iAgAy@mAh@
+GAD	Gadabay	Distrito		wqnAkywAlA|CbAp@rA?l@[vAqBrASd@{@~BqArAuBjEsMyEkAkBbA_Ca@aAoCULsBO}@l@kB~CyCbBeAhAvAXjG@z@Lf@n@eAnCw@Ci@f@S|@AhA[z@ shnAs{wAOdA{@Ja@e@CuATs@r@Z
+GOR	Goranboy	Distrito		qvmAk{yAeAeAmAmEa@cB?uCsAaDcA{AOm@iA]QNF|@Mx@mDFi@p@EdAd@nAk@b@}BoBc@`AGpAy@l@}Cs@cDJoAQxCnDfDrFZPh@IrArBzA`@~Au@vBBX]b@J`C`DvCtCpBz@hC@X}E _bnAimzAUPY]Z[
+GOY	Goychay	Distrito		}jnAi}{Ax@{@dBx@bAFv@kAUsAbAsCc@iA@g@nAqE@aCNs@c@sAiBNoAF{Aq@u@rAo@nECtCm@|DV~@NtC
+GYG	Goygol	Distrito		gvmAwcyAj@{CRgDiCAqB{@wCuCaCaDc@KY\wBC_Bt@EtBfAx@r@hAEjA}@RgCuAwE~BpAz@lE|@\t@LpCf@hAbCuF~ChCz@s@rAeCz@?jAzA
+HAC	Hajigabul	Distrito		a`mAwg_BkAjAiATsBrAaANs@n@]hI{BpBkClDgAPFlBi@`BlAXp@x@X`A}AjF_@~ChBbAp@c@bAI`DH@yDd@sDPk@pBKd@sCb@e@VyCh@cAHgDlAEn@x@IkChA{CLeBPgDUeB`CwDeBJ}@v@
+IMI	Imishli	Distrito		uplAkt|AQAFwBnAmCbBaClBiFmBuEwAlAmCQaA~A]vBuAr@oCkAm@Hm@j@cAo@u@qAW_Ai@JSh@d@fAm@ZUbA\dBc@Dy@lCmAZ@^l@nA]bAHTzAN]bBXh@m@rAGf@Nz@a@Rz@rArBgClA@|@vB\Zp@{@`Cl@\iAbCoE|@L~AhD`ARk@eAIo@CoD
+ISM	Ismailli	Distrito		emnAgf|Al@}DBuCn@oEt@sAzAp@nAGe@aDPe@Se@{@M_@c@gAiCc@YgAeEcAuBsA}@aBe@uA_AyALw@hBkAvAoAtBGtC_CfIMvB|@t@bAXGv@l@Z`AS|@o@|@Dd@x@Jv@xAFrBbF
+KAL	Kalbajar	Distrito		ksmAasxAGgAJ[fAoAVEjCd@p@VbApA`Cl@NXJjCi@fI|@~Bn@ET_ANoERw@d@i@dDiBtAcCsB}DsBkAjAeBEcAa@wE_CcNu@sBr@sB[}@q@k@[iAKqAYy@CeAg@n@uAp@gBvCGvBd@xA_E`AiAIYg@cASbBpEY|ESfDk@zCJjCYfG`@pB
+KAN	Kangarli	Distrito		u|kAu~vAzAyA~@c@VyAs@qCk@Go@Zi@WaDx@oD{@cA}@MJLt@h@v@JhA`FnApA~@
+KUR	Kurdamir	Distrito		oemAyj}AaBaBaBwDaDIcAHq@b@k@bAcAj@e@rByCF]lADxAfApBw@lAHdAe@t@gDw@d@`DhBOb@rA`DZ~AxArC@nCUrAlAn@jBl@sAYi@\cB{AOIU\cAm@oAA_@lA[x@mCb@E]eBTcAl@[e@gA
+LA	Lankaran (cidade)	Cidade		wtjA}l~AoA^Rh@dBO
+LAC	Lachin	Distrito		gvlAurxAv@_Ef@w@vBkAf@_A^mBtBgBHk@KeAu@iCBcArAgBCeDTaAz@]v@dAfAKVd@d@kAFyAwA}C]u@i@e@s@J]`@m@u@KyAcBf@Ct@Lt@nA|@FrAs@rBs@FiB{@}B`@{B`@oBbAs@vAs@N{@[~BbN`@vEDbAkAdBrBjA
+LAN	Lankaran	Distrito		kjjAsb~AEsDa@aDcHJh@x@eBNSi@}@VgBDLgAu@w@MlC|BxFLlAmAfCrAt@vAUxAoDtAy@fA@t@iA wlkAkl~AbCL`A{AbBGjBi@mEeAi@`@mC@GWm@EaAc@?qCTc@zBS@}ANg@d@Wf@@dAj@XvBLPt@Fb@u@WoAqAuCwGoA]\}@dF_@|@_Af@g@x@z@bB
+LER	Lerik	Distrito		qrjAce}AdBCzBcD?}@c@eB?m@~Ae@hEkEkCaAYc@]yABk@a@wA_B_Au@hAgAAuAx@yAnDwATsAu@sAV}@`AbFzL`AfArAZx@t@
+MAS	Masally	Distrito		sckA{t}AnAc@JgB|@aArAWlAgCMmA}ByFLmCkAk@kBh@cBFaAzAcCMFvBe@hBKpAl@TAjAl@@l@_@fA~ChBrB
+MI	Mingachevir	Cidade		csnAywzAUhAX|@tA}Aq@aDq@f@
+NA	Naftalan	Cidade		_bnAimzASg@[ZX\
+NEF	Neftchala	Distrito		umkAie~Ad@iBGwBwEoF{@cBf@y@~@g@^}@|@eF\]uFE_ASs@s@SaAt@gBr@u@Hk@}@v@}@Vt@oAi@RqAWq@f@cCxD}@Tx@fEArAOj@wBfCb@p@t@RdAzAbAn@~AOVRp@jBKjAkBrDjB~AjANjAO~BgA
+NV	Nakhchivan (cidade)	Cidade		gpkAwxwAi@sAgAi@BhJl@jAnAiC
+OGU	Oğuz	Distrito		{qoAmo{A|Dh@rE~BpAVrAmAZFPQEy@lAU`A}@fBqDjA_EyBAsBi@wAaA_B@sDwBaB_@m@NkAEk@pCn@jBAh@oAzA
+ORD	Ordubad	Distrito		u`kAokxArAsMl@cCRgCkDrBcFhBoDdCs@Pq@K_A}@[?m@t@k@pBtB`ChB`@zCvApAtAlBVtAcC
+QAB	Qabala	Distrito		ymoAik|AFhC[`BjADl@O`B^rDvB~AAvA`ArBh@xB@t@PNdAlDKdAqB_@gAOuCW_AaDqCsBcFyAGKw@e@y@}@E}@n@aARm@[Fw@cAY}@u@eA|CwBr@UpC_@~@
+QAX	Qakh	Distrito		cwoAkazAvCaCNf@~@Jj@p@dEv@`@y@@yAd@oArE{@f@kDdAgDcFDiDhCa@xAoAJ}AKkAi@Ue@_BmA{BoIsAeD_Am@yAYWf@_Bb@[\Gd@X|CrAlARvB_@~BEdCXdBzDbCtAvA
+QAZ	Qazakh	Distrito		sfoAezvAN\x@EVWRiAm@[y@T kwoAsawAvB~DtBiAh@RVKReE|@iBz@[d@bAEdE~@T`@YVqA{@QbCkEF}AXwADk@a@}AqE\[W_@J}Bs@iALSfF{@~BOvAuAbC kaoAggwAFTl@SDm@US
+QBA	Quba	Distrito		u_pA}z}AbCxJdOv[vBs@dA}CLwB~BgIFuCnAuB?aDhBcLcDBq@\gAyAs@YgCzC_Bs@wB{C[?YZcDUWf@R`B
+QBI	Qubadli	Distrito		kalA}wyATpC\~@r@X|@[lBoFxAm@pBaDB}@nCUd@oA{B{BiA_DcAdCy@^_ADyAbA}@Ma@o@wAu@]VS`@NrAK`BvA|CGxA
+QOB	Gobustan	Distrito		srnAoi~ApA|CrAVvAGjA`Aj@o@|D[x@a@nCdAn@zA\KI}Ch@aBGmBfAiDoCsDOcAkAeAw@uDa@w@eBaBs@`CwC`E]jBo@tAkBxB_BxC
+QUS	Qusar	Distrito		qnpA{s}AxD`B~AtAlDnI^dF^`AdEfBRl@Gr@rAn@|@hA~BEj@bDVO^_ATqCeOw[cCyJoC|@c@a@g@?MdB_Bb@iBk@k@r@
+SA	Shaki (cidade)	Cidade		ekoAid{AK[u@_@g@DcA~@LTlCp@
+SAB	Sabirabad	Distrito		wamAsf}Ah@a@Ci@eAkDGeAl@yAx@Zl@q@@Yc@_A@q@jB}F~@_AjAL~Aa@bA?z@p@`@zAN`Bd@x@Pu@JwAnAyGImCd@}AoAAwAeDsAo@U@iA|AODm@Yw@XaA?_B~@Wr@g@ZwAEi@bAWxCc@d@e@rCqBJQj@e@rDAxD`BvD`B`Bh@KV~@
+SAD	Sadarak	Distrito		orlAqxvATr@XvFPv@dBi@h@w@mAu@}@sAQmA
+SAH	Shakhbuz	Distrito		ovkAy}wAyAgFd@m@Fq@aBeBSHg@KuBkA{APsAEs@~@MbBn@`GnB`GI`AvBdC^iAtAg@bAsDj@i@d@BZQ
+SAK	Shaki	Distrito		{qoAmo{AkBfFm@RyCBwCvBxAX~@l@rAdDzBnI~AlATd@jAh@|AJnAK`@yAhDiCbFEpCgJ`BqHl@uEMuA`@qCIoAOeAu@QkA~DgBpDaA|@mATDx@QP[GsAlAqAWsE_C ekoAid{AQpAmCq@MUbA_Af@Et@^
+SAL	Salyan	Distrito		a~kAwf~AjBsDJkAq@kBWS_BNcAo@eA{Au@Sc@q@vBgCNk@@sAy@gEcAG{B{@a@@{AqAuE`@kA]aCvDTdBQfDMdBiAzCHjCTZEL~A_A`A?v@Yl@XNEhA}ATArAn@vAdDnA@e@|AHlCfBh@fBJnAmA
+SAR	Sharur	Distrito		{glA_fwAQf@]FgASsABqDfDYbARjAn@tAr@h@PlA|@rAlAt@J_BLLVi@jFsAbAcAf@HZs@Bm@|@yAq@yAqA_A
+SAT	Saatly	Distrito		kklAun}AoAmB|AuEiAqAQt@e@y@OaBa@{A{@q@cA?_B`@kAM_A~@kB|FAp@b@~@AXm@p@y@[m@xAFdAdAjDBh@i@`@bAn@l@k@l@InCjAtAs@\wB`A_BlCP
+SBN	Shabran	Distrito		iwoAoe~AbDTX[Z?vBzC~Ar@fC{Cr@XfAxAp@]bDCnAkEiA}BwDj@u@]]y@ImA[]a@SkA@cAb@eAaA?oCa@}B~A{CC[s@b@yEb@cDpBBvBSdEXxASbC
+SIY	Siazan	Distrito		wznAyk~ACaA_AiE}@W[]Ik@Zk@hAMfBoGFaB]iDAwA_F~FwB~AeDl@BZ_BzC`@|B?nCdA`AbAc@jAA`@RZ\HlA\x@t@\
+SKR	Shamkir	Distrito		mvnAuhxAdAiAxCcBjB_D|@m@rBNTMiD_Dq@mAf@_Bg@iAMqC]u@mE}@qA{@eA`@{D{@g@]eAIoFpEnA~@nB|Bx@^P`BSfEL~ArBbAjCvFn@`@
+SM	Sumqayit	Cidade		yjnAus_Bf@kApCgCFeBYcBaAg@aApBUxCaAvAJpA
+SMI	Shamakhi	Distrito		}znAoa~AiBbL?`DjAwAv@iBxAMtA~@bDcCjAl@`@A~AtBrATv@y@VkA@iClAaD\\p@nCt@tA~ALpApA^_D|AkFYaAq@y@mAYH|C]Jo@{AoCeAy@`@}DZk@n@kAaAwAFsAWqA}CuAlAcBY
+SMX	Samukh	Distrito		ajoAyfyAnFqEdAHf@\zDz@dAa@vE_C@cBlAi@DuB{Aa@sAsBi@H[QgDsFyCoDsEz@e@nAAxAa@x@\ZErBRj@rAp@@j@_BzBo@`D}ClEIzD^|A
+SR	Shirvan	Cidade		s}lAeq~Ao@y@mADIfDvADf@[Vs@DM
+SUS	Shusha	Distrito		iilA_hzAcCiBeC@eAT]fAUnCp@`G|Ba@hBz@r@Gr@sBGsAoA}@Mu@Bu@
+TAR	Tartar	Distrito		aemAsizAgAGu@]i@q@cAOsAiF_@JYM\aBMm@b@e@r@QJs@Ew@oCX}BIOx@_@n@uAtA}AX_A`A_AVbAzArA`D?tC`@bBlAlEdAdAbARXf@hAH~DaAe@yAFwBfBwCtAq@
+TOV	Tovuz	Distrito		g~nAewwAb@gAjBuBXyBj@CrAd@j@r@x@zCvAWZ{@@iAR}@h@g@v@BdAoCg@o@{@MkGAwAY}@@o@a@kCwFsBcAM_BRgEQaBy@_@oB}BoA_A}AhFd@zAEpCqAfHm@dBt@hCrAzA?pB`@|@rBq@dATn@z@XxBjAfA
+UCA	Ujar	Distrito		s~mAqv|AOr@A`CoApEAf@b@hAcArCTrAw@jASjADjA\z@bC\p@]Vw@l@]|BeFfA_AEq@Wo@FmES_F_ByA
+XA	Khankendi	Distrito		ovlAoizAOe@iAs@c@p@|@lAn@E
+XAC	Khachmaz	Distrito		qnpA{s}ACs@j@s@hBj@~Ac@LeBf@?b@`@nC}@fGgESaBVg@YaCRcCYyAReECwBsCdBQbAaChBc@hA{BjAsBfCoAf@kFtFm@dAi@pA
+XCI	Khojali	Distrito		k`mAevyAz@Zr@Or@wAnBcAzBa@q@aGToC\gAdAUdCAv@gBqAaCmAVyBzBu@i@cD{Bu@Q[pAs@dAwAp@e@`BPpAg@dAJpAZhAp@j@Z|@s@rB ovlAoizAO^o@D}@mAb@q@hAr@
+XIZ	Khizi	Distrito		mxnA{g~AbBXtAmAXsB~AyCjByBn@uA\kBvCaEr@aCCsCk@_CkAQiCqCg@OKqAgAj@qDy@_BfCHj@k@zA_A~@@vA\hDG`BgBnGiAL[j@Hj@Z\|@V~@hEB`A
+XVD	Khojavend	Distrito		ublAabzAJaBOsARa@\WvAt@\wCaAY_A\Ui@j@qBp@IbA}Bb@YEq@Wa@EeAwAVs@i@o@OMgAmARk@c@m@Nl@`BBl@a@J[a@OqAk@k@CjCm@c@SiCaAsBm@sGsAu@mA\o@`BwAr@K~@B~@~@x@SnBwA~DNvAhBz@t@xCt@h@xB{BlAWpA`Cw@fBbChBJxAl@t@\a@r@Kh@d@
+YAR	Yardymli	Distrito		sekA{i}An@b@f@pAr@nJf@Lp@fBVPpACv@g@pAaCdBgG`@_@Qm@y@u@sA[aAgAcF{LKfBoAb@u@v@a@bAR~A
+YE	Yevlakh (cidade)	Cidade		sfnAkc{ASQe@DiA[EdDh@b@~@[\_A
+YEV	Yevlakh	Distrito		}{nActzAeAfDg@jDnAPbDK|Cr@x@m@FqAb@aA|BnBj@c@e@oADeAh@q@lDGLy@G}@POhA\Nl@~@W~@aAoBaB[oFsBeAe@eA[_@}@S{@XgAAeFqAaBpH csnAywzAIoAp@g@p@`DuA|AY}@ sfnAkc{AAdA]~@_AZi@c@DeDhAZd@E
+ZAN	Zangilan	Distrito		krkAm_zALGDz@r@|ABVo@xBGdA`@l@|@A`BeD`AYnBEtCf@hCmAOoAc@}@iDeC}AyDyAy@a@_AqA}@k@y@w@PeAbAhA~CzBzBe@nAoCT
+ZAQ	Zaqatala	Distrito		eepAokyAxBa@^a@t@gBN_A`A}AhBeHv@]Am@w@MuAwA{DcCYeBDeC^_CSwBsAmA_Bn@{@p@{A|B_AZa@dC{AbCuCv@^|@l@KbAZt@`AhBfEtBv@l@l@\x@ZjCz@jBB|@
+ZAR	Zardab	Distrito		iimAum|Ao@kBsAmAoCTsCAR~EGlEVn@Dp@gA~@}BdFhBx@nAdBNCL}Cx@nA`DwBo@gBDo@h@g@K{@JW{@{@?WlAWHi@Hs@nAO`@SO{@

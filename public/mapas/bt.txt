@@ -1,0 +1,21 @@
+1000
+11	Paro	Distrito		uct@cnmDBkCf@cC?qA_ADkDw@u@Bo@dAu@Mc@FYx@ULqESw@S[j@gCjBI~@w@w@q@`@_B?x@dEw@~CfG`Db@o@d@W`@aACa@hDeAf@s@\EnBmApCqBvArB
+12	Chukha	Distrito		}}s@anmDNZd@NxAEXw@XKh@F~AjAh@dATM?a@^w@|@OCkAjAGnAsCM{Bf@aDb@q@`@Cv@\PWYuCn@kC]?e@\i@FwAs@e@[aAKsAd@wAc@qBb@eAf@A|Bm@MSJOl@iCbABl@}@zBaAe@eAqBULMtAoA`@U^jDv@~@E?pAg@bCCjCjAk@fAh@
+13	Haa	Distrito		_ht@wqlD^qB`BqAS_AbCm@Ne@JoCxAk@@]u@cAfByAwAs@Qi@N{Ac@CgAi@kAj@uB`@wAsBqCpBoBlA]Dg@r@iDdAB`@a@`Ae@Vc@n@U`ARv@NXx@b@D`@^XRCf@t@VHp@S\`@xA\jE{Ad@p@_@h@EfA\l@z@L
+14	Samtse	Distrito		_ht@wqlDR\ZvB\p@v@j@zBn@hBcE~Ac@pEKcAcACi@d@a@`AARMJm@SsARq@~@mAvBgAN}@?iDMw@o@aASgC`@u@kAFBjA}@N_@v@?`@ULi@eA_BkAi@GYJYv@yADe@OO[OzAPh@vAr@gBxAt@bAA\yAj@KnCOd@cCl@R~@aBpA
+15	Thimphu	Distrito		i_t@o`nDkCm@i@gA}@]BWcDAc@f@qAiBg@NiAMYgBY]iAGIr@uA|@VpAd@t@aDtBmCFo@b@u@xAgAVBv@j@d@Yf@QF{@[aA@_BmAa@o@UpAuAV]V_@fA?jA~C|AnAbAxB|ExBd@v@_Dy@eE~A?p@a@v@v@H_AfCkBZk@v@RpERTMXy@b@Gt@Ln@eAt@CT_@nAa@LuATMdApB`Ad@|@{B
+21	Tsirang	Distrito		cat@qkoDdAxCs@jAJlBk@`CHh@hCA`AI^HRMjDHr@R~@p@N`@hAFfAm@RsAk@}@QeAs@C_BeAQ_@eA_@mAaAcAB[]wBa@wAaC
+22	Dagana	Distrito		_js@cinDI{@Ja@u@Ml@uAWqAYIZWkAYJYr@QD[MJQOk@gAiAGOa@_Aq@s@SkDISL_@IaAH_A~CIpAuCfB{ArB?jAUh@TrBCV|@\h@fAjCl@hCcANm@RKl@L@}BdAg@pBc@vAb@rAe@`AJ
+23	Punakha	Distrito		cwt@klnDBwAUcBqDqDMk@Y]YCu@t@CbAU\cAIwAmA{@B}@|Ck@dA\nB|C~BHvATd@RITnAMr@Bp@XTn@c@lCG`DuBe@u@WqAtA}@
+24	Wangdue Phodrang	Distrito		oyu@uuoD?xA\j@h@Bt@`@n@pAb@NjBSPPAtARj@_@l@y@d@o@HY`@FjBpEfCb@z@PxAnAXz@CvAlAbAHT]BcAt@u@XBX\Lj@pDpDTbBCvAhAFX\XfBhALf@OpAhBb@g@bD@UsBTi@?kAzAsBtCgBHqA~@_DiC@Ii@j@aCKmBr@kAeAyC_@?m@o@o@c@{@IQ`@kANkArA]?mAx@mANu@b@OgAm@aAAeAa@i@q@nA{C`AsB{@CcBLg@o@oB}Ce@oALkAy@mAGaA\Mf@s@ZcAU_An@o@_@
+31	Sarpang	Distrito		ycs@uhnDH{BgAc@`@mBgAyMi@q@wBq@e@cAKqCcAyAKg@HcAvBwDfBaFXaGWeMQ[mARRn@BhAIpCaDlAuAlBQnAyB@{Ap@Wn@Pj@Kp@q@rA_An@StBqArB_A|Bl@n@^?h@e@vA`CvB`@Z\bAClA`AdA^P^~AdAr@BPdAj@|@SrAgAl@j@fAPNLKEZs@PKXjAX[VXHVpAm@tAt@LK`@Hz@vAr@h@Gd@]
+32	Trongsa	Distrito		_gu@auoD|Cd@n@nBMf@BbBrBz@zCaAp@oA`@h@@dAl@`ANfAt@c@lAOlAy@\?jAsAjAOPa@z@Hn@b@~@}BpAsBRuBeAmBPq@GuAcBdA_BiEqACkB_@eCtCcA`Dg@NYIq@F{F~AkEWs@d@Gt@
+33	Bumthang	Distrito		mxu@egpDeAnD`@xAL|AKfEl@z@n@^~@o@bATr@[Lg@`A]lAFjAx@nAMR[Fu@r@e@jEVzF_Bp@GXHf@ObAaDdCuCk@IMy@jAwAZ}@m@oBG{@_@YY[Oo@aA\}As@_A~@yA?c@PqBa@oBN_A~@O|@oC^[|@cArAs@D}@\{@bBq@Ok@e@qAH
+34	Zhemgang	Distrito		ilt@gepDjB^pAB~AhEbBeAFtAQp@dAlB~@o@p@sAJq@Qk@Vo@zAq@xBAPoAtAmB`DmAHqCCiASo@lASPZIiC{@Vu@Sm@{Cc@QQaCeBi@FbAq@`AI^UZ{AP[`@SjA_C~@u@BmA[_AAWRu@H[b@qElA^XFz@l@nB[|@kAvALx@
+41	Trashigang	Distrito		sot@aoqDVGRRrAkCtA[b@nAbAlA~CVHqAvAp@x@i@b@y@NeBpAJN]qA_DPyAuAoGgAk@_@i@e@qDiCE]SHYbBo@PqBo@i@gASmAyAa@MuH`Cq@`BVrCKvARxCGhB`@^bAfGt@t@Xv@y@xD
+42	Mongar	Distrito		yzt@{iqDHf@z@Dt@bA`@Np@]~A\lA`D_Al@OtAJh@tAnBQdBNn@XZpEmAZc@t@IVS~@@lAZt@C~B_ARkAZa@zAQT[H_@p@aAGcAu@Q{BwAqBwEuCeA_DWcAmAc@oAuAZsAjCSSWFoAa@u@X
+43	Pemagatshel	Distrito		sws@euqDqAKOdBc@x@y@h@wAq@IpAtCdApBvEzBvAt@P@sDl@y@Bm@n@WtAXPw@GW}CcCyACmAg@
+44	Lhuntse	Distrito		itu@wqqDsA|Dq@|@eAf@b@f@BtCdEjEPpAGtA]bAeB`Ck@tHrAFpAIj@d@p@Nz@cB|@]r@EbAsAZ}@nC_@N}@~@_AnBOpB`@b@QxA?~@_A|Ar@`A]PeBuAoBKi@NuA~@m@mAaD_B]q@\a@Ou@cA{@EIg@_@Xi@SyD?{@NmCc@gEEUk@cA_AE{@
+45	Samdrup Jongkhar	Distrito		_is@iwpDi@aBDoGLcAh@wAAi@g@aB}BsA[_AJmBrB_AR[YqCVwAG_CeByDG{@Pe@vAe@B_@UOa@@YVSk@u@DG]jAeCOyBaAiAaBUsDbAyAbB_AViAEeA]QpBcBn@IX\RhCDd@pD^h@fAj@tAnGQxApA~CO\TjAlAf@xAB|CbCFVQv@uAYo@VCl@m@x@ArDdBh@P`Cb@Pl@zCt@R
+GA	Gasa	Distrito		ecu@o_nDYUCq@Ls@UoASHUe@IwA}C_C]oBj@eA|@}CoAYQyAc@{@qEgCGkBXa@n@Ix@e@^m@Sk@@uAQQkBRc@Oo@qAu@a@i@C]k@?yAiBUy@y@GaAaAg@Q{@aARYnAGtAaA`B?lA_@z@?`AtAn@IlAkAx@gA?m@fAPt@n@l@Dl@Yx@ShBhAjFOhAb@dABb@hA`Az@`BxAp@\jAd@nF\hAhBzAbAnBtBrA?kA^gA\WtAWTqA`@n@~AlA`AAz@ZPGXg@k@e@Cw@fAW
+TY	Trashiyangtse	Distrito		itu@wqqDx@~@Dz@bA~@Tj@fEDlCb@z@OxD?h@R^Y~EmDt@YnA`@FkAx@yDYw@u@u@cAgGa@_@e@jCaAn@g@x@oD|@kAMsB}AeCQw@|@SlA{@BC_C_Cq@m@\e@hAS~B]nA

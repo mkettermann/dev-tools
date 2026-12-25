@@ -1,0 +1,15 @@
+1000
+01	Kingston	Paróquia		gbb@v_uCP[?eBPg@EKY@c@PQn@NxAFL
+02	Saint Andrew	Paróquia		ocb@bbuCf@kAYIGMOyAPo@b@QXADJFILzEJ?BgBUoC^eB_@Wy@MGk@qBn@{@EOQe@rBXVEz@ON_B\q@nBE`@Bn@`@p@r@B~@Qv@^bANb@]E]
+03	Saint Thomas	Paróquia		s_b@`vtCb@c@L_@|@SJSN}CM}CU{@`@gBIa@m@_@Kc@VDPRFc@q@qBWgBOSmAzAsAl@PlAGfAGZc@`@]dC[t@NtAPVD`@k@zB{@hANPz@DpBo@Fj@x@L
+04	Portland	Paróquia		shb@fttCz@iAj@{BEa@QWOuAZu@\eCb@a@F[FgAQmAeDlA{@j@s@v@i@HYjAYrCk@`@?tCo@rAB`AI`@u@bAQf@~FbB~A]NOD{@YW
+05	Saint Mary	Paróquia		csb@fkuCIi@Fk@j@YRWn@Mf@[RUPm@a@q@Co@Da@p@oB_GcBK~BSt@yAh@_BzCq@EOLEp@Nv@BtB[xADb@hBW^Wp@Bn@c@r@O
+06	Saint Ann	Paróquia		wac@phvCz@Bv@Ul@Bd@MfJnATiBWq@MkA`@sC@sD_@kGoAaDu@r@s@No@b@q@C_@ViBVHdAA~@g@v@OxAHBDTk@XOhAKnEN|@Wh@
+07	Trelawny	Paróquia		wac@phvCGtBStACbE]lC`PxAXyG_@uAH}AfAuBgJoAe@Lm@Cw@T
+08	Saint James	Paróquia		ucc@nyvC_@~CCzAJnA`@v@jAx@Z@Ph@Kd@lAJ`@g@dBq@^o@v@_@j@Ub@_@p@OdARkAeF
+09	Hanover	Paróquia		}_c@~iwCG`AN~BUrA?\`@\c@r@TfAt@z@v@TI^d@d@Vv@t@TjA?LsC}A_BAwFFc@z@mBPsEw@^_@n@eBp@a@f@
+10	Westmoreland	Paróquia		ovb@`ewCQrE{@lBGb@@vF|A~AMrC~@x@b@Ir@y@b@_DVcAWa@?_@LyAAsCXq@fAe@fASb@aAvAm@eCu@cACy@a@]m@eASq@Nc@^
+11	Saint Elizabeth	Paróquia		srb@h|vCjAdF\l@x@`@bABdCt@d@QH_@@iCPq@h@MzA@To@|Ag@hAaCK}GFm@cPjCsDH
+12	Manchester	Paróquia		yqb@nsvCrDIbPkC\}BCi@i@oAV{AOu@iAQs@h@s@Fe@GgLxE]BgAtBI|A
+13	Clarendon	Paróquia		gpb@djvC\CfLyEd@Fr@Gr@i@hAPNt@pAsCh@c@rCmDPc@HoAMo@c@EiARLlA[fAUg@Hi@k@LYw@w@NoAg@GMmBHcAl@kBFgAf@gAOc@DgCx@ArDa@rCLjAVp@
+14	Saint Catherine	Paróquia		sob@txuCfCy@b@EfANfAg@jBGbAm@lBIa@sADy@Vm@r@o@Lh@L??mBZw@AYQ_@c@YuDs@BYi@_@i@Oi@RD\c@\cAOw@_@_APs@CQl@STg@Zo@LSVk@XGj@Hh@nA`D

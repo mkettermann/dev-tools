@@ -1,0 +1,22 @@
+1000
+CHA	Changhua	Condado		}gn@uhjFlBhBlBRtCnCzE~AbAdAnAX\y@O_Fj@kCNuCh@{AHmCe@cAWEs@bBk@LsGe@SIK_@W?a@h@E^q@H_Af@W^WxAe@`@_BZ
+CYI	Chiayi (cidade)	Cidade		ixl@mgjFg@kBiAd@]hAN`CZZf@En@cB
+CYQ	Chiayi (condado)	Condado		_}l@wriFz@AAaAnAt@HUf@L~B{@@dA|@PEq@TEF~@b@aDSm@a@S}BoDW{@WsD`@sA~@]fAkAtCD^KXa@UkBLyAoBNWY?aBs@{Ac@a@iAwBqA{@m@_AaAkCMbGqCf@gAYq@fDx@F\dDq@t@RzA_@~AiAlA@r@\tC`AzBpArBDh@v@ZT\?l@a@|@ ixl@mgjFKv@o@bBg@D[[OaC\iAhAe@ wxl@kliFd@Zq@oAqAsAeBeABR
+HSQ	Hsinchu (condado)	Condado		ovo@wgkF|Ab@f@v@~@TjAyEr@k@XF^dBxA|@jAa@^]|AgDjBJn@O`ANEoDU_BXe@jBeA`@EEiBgAa@iCeC_@BkA[_AxBEh@u@tA]Bk@a@u@OuAN_@x@w@l@Ax@k@v@Mp@YXg@G[Zs@xC{@\S`@
+HSZ	Hsinchu (cidade)	Cidade		ipo@edkF^Xf@MhCfAb@sAZSJa@Ic@yA}@_@eBYGs@j@
+HUA	Hualien	Condado		uin@}~kFbAMr@tBbAAl@{@x@IfA|@hAd@t@Pt@]xBP`EfA`Aj@v@g@vAOrDl@h@zAb@\z@H^f@LnBXf@n@Vh@Mj@dAh@OhAjAZEz@{AfAWp@Gx@e@f@iB^e@PyAnBeAbAyAF}@Yq@{AEcH_CuAs@_BNe@[c@qAF[_MqAcAe@uG{@wBo@sDa@aAc@{Bj@iBcA}Bk@s@eAe@KmCiCa@RKzAkAjCD\h@P\d@?n@o@pDc@bA`@b@fAT^v@dA`@
+ILA	Yilan	Condado		e`o@gclFjAZ^ChCdCfA`@D[`AEh@cBSgB^k@b@cAn@qD?o@]e@i@QE]jAkCJ{AKFcCk@eA@w@u@g@aAkARWm@g@EmA\OqAK?Ix@[p@i@XoBI}CXiBOoAg@{CmCiAcCS\Fl@n@zANrARJVSXJh@xA~@n@Vf@xBrGZb@`@N~@KvApCVpA^~@tAWZNBr@
+KEE	Keelung	Cidade		mbp@aylF[pBW\v@nBRC`BsAj@gBBg@Uo@QCYZ
+KHH	Kaohsiung	Município especial		yjl@ysjFl@N`FzC~DhEzBnA^n@l@jBA~BMtBQb@_A^Xn@~AQvAu@h@Lt@GjEgB|@V^KbCeCdBi@kB`BvB{AfAcB@}@oC}@_DVsCk@sBBkCk@FgCS{@q@o@_@gAl@cBg@q@Mu@dBeBo@aADgAC]a@HmAbAw@JcAQ{AaBoA?{AWcANo@E[w@c@Sg@Ng@E{AiCYwBgAV{@zA[DiAkAi@Nu@b@UlA`AjCl@~@pAz@hAvBb@`@r@zA?`BVX
+KIN	Kinmen	Condado		u{n@sffF`BXDr@k@jA^dAxAUn@XLGRcAsAmBE}@f@yA_@[{@GwA`@k@t@
+MIA	Miaoli	Condado		ugo@_gkFHb@K`@[Rc@rAT\r@Rr@p@d@GIv@Hh@t@`Ap@`@Lr@jDtAhARv@v@`BeAhAsAjAsB`@iBl@wAC{ASg@q@EWi@TwBd@e@Ni@s@wBiCgEMmAe@KQ]a@DkBdAYd@T~ADnDaAOo@NkBK}AfD_@\
+NAN	Nantou	Condado		g|m@utjFV?J^RHrGd@j@Mr@cBVDd@bAp@OrEd@`@]Pk@UsBXSp@gDfAXpCg@LcGTmAt@c@k@eAi@Lo@WYg@MoB_@g@{@Ic@]i@{AsDm@wANw@f@aAk@aEgAyBQu@\u@QiAe@gA}@y@Hm@z@cA@s@uBcALMjD\rAF|Ax@jCt@z@JvA~@v@DXm@dAbA`AIxBTp@|CrA`@d@
+NWT	Novo Taipé	Município especial		qeo@uglFWqAwAqC_AJa@O[c@yBsGWg@_Ao@i@yAYKWRSKOsAo@{AGm@R]]aAe@hAA`BwAd@qAIgA~GfB?X[PBTn@Cf@k@fBaBrASBw@oBSXk@OFbAsCfBW`@GpANrA`@hAh@p@hAf@V`@PD|A}AFXm@b@Gp@j@lAXxB|AmCT}@r@g@v@BVXXbBZZrAD`@Gb@g@pA@Rg@Cw@Le@tA_A|@`@hAOx@cA uwo@eolFGpAqAbBm@\s@Kk@HaAfA_BeAkAeCVm@n@@rBk@t@i@pAHf@}@|AfA
+PEN	Penghu	Condado		ebm@_uhFPJFfAg@Mh@zAA\v@?MMf@w@Zz@E\URPHl@iAUgAo@SW}@\u@o@B ebm@ijhFl@DJp@VLQcBaBQc@_@W^RV wcm@iphFDWg@COQs@z@Zh@
+PIF	Pingtung	Condado		e|j@wdjFrBgEb@K`AgB|CeBjJwCbAZnB@rAk@`AFT[DYQQm@AL{@z@oBn@a@cDFk@w@}A]kJD@`@_@lAa@`@i@XqA@gAfAy@Sq@{@iAv@oD^gBEoCeA_@g@{@iDa@MeCWa@rAoA^EfAn@`AeBdBLt@f@p@m@bB^fAp@n@Rz@GfCjCj@rBCrCj@~CW
+TAO	Taoyuan	Município especial		ovo@wgkF@_CRa@z@]r@yCZ[f@FXYLq@j@w@@y@v@m@^y@tAOt@Nj@`@\Ct@uADi@~@yBUa@Cs@[OuAV_@_Ae@Py@bAiAN}@a@uA~@Md@Bv@Sf@qAAc@f@a@FsAE[[YcBWYw@Cs@f@U|@}AlCXvCTbAx@~Ah@jC`BhB
+TNN	Tainan	Município especial		kpl@iriFZLP]N^~Cz@p@O`@p@ZD`A{@@z@J?ZqATFRhAf@Lh@[g@s@J_@pAK@Yw@]Do@d@Gh@RVb@r@k@j@EYo@~@_@Pc@LuB@_Cm@kB_@o@{BoA_EiEaF{Cm@OMxATjBY`@_@JuCEgAjA_A\a@rAVrDVz@|BnD`@RRl@
+TPE	Taipé	Município especial		uwo@eolFK_@}AgAg@|@qAIu@h@sBj@o@AWl@jAdC~AdA`AgAj@Ir@Jl@]pAcB
+TTT	Taitung	Condado		ssk@i`kFnA_@`@sAdCV`@Lz@hD^f@nCdAfBDnD_@hAw@p@z@x@RfAgApAAh@Y`@a@^mAAa@wEI}CsAkEq@oBuAaC{@oBuBiB}CyA}@qA?mBcCyBwAeCe@qBw@w@eAcAc@{EQoDiBwDc@GZb@pAd@Z~AOtAr@bH~BzADXp@G|@cAxAoBdAQxA_@d@g@hBy@d@q@FXvBzAhCf@Df@Ob@RZv@n@DbAOzAVnA?zA`BbAPv@KlAcA`@I y`j@ullFiAG?tC\Ud@HX]t@kBKi@SA egk@iflF`@SLq@qAG?rA
+TXG	Taichung	Município especial		avn@}ykFP\d@JLlAhCfEr@vBOh@e@d@UvBVh@p@DRf@BzAm@vAa@hBkArBiArAaBdAjC|BbATnBdA`Cd@n@b@d@kA~A[d@a@VyAV_@~@g@p@ID_@`@i@LiEa@e@}CsAUq@HyBcAaAl@eAEY_Aw@KwAu@{@y@kCG}A]sALkDcAoAeAa@_@w@gAUa@c@_@j@RfBi@bBaADEZ
+YUN	Yunlin	Condado		{pm@gziFf@p@jBdA`CXxBt@fEBb@b@IyA`@}@?m@U]w@[Ei@qAsBaA{B]uCAs@hAmA^_BS{Ap@u@]eDy@GYRTrBQj@a@\sEe@q@NIlCi@zAOtCk@jCN~E

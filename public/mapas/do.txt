@@ -1,0 +1,33 @@
+1000
+01	Distrito Nacional	Distrito nacional		s~b@xtgCyAkE{@AAbCeAn@\t@v@B|@k@
+02	Azua	Província		ktb@jriC?cAO[{@s@Ke@gAu@Ak@Wk@NqAOe@w@{@{@@a@QKk@\eCdAgAfBMf@Fp@h@`@c@SmBmAiAy@DyAc@c@LwCtAwApDmAlAqEbBqB[wAjAy@xBmBrAwDVcAfBh@PRf@d@Hx@jAp@VhEL`@NXZKZa@PR~@hAKr@Vn@Q\dAhAr@TvAzA}Ar@{D`@u@`@@Nh@^S~@GbBdBz@e@f@sCfCO
+03	Bahoruco	Província		cyb@`ajCaAEs@c@i@aAy@u@w@qBeBy@n@e@Oi@a@Aa@t@s@zD{A|Ae@hAb@tCEt@f@xAE`Bk@vAs@`Eb@~BTHXAvAb@lDw@jAmEjAuCPkA[mAD}AzAs@j@w@
+04	Barahona	Província		olb@znjC`@}@xC?TH^v@dBk@lAaBImBdA_@rAAJYkAk@s@sA}@WgG}DgCgAwCj@iAf@aBe@KgAPuAVi@t@c@o@]gCNg@rC{@d@cBeB_AF_@Ro@d@dBx@v@pBx@t@h@`Ar@b@`ADrA`AXhB_@bBPvA~E{@Dl@Mp@d@d@
+05	Dajabón	Província		ake@bckC`BE|Bw@rFUvBx@t@vAf@In@c@fAiAz@aCcAsB_Ag@Z_By@kAmAt@i@aBgDg@m@DsAYiAm@sA|Cs@\Mr@XpE
+06	Duarte	Província		{nd@rhgCYhC{@fC_@fCmA`Bm@ZGz@o@dAwEt@sAhCCj@pBZl@v@f@rArAf@rDj@rA@|AaA~@cBGFKe@PoAGaCLoCv@oCB}BNq@Xi@jBV@u@e@]u@EGmFa@g@_AE_@[s@sAu@?[vB
+07	La Estrelleta	Província		cpd@f}jCJYvBHbA`@fA`BjDrC~@`D`@EScCdAm@lAoAd@I~CQhAJfAd@r@pAbAsN_A[w@TKt@e@d@}AL}@tAaBWi@`@kBOcBq@e@k@UuB{E_BHcAb@}@CkAm@_AyBQuApDoA|@q@pAx@jA[~A~@f@
+08	El Seibo	Província		gad@`jeCe@tDYL]fAKnB\b@Hh@NMv@|AULa@rA{AhAH`@P?\c@Rb@QlBtBH|Au@e@bDRpBhCgApBsBnA]tAFtCz@`@u@DaAxAiBAyB`BX{@cB{AmA{Aq@a@wAg@Nk@GYk@Gu@kAeBqBi@aBt@eCY
+09	Espaillat	Província		ije@z{gCTVFp@{@jHs@lBgAhAlBp@TlCEp@Z^pC^zAj@f@FjAx@hCDj@z@`@o@D}@YuA~Ai@Iw@sBi@uFGmAaAZeAr@W]m@w@i@a@{@p@y@dAk@Bk@mBQ@yAw@aB
+10	Independencia	Província		ync@pekCdCpBXjA[tCNjAV`@bFsE\Ch@^b@K`@kBjA_An@iAv@gCTWf@XhDsIl@oC`BsBu@Ge@e@Lq@Em@_Fz@QwA^cBYiBsAaABfAk@v@{Ar@E|AZlAQjAkAtCkAlEmDv@wAc@Y@UIc@_C
+11	La Altagracia	Província		qnb@nbeCK|Am@vA@~@fBq@h@q@PeAYcCf@_Cs@J_Ah@ gad@`jeCvA|AdCX`Bu@pBh@jAdBFt@Xj@j@Ff@OjCgAzA{A|@AdF`Bx@eB`A{@|DqBhAEHa@KiD[_@sB_@kBw@eALS_@dAoCEyAO_@a@WkBEgHuEoAIoAt@aApBqAzAcDrFaBtAkEfF
+12	La Romana	Província		smc@lseC`@vAzAp@zAlAz@bBdBx@l@e@pBc@EoCe@aBZ}BeFaB}@@{AzA
+13	La Vega	Província		qyd@j|hC~A~Ff@Lb@o@N}@r@_@bALx@CG|At@VjAhBnBvFh@Mj@F^_@j@QbAgBvDWlBsAx@yBvAkApBZ?sDeC{BwA[aCrBiCQ}AuBgCAiAi@W_Be@UMe@Zo@r@O}@w@kAkDID_AbB}A`AEpAq@t@cCdAHv@_Bh@XtAE|@
+14	María Trinidad Sánchez	Província		mud@tggCw@z@{EpCcCDa@LOf@mB_@s@Am@TcAbASv@BbDNd@`A`ArBb@v@`BAxAlBPrAiCvEu@n@eAF{@l@[lAaB^gCz@gCXiCo@L
+15	Monte Cristi	Província		ake@bckCrAwEYqELs@r@]rA}C_@Yl@_B[qC`@}@D_AS[Hc@cAUgAJk@KDq@cCJwBg@g@xBy@f@cALAzAg@dARr@Iv@oBrFF~FZZInANJn@Oh@pA`@`@Lt@~@t@TE@u@`@@tBk@YhA
+16	Pedernales	Província		ivb@rakCvDfBd@DbB]xAA~A\f@oBx@gAhAq@bBJbBw@fAKfB~ANcAU_DXaAzFkDn@y@qCeB{DcAwAm@a@m@OG?LWOsA@eA^HlBmA`BeBj@_@w@UIyC?a@|@aBrBm@nC sga@fujCcAqBqAjBxAf@h@?
+17	Peravia	Província		_ub@dzhCn@u@REd@h@PAJ_@IyDy@{B?_GZiASiBsATm@r@kChBs@I[s@o@C[~@iAlAg@`BlAzAZ`BjAt@b@MxAb@x@ElAhA
+18	Puerto Plata	Província		oqe@z|iCt@eC^k@d@eCtAoCHsA\uBhAyACwAuBGj@iBxDcBb@yB{Ak@qC_@[_@Dq@UmCmBq@yBxBWlAt@zAMpE{@rCiAhB?jAe@CqBnBLnBM~Ah@O?NOd@_@IWNY~@x@xCnAx@JtAK\XYj@f@gAf@HVv@NBRbAMx@g@
+19	Hermanas Mirabal	Província		mvd@dshCbCeAp@u@DqAsAAsDk@sAg@g@sAm@w@qB[eAj@q@x@`@z@v@h@\l@s@V[dAlA`AtFF
+20	Samaná	Província		{hd@h~fCKP_@FiEa@G[\_Gl@qBKkDX{Ca@oAeBq@aA}@k@JZnAMtAgBm@UL~@tCjAz@eAtCPb@[NHzA[xAx@xBPhDZlADf@_@jA`Dj@n@Mk@aBZwBt@?r@rA^Z~@D`@f@|CkFuBe@
+21	San Cristóbal	Província		srb@fahCDOW[oBsBe@QUm@kAWq@a@q@eAw@Hc@V?xAWVa@BmAvA_Ab@gAT{A[sAt@yA@{@bBoAbA^bAbCv@?hAnAd@|CAdATzBk@f@aBhAmAZ_An@BZr@r@HjCiBl@s@
+22	San Juan	Província		ulc@|ujCr@aEj@wADaBg@yADu@c@uCd@iAUwAiAs@]eAo@Ps@WiAJS_A`@QJ[Y[a@OiEMq@Wy@kAe@ISg@i@Qk@P_@^]fB\|AYzAuA|BoAV_B|DAhBg@tAxBPl@~@BjAc@|@IbAzE~ATtBd@j@bBp@jBNh@a@`BV|@uA|AMd@e@Ju@v@U
+23	San Pedro de Macorís	Província		_lc@jgfCj@bAjA^rBbBcCx@cCzAcDV_Ab@eA?vBtB|DpBv@d@CUbBEfBhAnAoATuBtBR@m@[mAQcGe@i@Vg@WuBJk@l@y@r@gEqBb@m@d@eBy@aBY@xByAhBE`A
+24	Sánchez Ramírez	Província		_gd@nnhCrCq@Tq@zAw@tA_CtAs@g@{D_@g@Ks@JmAa@Wd@gBi@w@aGaAkBWYh@Op@C|Bw@nCMnCF`CQnAJd@FGHEjAjD
+25	Santiago	Província		{be@fxhCc@xByDbBk@hBtBFBvAiAxA]tB~Bh@Dr@_@p@jAS\y@nBL`@k@`@F@vAa@pAn@b@@\y@lC`@Xf@Bd@i@v@rCAjAnBvBxBJh@G\_@zBF~A}DnAWtA}BX{A]}A\gBk@Gi@LoBwFkAiBu@WF}Ay@BcAMs@^O|@c@n@g@M_B_Gk@{@iCEkAy@
+26	Santiago Rodríguez	Província		qde@hnjChAl@rAXl@EfDf@h@`BlAu@p@qAnA}@tAqDf@uA@iB{BG]^i@FyBKoBwB@kAw@sCe@h@g@Ca@YYrCoBdAIb@RZE~@a@|@ZpCm@~A
+27	Valverde	Província		ade@~_jCnBeAXsCx@mCA]o@c@`@qAAwAa@Ga@j@oBM]x@kAR^q@Es@_Ci@IrAuAnCe@dC_@j@u@dCvBf@bCKEp@j@JfAK
+28	Monseñor Nouel	Província		cvc@tehC}@Mk@g@uAr@uA~B{Av@Up@sCp@s@N[n@Ld@d@TV~AhAh@fC@|AtBhCP`CsBdBeDSaBt@gB?iAcCw@
+29	Monte Plata	Província		acd@j_gC}CjFFlFt@Dd@\At@`G`Ah@v@e@fB`@VKlAJr@^f@f@zDj@f@|@LnAcAz@cBRw@|@c@x@_Fe@uAc@MCmCzB}Bf@Kd@i@v@O{A{AgAeEMcAXgA}DqBwBuBwAmAo@mAc@b@GhAyCvH
+30	Hato Mayor	Província		ycd@vdfC_A~GW`@}@ZW`@?hCJ?\cABn@a@|ALn@Kd@NlBQXbACtBd@lA{AxCwHFiAb@c@n@lAvAlAdA?~@c@bDWbC{AbCy@sBcBkA_@k@cAuC{@uAGoA\qBrBiCfASqBd@cD}At@
+31	San José de Ocoa	Província		y}b@|shCkAu@[aBmA{A{Bj@eAU}C@oAe@u@fBR`BeBdDvAZdCzB?rDpEcBlAmAvAqD
+32	Santo Domingo	Província		a~b@fvgCQm@iAK}@j@w@C]u@dAo@@cCz@@\kJP]t@a@Jc@Cm@_AAQK@]zAsCuBSUtBoAnAgBiAcBDBTw@e@YfALbAfAdEzAzAw@Ne@h@g@J{B|BBlCb@Ld@tAy@~E}@b@Sv@xAArAu@zAZfAU~@c@lAwA`@CVW?yAb@W

@@ -1,0 +1,7 @@
+1000
+D	Sul	Distrito		cg}@subAvEnBlJ`GtAuCdHxJdAh@hCIzClEpLcDlTkH|Ck@rAC~A_AnCP`CoCvSkGpCOjKeDlEs@hCBn@MnB_A?_@?OoBoA{B_@wAm@aDYyE{AaDI}E_AoBuAaA_@_A?yBf@y@?iCa@}Ag@yAj@o@?uJaCmEuBwB_@uAiAeCIm@Y_AmAc@UyBM_D{Aw@Iw@LyAp@iB\yAs@k@CMNiCiAm@GgCCHhCv@rBzCxEd@rBAxFb@`FEr@]j@aAVcEwBoDSs@_@eB~CyD?oAxAr@pAeAh@Yv@Lp@\[Vh@K~@O@[a@k@\Cw@gAOKBGn@
+HA	Haifa	Distrito		yf_AeocAdAV|@dAAp@Y`ALZf@NpDJxRrCBcFl@_A@e@gBWy@e@yAoDcAmA?e@}@jAtA`BGpAg@z@e@CWd@m@RIIDg@c@Z[MD_Am@_@Qa@eABL]MSoAOo@]{BTe@pAi@@
+JM	Jerusalém	Distrito		ov|@qgcAk@i@}AiDoBeCGm@`@{@Es@ZaAoAq@i@Rg@Sk@L[QIXOIIL@`@gATB`@pBUI~@^CI`BSp@{@fA@f@f@x@B|AK@a@g@?nAXjA~@r@`@dCnAyAxD?
+M	Central	Distrito		_b}@w_cAa@eC_As@YkA?oAMeA_BI]PSp@UEk@h@WU_A@SSiCl@cAE{Bx@_@EsA}Ao@ASd@yAMYGQi@iAUAd@m@~@CbF|Fz@nDbAF_Ad@y@|@A|@d@n@D`@a@z@MV_@Vv@Oh@l@dAGfBUZxBj@zCzAGe@Fo@JCfANBv@j@]Z`@NAJ_AWi@]ZMq@Xw@dAi@
+TA	Tel Aviv	Distrito		a{}@g~bAzF|ALZ|APT[FgBm@eANi@Ww@W^{@La@`@o@E}@e@}@@e@x@
+Z	Norte	Distrito		{p~@swcA~@wB?yD^{@|C[z@sHq@^G[k@Li@i@M?KZw@i@w@v@?[u@LLM[MJAKK_BZYMg@VqAeBDo@_AaBaAqCgDwCgC_@aBkAyAx@yERYjA]?cAk@y@DWj@{AFq@dAmAaAk@jAs@{A}AU~BfBf@jCzA|AL~@z@^sAtA@VtBx@tCNvB~@B|@x@nEAX_Ar@Wj@RbBGt@Tj@GhDLKXZb@G|F|@HYp@Dh@s@h@Ad@qAzBUn@\nANLRM\dACP`@l@^E~@ZLb@[Ef@HHl@SVe@d@Bf@{@FqAuAaB

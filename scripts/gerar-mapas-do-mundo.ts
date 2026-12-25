@@ -11,14 +11,19 @@ import {
   CODIGOS,
   COM_DIVISOES,
   type DivisaoOriginal,
+  FORA_DO_PAIS,
   LIMITES,
   NOMES,
   PAIS_DA_AREA,
   QUADROS,
+  RECORTADOS,
+  REGIAO_DA_AREA,
   REGIOES,
+  SEM_CODIGO_ISO,
   SEM_DIVISOES,
   TIPOS,
   TIPOS_DO_PAIS,
+  UNIDOS,
 } from './mapas-do-mundo.tabelas.ts';
 import {
   baixarCamada,
@@ -32,6 +37,13 @@ import {
 const TOLERANCIA = 500;
 const TOLERANCIA_RELATIVA = 1 / 300;
 
+/** Parte da área do país em que as divisões e o contorno do Mapa-múndi podem diferir. */
+const DIFERENCA = 0.01;
+
+/** Artigos e tipos que a fonte põe antes de alguns nomes, como em "Prefeitura de Boffa". */
+const PREFIXO =
+  /^((concelho|Pre[fe]+itura|Província|Provincia|Departamento|Distrito|Região|Estado|Condado|Governador?ado|Governorato|Governo|Governamento|Oblast|Voblast|Krai|República|Cantão|Comarca|Emirados?)( [Aa]ut[ôó]nom[ao])? )?(d[aeo]s? )/;
+
 interface Divisao {
   readonly codigo: string;
   readonly nome: string;
@@ -40,14 +52,17 @@ interface Divisao {
 
 /** O código final do ISO 3166-2 ou, sem ele, o da fonte, que é único. */
 function codigoDe(pais: string, { adm1_code, iso_3166_2 }: DivisaoOriginal): string {
-  const oficial = new RegExp(`^${pais}-([A-Z0-9]{1,3})$`).exec(iso_3166_2)?.[1];
-  return CODIGOS[adm1_code] ?? oficial ?? adm1_code;
+  const oficial = SEM_CODIGO_ISO.includes(pais)
+    ? undefined
+    : new RegExp(`^${pais}-([A-Z0-9]{1,3})$`).exec(iso_3166_2)?.[1];
+  return CODIGOS[pais]?.[adm1_code] ?? oficial ?? adm1_code;
 }
 
 function identificar(pais: string, original: DivisaoOriginal): Divisao {
   const agrupamento = REGIOES[pais];
   if (agrupamento) {
-    const regiao = agrupamento.regioes[original[agrupamento.campo] ?? ''];
+    const nome = REGIAO_DA_AREA[original.adm1_code] ?? original[agrupamento.campo] ?? '';
+    const regiao = agrupamento.regioes[nome];
     if (!regiao) {
       throw new Error(`${pais}: ${original.adm1_code} (${original.name}) está fora das regiões.`);
     }
@@ -57,8 +72,14 @@ function identificar(pais: string, original: DivisaoOriginal): Divisao {
   const tipos = TIPOS_DO_PAIS[pais] ?? {};
   return {
     codigo,
-    nome: NOMES[pais]?.[codigo] ?? original.name_pt ?? '',
-    tipo: tipos[codigo] ?? tipos['*'] ?? TIPOS[original.type_en ?? ''] ?? '',
+    nome:
+      NOMES[pais]?.[codigo] ?? original.name_pt?.replace(PREFIXO, '').replace(/ \(.*\)$/, '') ?? '',
+    tipo:
+      tipos[codigo] ??
+      tipos[original.type_en ?? ''] ??
+      tipos['*'] ??
+      TIPOS[original.type_en ?? ''] ??
+      '',
   };
 }
 
@@ -101,6 +122,43 @@ async function simplificar(
     : features;
 }
 
+async function rodar<T>(comandos: string, entrada: Readonly<Record<string, readonly T[]>>) {
+  const { 'saida.json': saida } = await mapshaper.applyCommands(
+    `${comandos} -o saida.json format=geojson geojson-type=FeatureCollection`,
+    Object.fromEntries(
+      Object.entries(entrada).map(([nome, features]) => [
+        nome,
+        { type: 'FeatureCollection', features },
+      ]),
+    ),
+  );
+  return (JSON.parse(String(saida)) as { features: Poligonos<Divisao>[] }).features.filter(
+    ({ geometry }) => geometry,
+  );
+}
+
+/** As divisões, unidas, têm de cobrir o país do Mapa-múndi, sem sobrar nem faltar. */
+async function comparar(
+  pais: string,
+  divisoes: readonly Poligonos<Divisao>[],
+  contorno: readonly Poligonos<unknown>[],
+): Promise<string[]> {
+  const entrada = { 'divisoes.json': divisoes, 'contorno.json': contorno };
+  const [sobra, falta] = await Promise.all([
+    rodar('-i divisoes.json -clean -erase contorno.json', entrada),
+    rodar('-i contorno.json -clean -erase divisoes.json', entrada),
+  ]);
+  const medir = (areas: readonly Poligonos<unknown>[]) =>
+    areas.reduce((soma, area) => soma + medirArea(area), 0);
+  const total = medir(contorno);
+  return Object.entries({ sobram: medir(sobra), faltam: medir(falta) })
+    .filter(([, area]) => area > total * DIFERENCA)
+    .map(
+      ([tipo, area]) =>
+        `${pais}: ${tipo} ${Math.round(area)} km² (${((100 * area) / total).toFixed(1)}%) nas divisões`,
+    );
+}
+
 function conferir(pais: string, esperados: ReadonlySet<string>, areas: readonly AreaDoArquivo[]) {
   const problemas: string[] = [];
   const repetidos = (valores: readonly string[]) =>
@@ -125,7 +183,7 @@ function conferir(pais: string, esperados: ReadonlySet<string>, areas: readonly 
   const semUso = [NOMES[pais], TIPOS_DO_PAIS[pais]]
     .flatMap((tabela) => Object.keys(tabela ?? {}))
     .concat(QUADROS[pais]?.flat() ?? [])
-    .filter((codigo) => codigo !== '*' && !codigos.includes(codigo));
+    .filter((codigo) => codigo !== '*' && !(codigo in TIPOS) && !codigos.includes(codigo));
   semUso.forEach((codigo) => problemas.push(`correção de um código que não existe: ${codigo}`));
   return problemas.map((problema) => `${pais}: ${problema}`);
 }
@@ -144,21 +202,31 @@ const [divisoes, contornos] = await Promise.all([
 ]);
 const problemas: string[] = [];
 for (const pais of paises) {
-  const originais: Poligonos<Divisao>[] = SEM_DIVISOES.includes(pais)
-    ? contornos
-        .filter(({ properties }) => properties.codigo === pais)
-        .map((area) => ({ ...area, properties: { codigo: pais, nome: '', tipo: '' } }))
+  const contorno = contornos.filter(({ properties }) => properties.codigo === pais);
+  let originais: Poligonos<Divisao>[] = SEM_DIVISOES.includes(pais)
+    ? contorno.map((area) => ({ ...area, properties: { codigo: pais, nome: '', tipo: '' } }))
     : divisoes
         .filter(
-          ({ properties: { adm1_code, iso_a2 } }) => (PAIS_DA_AREA[adm1_code] ?? iso_a2) === pais,
+          ({ properties: { adm1_code, iso_a2 } }) =>
+            (PAIS_DA_AREA[adm1_code] ?? iso_a2) === pais && !FORA_DO_PAIS.includes(adm1_code),
         )
         .map((area) => ({ ...area, properties: identificar(pais, area.properties) }));
+
+  if (RECORTADOS.includes(pais)) {
+    originais = await rodar('-i divisoes.json -clean -clip contorno.json', {
+      'divisoes.json': originais,
+      'contorno.json': contorno,
+    });
+  }
+  if (!SEM_DIVISOES.includes(pais)) {
+    problemas.push(...(await comparar(pais, originais, contorno)));
+  }
 
   // Dois lugares com o mesmo código seriam unidos em silêncio. Nas regiões, é isso que se quer.
   const vistos = new Map<string, string>();
   for (const { properties } of REGIOES[pais] || SEM_DIVISOES.includes(pais) ? [] : originais) {
     const outro = vistos.get(properties.codigo);
-    if (outro !== undefined) {
+    if (outro !== undefined && !UNIDOS[pais]?.split(' ').includes(properties.codigo)) {
       problemas.push(
         `${pais}: código repetido: ${properties.codigo} (${outro}, ${properties.nome})`,
       );

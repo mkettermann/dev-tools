@@ -1,0 +1,23 @@
+1000
+01	Guatemala	Departamento		_zZh{oD{AuDu@{@uBFyAe@_CqAIw@n@Sw@gAOy@cEe@aAuAy@[w@pAg@rBy@|@]Jw@[cBXYXJvAIV]Hw@c@c@VD^`@\DX?h@[f@b@rAJlBSXD\YfAx@Rz@~BdC`Av@gA@iA|AqAx@Qv@o@hADh@ZjF^hAYX]Fu@bES
+02	El Progreso	Departamento		ir\hvnDtKjR~Bf@NdBI`AWXv@b@\IHWKwAXYbBYv@Z\Kx@}@f@sBv@qAYq@g@KW}@UaANqAyBcAi@mD]{@mB_BEoAo@k@QuAo@G[~@uClBKOA_BY@iF`DPzA
+03	Sacatepéquez	Departamento		ig[t`pDkF_@i@[iAEw@n@y@P}ApAAhAw@fAnAd@dCWnAj@dCjCnAj@dAH`AkAdBaA_B{AKq@UU@Up@W
+04	Chimaltenango	Departamento		s}[|{pD`Dc@xAHfC~@jENt@e@dABjAZ\q@YmAd@}@Yq@lAYcCoAoA}AeAIoAk@eCkCoAk@eCVoAe@eCaA{@_Cy@Sk@|CCfC[~ADvFj@~AnCv@
+05	Escuintla	Departamento		qmZ~xqDhEwMx@kHXsFDkGc@uKN_DmG?QKOw@m@Uk@s@y@j@[@UeA}@w@U^Lx@Ir@e@Aq@i@yBh@cERGt@Y\iAXp@~Bq@VATTTJp@~AzAeB`AaAjAnA|AbCnAmAXXp@e@|@XlA]p@pCdArBHt@f@StFo@ISTn@r@Ch@STi@A[Nk@Qg@`@r@pAp@RfAQLb@g@\RVtEEvEpCbAA
+06	Santa Rosa	Departamento		ae[f{nDaBzBiAZn@pGe@f@Nx@v@fAo@RHv@~BpAxAd@tBGt@z@zAtDp@h@d@@Hs@My@T_@|@v@TdAZAx@k@j@r@l@TNv@PJlG?r@}FrEeOyBSmCv@WVyCh@Ys@~@}AZ{BS_@oAk@WgA}@m@w@SoCNsBdCq@bCkDgAY]KeADm@k@BA[
+07	Sololá	Departamento		}b\|aqDdB|AFl@MlAPh@OpBvArBnAVjAz@fBk@rBx@Z]RuBuAOQq@f@u@EoArAwAlAAJMc@iCrAgCkEOgC_AyAIaDb@K`@l@VBTo@Js@_@c@lA{@\
+08	Totonicapán	Departamento		gr\|vqDv@pChAEpEy@n@o@z@?l@c@A_B`BUtA}@wAsBNqBQi@LmAGm@eB}Ao@~@m@OWDU`@gA^o@|@q@IW}@e@E[X}A^wAdB]H{AI?jAj@lA\tB`Al@|@D
+09	Quetzaltenango	Departamento		ek[`vrDO_@t@sCUmCqBqAiFkB_@gAu@}@JYzBd@Rs@?Oc@c@Fc@}@q@Jy@e@kALu@u@qAkA{@oAWuA|@aBT@~Am@b@{@?o@n@qEx@iADw@qC_Bz@a@dCd@HhBtBt@d@z@Pt@W^e@^GhBRzAhBpCf@rChAj@n@t@\Rx@OrDv@zEv@lAvAjARc@RkC
+10	Suchitepéquez	Departamento		iqZt_rDvBuEPm@cA@wEqCuEDSWf@]Mc@gAPq@Ss@qAf@a@j@PZOh@@RUBi@o@s@RUn@HRuFu@g@sBIqCeAkA[eACu@d@sAfCb@hCKLmA@sAvADnAg@t@Pp@tANStB[\sBy@gBj@t@pAlBlBrAD|ClAlCNjAa@vDFrBp@hCNvAx@
+11	Retalhuleu	Departamento		mh[b_sD|C_FvF{GnEaH|BoE_BJwAy@iCOsBq@wDGkA`@mCO}CmAsAEmBmBMt@d@jAKx@|@p@Gb@b@b@?NSr@{Be@KXt@|@^fAhFjBpBpATlCu@rCN^TjA^d@G`Ab@~@
+12	San Marcos	Departamento		{d]r{rDjJpEdAOdIaGnBz@TjATV|D@z@TfAr@dDYhCc@~E|Aj@b@Df@tBgDEm@c@_AFaA_@e@UkAiD`ASjCSb@wAkAw@mAw@{ENsDSy@u@]k@o@sCiAqCg@{AiBiBS_@F_@d@u@V{@Qu@e@iBuBe@IYHgBrB_ChA\jCCh@o@`B|@jBD`A`BbBCdBOTmFXKZi@b@
+13	Huehuetenango	Departamento		iv\~|qD`@eC~A{@KsA}@EaAm@]uBk@mA?kA[W]cC?sBqAVkBM]pADlAaAz@}@LoAx@g@@gDq@aB_EUDi@i@{ViK@pl@N^|d@zUf@Kh@c@J[lFYNUBeBaBcBEaA}@kBn@aBBi@]kC~BiAfBsB
+14	Quiché	Departamento		}x\djqDzAH\IvAeB|A_@ZYd@DV|@p@Hn@}@fA_@Ta@VEl@Nn@_AJWz@]b@mAr@^n@KCUm@WJa@e@cAoCw@k@_BEwFZ_BBgCj@}CeA\eAlAs@ImBrDyDtCyEKrA{IHkFEaAaBiAaBs@g@?Q^m@xHW|@e@h@aAL]Ga@cCa@NcBeBoBx@S\}@Oq@x@KOMb@L`@q@vDQLi@a@i@f@M[[^?p@}AaAqAc@So@e@Sa@JEp@aASi@c@[NLLi@Xg@qAZSGMc@CKQ[Nk@uAIs@Z[W[FYh@Z?a@f@_AY[LCMGLMMMHa@Wg@Lc@[MFWY[UJg@S[^NjA@x^zVhKh@h@TE`B~DfDp@f@AnAy@|@M`A{@EmA\qAjBLpAW?rB\bC
+15	Baja Verapaz	Departamento		ob\bapDXgAE]RYKmBc@sAZg@?i@EYa@]E_@b@WVYHaAOeB_Cg@uKkRyBwAy@Ug@Fi@t@d@`Gu@tIZThAP~@t@JZ}AhCMj@AlE`BhAD`AIjFsAzIxEJxDuClBsDr@HdAmA
+16	Alta Verapaz	Departamento		_l^~soD@?Z_@f@RTKXZGVZLMb@Vf@I`@LLMLLFMBXZg@~@?`@i@[GXVZ[ZHr@j@tAZOJPb@BFL[Rf@pAh@YMMZOh@b@`ARDq@`@Kd@RRn@pAb@|A`A?q@Z_@LZh@g@h@`@PMp@wDMa@Lc@JNp@y@|@NR]nBy@bBdB`@O`@bC\F`AMd@i@V}@l@yHP_@f@?`Br@@mELk@|AiCK[_Au@iAQ[Ut@uIe@aGh@u@f@Gx@TxBvAJaBQ{AYkA^kCQ}BB_A_@iCmAn@_AEgAd@e@@iFQc@{@oAg@_DpCuJcGs@cBkAk@[eAeAw@VrAQp@^`BqBPLnAOpCV^?d@wA|CJt@Z`@@vBgBdAAb@W`@Db@W`@m@DKTZBHXGl@URTv@iBrI{@vK
+17	Petén	Departamento		ca^fhmD{c@gBw`@eAso@TA~u@Arx@Zx@ja@@CzZ^Hn@kCn@O@uCPSnBi@Ry@`Bm@hAgADwAdA]nAeA~@SRWXkAh@o@ISk@DB}@NC`@^Pi@x@y@|@mDOi@N[b@DnAaCzDeCfA[z@XEYSMNYzBZVeARAp@h@Ew@Jg@SqAz@UUo@DUV_@p@KF_AVm@Gs@`AGd@UIx@HPZDM[VO^Jn@nAR}@R?Gf@LLh@YMf@VTRAXo@Zp@ZLd@Gr@gAPj@b@Yd@n@`@EMk@t@ZCu@z@wKhBsIUw@TSFm@IY[CJUl@EVa@Ec@Va@@c@fBeAAwB[a@Ku@vA}C?e@W_@NqCMoApBQ_@aBPq@WsAU]{@UUWCwD
+18	Izabal	Departamento		i~]frmDdAv@ZdAjAj@r@bBtJbG~CqCnAf@b@z@hFPd@AfAe@~@DlAo@OoBkAmF{AiFs@oAIm@HqAx@kApABb@l@R@`Ea@~@cAg@iAaBqGaZ{b@wA{AsBgA?i@i@_BNKaAQIW[dAoCpD}AlEeDjEw@lB`@\\Wl@uAz@k@jAkBJZKx@Nb@[??NlBOv@n@p@NBl@v@SXZ?t@gBSyBhEGl@i@De@bASxAPbAcA~AZjAk@nDBpGd@dBq@NQz@BvDTVz@T
+19	Zacapa	Departamento		ac\hemDmAg@s@?c@f@{A_@y@s@_AbAaE`@SAc@m@qACy@jAIpAHl@r@nAzAhFjAlFNnB^hCC~@P|B_@jCXjAhFaDXA@~AJNtCmBZ_An@FPtAn@j@`@NrC_BJsBqAm@{AEcAoAbAyCFiCG]}AwBIg@^wAa@aCZcAy@kA[eA
+20	Chiquimula	Departamento		md[nxmDGUTkAE_@s@aAd@ASKh@y@_ABw@QW_AkDyCMq@RaBUWeAIcBFa@[q@?}@r@wAb@cCtA{@OcAeAgAn@ZdAx@jA[bA`@`C_@vAHf@|AvBF\GhCcAxCbAnAzADpAl@@wBd@QlABp@QjFnA?[PiBxAeA?iDj@a@pB^
+21	Jalapa	Departamento		cn[jdnD?ZkFoAq@PmACe@PAvBKrBsC~Aa@ODnAlB~A\z@h@lDxBbAOpAT`AV|@f@JXp@x@Z`AtAbEd@d@g@o@qGhA[`B{BA}BeAw@Ic@jAsBeAIWOgAoBGu@l@u@sAgD
+22	Jutiapa	Departamento		y|Y`goDrB}GaC^_BMs@g@o@oAuAo@eEgGm@mBFaAp@qAO[iAHsCuAi@g@}@gB}@aF]?]f@qAZU`A[Jq@k@aA\_@MS[@]TUb@EqAyAk@^qB_@k@`@?hDyAdAQhBfAOrAfDm@t@Ft@fAnBVNdAHkArBHb@dAv@@|BlBb@@Zj@CEl@JdAX\jDfAp@cCrBeCnCOv@R|@l@VfAnAj@R^[zB_A|AXr@xCi@VWlCw@

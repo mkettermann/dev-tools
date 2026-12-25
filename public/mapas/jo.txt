@@ -1,0 +1,13 @@
+1000
+AJ	Ajloun	Governadoria		oz}@grdA`@_@TuAqAsAs@gCOQaBUm@a@gA}B}BpBb@r@@xAl@lCHpBr@`@zB\dCo@
+AM	Amã	Governadoria		{i|@s}dAnB}@tCXf@YJ}QB{aAgNjOSkAkNvP?dAp@~A@d@aAbCgAxAs@t@g@HoAsBWQ_@@eEtEOh@OpEFj@dAvADhDr@`E]~@_D`DNx@bA|ARjAnBvBfBbETL^Q`@gBdC\_@gFL[nCCvAz@b@?rA_@nAuAhAEd@_@dAn@xA`@
+AQ	Aqaba	Governadoria		__{@_{cAlEtBtJ`Cn@?xAk@fFhArFg@`A^nBtA|E~@`DHxEzA`DXbCz@t@FLg@b@i@^AdCx@tDLNXnFmp@iSfBkM~BoEhBeBfB_@jAGnBNpAK~@u@dAoAb@wC[gEsBy@OaFBsFyA}Cg@{BKU~AsAhA
+AT	Tafilah	Governadoria		uk{@e`dA`Ap@dCHtAhAvB^tBeErAiAT_BHkLs@iIs@}ARiAUiA}EwC_ChD{@t@w@tBs@l@mB~HGhDo@dB@tAT^lDh@\`@G~@
+AZ	Zarqa	Governadoria		{q}@ieeA~CaD\_As@aEEiDeAwAGk@NqENi@dEuE^AVPnArBf@Ir@u@fAyA`AcCAe@q@_B?eAjNwPeKun@}UtlAeBhDEnC`@dB_ArCEnATrBu@zB`@n@?j@Y\gAG[v@z@Px@`BrAhAr@K
+BA	Balqa	Governadoria		{z}@omdAdA@NVVIn@`@n@SV`@`@HzACdCi@r@h@~Co@f@TjBi@z@|@bBr@FcDIYkC}Ae@_CeC]a@fB_@PUMgBcEoBwBSkAcA}AOy@o@lAs@J{AjCEnFERO@UtAa@^
+IR	Irbid	Governadoria		go~@cneAA^sCdBa@P}ABC`Ba@b@a@MEj@e@r@i@vE[b@Lz@lBnDL^En@Vb@x@`Af@WXL~A[JJK@ZLMLt@M?Zv@w@v@h@J[L?h@h@j@MFZrAi@MZ|AI\Qz@H|@WZZ?[~AXJwC_@IeCn@{B]s@a@IqBm@mCAyAc@s@|BqB_@_BP_C_@QaAX_@CWu@\y@?_@s@M
+JA	Jerash	Governadoria		ed~@aceAfA|Bl@`@`BTNPr@fCpArANADSDoFzAkCsAiAy@aB{@QmAn@a@f@QAgDiCQ~B
+KA	Karak	Governadoria		sk|@agdA`AFhChALOj@BxAr@hB]xAq@v@Mv@H~CzAxBLnAjAdAsBF_A]a@mDi@U_@AuAn@eBFiDlB_Ir@m@v@uBz@u@~BiDwJiFwGeBoBl@cE`@K|Qg@XuCYoB|@QbCT|C_AlF
+MA	Mafraq	Governadoria		sd~@ajeAfDhCP@`@g@lAo@Zw@fAFX]?k@a@o@t@{BUsBDoA~@sCa@eBDoCdBiD|UulAsQcjAYeA_EmF]y@O?mDoF_As@cEfASf@xAzJg@`@eHdBk@}Cuu@rPt`@p~@f_@ty@Dr@[jDN`@m@fAc@zIO^SvCgHdLVh@Il@FdBbDWr@L?^]x@Vt@^B`AY
+MD	Madaba	Governadoria		sk|@agdACaE~@mFU}CPcCs@y@yAa@eAo@e@^iADoAtAsA^c@?wA{@oCBMZ^fFd@~BjC|AHXGbDvAj@nC^
+MN	Maan	Governadoria		}a{@ojeA|EvCThAShAr@|Ar@hIIjLzBJ|Cf@rFxA`FCx@NfErBvCZnAc@t@eAJ_AOqAFoB^kAdBgBnEiBjM_ChSgBrAgPSiBmQoX_TgMm@o@Wu@aGsk@_@k@_SwHoIySw^h^_NbOCzaAbEa@nBm@vGdB

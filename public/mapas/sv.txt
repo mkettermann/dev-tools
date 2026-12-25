@@ -1,0 +1,15 @@
+1000
+AH	Ahuachapán	Departamento		ylZfhnDL?NZ{@tB`@tBrE|GtAn@n@nAr@f@~AL`C_@bCaHiAq@Ma@Ha@n@q@?aBaCo@m@[_APmAm@cBNg@qBiDm@aAj@
+CA	Cabañas	Departamento		wfZbulDx@d@f@p@Z?hBuAdA[~@m@ZwAeAKFy@a@qA@g@[c@Tg@FkCv@gB\UHcASa@_Ac@[B_@c@q@HIK[Q_@@gAXmAKYJKMQPMjBm@vCBpBLzAz@|Ap@vC
+CH	Chalatenango	Departamento		qlZtpmDYMc@mAf@sBY_APcAWMXq@Ww@Oo@`@uAb@o@dAw@j@I`@WVq@JcBCkCq@wC{@}AM{AYBYVGr@S^_BOULT|@?zBuBh@q@h@_@p@?^\dAKPeBb@{@bAgB\UbBST{@Ci@\@\vA~@[zAa@r@}@nFrAyAd@Ux@uAnB^RP\hAdA?z@h@XfAv@h@?h@~Bd@j@EXs@
+CU	Cuscatlán	Departamento		enZhbmDbATjAGr@XfAYtAw@V^~A{@^_@D[x@q@r@@hBw@z@?|@aDi@}As@o@{Bk@[vA_Al@eAZiBtA[?g@q@y@e@KbBWp@a@Vk@HeAv@c@n@a@tA
+LI	La Libertad	Departamento		}{Y`vmDNc@TAxAfBLd@~@Pr@AlAfAp@H|@`AjAb@d@cDA{GJwB`@sCrBeFuAo@Wr@g@JAvAmAl@cEYOTc@K_@VSd@{@^g@?QVcEo@a@a@aCOEWYIWZOpAcAj@_CKg@rBb@lAXL~D\n@xAnCD
+MO	Morazán	Departamento		gcZ`xjDr@zBq@PgB`BkA\QTH|CGdCl@AZWZFHv@ZRbCw@x@\h@A`A}AXMRH|@`Bz@AjCwBd@LOs@CuA\Up@Kp@w@WgBD}@wAmAmE{@sAGo@T_CG
+PA	La Paz	Departamento		keY~amDrAmCrEqMkAKo@eAcBFu@[eBpAwDYmBv@E^L`AwADg@Lh@|A}@`DrClCG`A`BWfATx@`@f@KVs@
+SA	Santa Ana	Departamento		idZlfnDFwAh@u@z@k@p@Rj@o@Gi@a@C]WfAeBd@QXwBsCm@oCEo@yA_E]Ft@Yr@k@D_Ce@?i@w@i@YgA{@i@eA?]iASQoB_@y@tAe@TsAxAE^g@x@RJe@@r@`AD^UjALb@jAjAc@DUTA\RZ^L`A]p@j@ZKTaApA[\g@\?|@`F|@fBh@f@rCtAz@Ib@{@`Ak@
+SM	San Miguel	Departamento		}zYf|kDl@C~AuAGgB`A{@RsAh@Hr@Kf@b@nA]hAEZRf@DCRRDrAMDYpAOt@]Ze@Ly@t@iAMaAv@K\_@p@P?oAjCyBCk@_EQVe@Dk@wA]oDWu@ZuAFs@e@_BFi@OE|@VfBq@v@q@J]TBtANr@e@MkCvB{@@}@aBSIYLaA|Ai@@y@]cCv@XTNbAXLKx@d@HO`APnAd@hA@t@HJp@I^b@ZC
+SO	Sonsonate	Departamento		auY`unDfCgFvB[R]A}DMaAj@mCkAc@}@aAq@ImAgAs@@_AQMe@yAgBU@Ob@YvBe@PgAdB\V`@BFh@k@n@q@S{@j@i@t@GvAf@pBbBOlAl@~@Ql@Z`Cn@?`Bo@p@I`@L`@
+SS	San Salvador	Departamento		gmZdjmD~BJbAk@NqAV[XHDV`CN`@`@bEn@PWf@?z@_@Re@^Wb@JNUbEXlAm@@wAy@a@gAUaBVFaAsCmC{@?iBv@s@Ay@p@EZ_@^_Bz@W_@uAv@gAXs@YkAFcAUVv@Yp@VLQbA
+SV	San Vicente	Departamento		mzYbplDzBj@r@n@f@MvAEMaAD_@lBw@vDXdBqAt@ZbBGn@dAjAJL]u@UM_A_BsAeBK}DcBgCa@E_@qA{@Hk@Wg@kAi@wA}B_BtAm@BR`@IbA]Tw@fBGjCUf@Zb@Af@`@pAGx@
+UN	La Unión	Departamento		}mYp{jDh@N~AGr@d@tAGt@[nDVvA\Ej@Wd@~DPZeIOeA]l@_@GgB{D_@g@i@Oc@BwBbDw@O_Bw@z@WFQeA}Ce@a@s@?i@VI\Lh@GRm@TgD{@qCI_Ao@a@LwCcAmBlD{At@@\p@v@GlAZp@Wv@~BS~BFn@UrAFlEz@ {wXzijDbAEG{@wAXGZHL _{XjljDJZ^EVY]Y
+US	Usulután	Departamento		ovYlykDvA|BjAh@Vf@Ij@pAz@D^fC`@|DbBdBJ~ArAL~@t@TZ}@|AeOt@}ADc@WMe@d@{@xFM?\{BO?cAnALrDIrAQZ[wFNyA`Ao@v@uCSIiAVLWr@e@Na@f@XMZn@KVg@@s@Qm@O??pAK]AkBcAf@Xc@d@W\BBj@J?Lu@Mo@ZyDU}DkCxB?nAq@Q]^w@JL`Au@hAMx@[d@u@\qANEXsALSEBSg@E[SiADoA\g@c@s@Ji@ISrAaAz@

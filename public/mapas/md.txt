@@ -1,0 +1,38 @@
+1000
+AN	Anenii Noi	Distrito		_a{Awex@Lj@n@^zE?d@Zo@rBXdCcBv@Iz@Vx@j@f@CbAXnAfAr@~@]Pw@i@g@ZkCVi@d@FZ\j@MNkAL[n@PPWV}Br@IJg@[o@b@i@@iBcAUPu@y@u@M{DeAPc@}@YGgBHQPKr@j@vBCr@k@bAaAh@F{@]yASOg@ZFa@YAiATuAvC
+BA	Bălți	Município		qi|Aoku@bAWVwADyBCu@x@e@Ae@k@q@cBRU|@FhAu@n@
+BD	Bender	Município		muzAkpx@PQfBIXFb@|@dAQ|@aADWKOx@cBtAa@p@{AJgA`@[?y@TOIq@T{@z@a@Tv@n@d@X}Ag@_BVMNiAv@_AGmAk@WoAd@wFg@y@d@kAFGTLt@}@b@_@v@GrD}ArBQ~Bi@bA?|@s@JBdD
+BR	Briceni	Distrito		sn}Agft@`@tAA`AkAtGRVz@OCrAT~AuAfEj@r@Gx@RRtBWf@^IjAaAhAId@h@Tr@vAn@L_@mC\aAUU\UCyBHa@f@m@ISx@uAn@Sg@{@z@q@NeAP?N|@L?\{AMWZm@]_AyAgAsBSa@o@Do@d@URy@SyB]s@aALi@c@w@rA
+BS	Basarabeasca	Distrito		atyAudw@nCd@`@v@v@T@i@o@WBm@f@]Hw@l@Sn@HZ_@Li@OkAb@}@dBAkBgCkAbB{AWgEt@w@Kk@i@wA{E}AQSd@@zDzAfCv@n@^dBv@?^V
+CA	Cahul	Distrito		i`yA}{u@v@h@XMxAZ`EsAl@Nn@[`@f@x@C|BsAbGYNvBz@zAbA}C~@o@`AA`AaA}@c@w@iB_CSGoCj@sC@{C[aAYZsAVm@hAwAqA]{Ac@ECZoAPs@r@f@^x@A~@Vp@v@dAtBQ|BmApAeBI}@o@wAkB{@Ws@]_@cB_@Uq@l@{@LyEi@Qb@V~AA~Ag@lA?nAz@r@YjAC|A
+CL	Călărași	Distrito		eh{Auzu@vAsBt@eCb@mBHoBY]WsC_AcB_@e@o@Fw@p@iAwBEyASe@o@Oo@lBkAVk@x@BfAl@jCIf@Nt@C~@g@rA\lAr@@Zb@Jr@xAzDr@y@NsAZdA
+CM	Cimișlia	Distrito		yczAoyv@j@CZ_@dBZZ\fA_@x@DjDaJGcA_@Ww@?_@eBw@o@{AgCA{DRe@|APmAuE?g@wB\s@tAYfBqBhB_B|@{Bb@\b@m@zAb@bACxDu@vAb@Pd@IrA|ExAZ
+CR	Criuleni	Distrito		}f{Au}w@[VTpAWfAcBDiA`Bl@dATtAjAzCGlAr@p@x@GL^bATz@Kb@cAr@o@l@o@@iAvAyA_Ac@^]`ANBcAk@g@Wy@H{@bBw@YeCn@sBe@[{E?o@_@Mk@s@lBX^QNIp@LP~@]VHC`AnA~@w@lBaAq@w@cBy@e@I_@
+CS	Căușeni	Distrito		omzAsox@LzDx@t@Qt@bATAhBc@h@Zn@Kf@s@HW|BQVo@QMZbAzBZlBzBc@~A}@pBiBXgBr@uAvB]Za@h@M`E@v@l@TARa@iAsBEo@mBKg@c@D[hBqA?Y{AuAk@mAuCnA}AYy@kBHcAaAo@E}@sBDuA`@y@bBJNEV
+CT	Cantemir	Distrito		wryAecv@LZ|@JL`@nAEn@\b@tAx@DJl@dBgAbDbARwAB}AXkA{@s@?oAf@mA@_BW_BkAC_@ZqBiCuBHuBg@k@Do@vAc@L]c@i@HQtANZd@Hd@bAUjAi@?Eb@VlAl@~@
+CU	Chișinău	Município		m~zAuiw@ZvAKzAaAvAe@|Ax@A|AqCRgA`@_@t@Ch@Vt@cGgAs@YoAaAO_@\~@b@wAxAAhA
+DO	Dondușeni	Distrito		o~|Asxt@ZaAt@q@LuA`@qAJi@G[i@Je@gAaAm@IcFeB\Ol@e@Ad@}BKgA_Ak@YsAiDXYxCmApAv@xCKpEN`BQzBnFbDdBgBjA~@
+DR	Drochia	Distrito		om|A}qu@KiB}A_Cg@]oAb@o@Ge@rAcBiAe@}AuAV}@jAaBxEJfAe@|Bd@@Nm@dB]HbF`Al@d@fAh@KFZKh@bB\f@M^N^Yn@kBWaAi@m@A{@~BiDzAW
+DU	Dubăsari	Distrito		yg{A}|w@ZW}@u@w@^^`B
+ED	Edineț	Distrito		q~|Aoys@d@Zp@Od@a@n@cBN?Jf@ZMMq@r@m@IYPWPA^d@^u@S_CeBgAi@s@K{@b@c@Pq@Sc@@uAQmAoA_DuBTw@^kA_AeBfBStEoBtDh@b@`AM\r@RxBSx@e@TEn@`@n@rBRxAfA
+FA	Fălești	Distrito		s|{Aiqt@pAYFa@pA[ZcAFqAZw@PMbAf@Ta@|@NNa@i@cA_@uB_@c@WuKKYm@BKYFaB_@k@o@Oa@b@?v@S|@o@CoAuBKs@e@AkB\EvB}@Gy@e@ExBWvAKr@a@j@F^n@Rh@n@Tx@G|@|AdBr@XPhAClAj@jC
+FL	Florești	Distrito		av|Aiyu@n@FnAc@f@\l@}@n@SFm@l@MMwAzAiALmC~A^RwCdAkBc@gA\eAaCsBkA\o@~BV^oAVuAeBs@c@wASy@RQx@Rz@Yv@TlAs@dDd@ZH~@ClE
+GA	Gagaúzia	Unidade territorial autônoma		styAorv@h@I\b@b@Mn@wAj@EtBf@tBIpBhC^[jABPc@LwC`@gAh@{@`@ZZExA_AAqAsAiIeCwBsDw@eB@c@|@NjAMh@[^o@Im@RIv@g@\Cl@n@VAh@w@Ua@w@oCe@kD`J`@RTz@TL umxAeuv@e@`AGnAoAbBz@VvAjB|@n@dBHlAqAP}BeAuBq@w@_AWy@@ a|wA{ev@d@eLMi@WGyABAzCk@rCFnC
+GL	Glodeni	Distrito		mg|Aoht@`AMDl@j@QhDoDz@wBkA}Bk@kCBmAQiAs@Y}AeBF}@Uy@i@o@o@SG_@`@k@Js@cAVS~@qAhBCdAVx@BbAgAvDMxABvAj@x@HrCv@`AhAZ
+HI	Hîncești	Distrito		oszAq{u@`@NNa@xBOtCoBd@?zCoB|@UUcBj@OLm@OeBOQsAJg@f@Mu@s@WLiAj@aAKeAa@mARcAlAM{@m@yA[sA}Ee@Hc@QsAVi@x@n@bAqAVsCtEcASkA`C`@r@\{@~CdCQr@w@SgCbCf@\v@_@`@`@Fp@~@xAfA`A
+IA	Ialoveni	Distrito		q{zAmsv@jAaCbARrCuEpAWo@cAh@y@rAWt@wAByDc@cAl@{A]c@[mBcA{BOjAk@L[]e@GWh@[jCh@f@Qv@_A\u@bGi@Wu@Ba@^fAj@BrAc@`Bh@|@a@jAaAp@CvB
+LE	Leova	Distrito		mazAidv@n@ChAj@`@QVXhABr@]BWnAA^LHZXMJJLk@m@_AWmADc@h@?TkAe@cAe@IO[PuAkAeCUMU{@a@Sy@EgA^[]eB[[^k@BmALSbA`@lAJdAk@`AMhAr@VLt@f@g@rAKNPNdBMl@k@N
+NI	Nisporeni	Distrito		myzAkwu@tAyAfBk@\kFgAaA_AyAGq@a@a@w@^g@]fCcCv@RPs@_DeC]z@a@s@]c@c@l@Px@YbARlAE|@s@\u@c@q@p@InBc@lBu@dCwArBZtDxAj@hBPj@O`@}@~AYRwA
+OC	Ocnița	Distrito		}i}A_jt@nBuDRuEoFcDP{BOaBJqEw@yC_AdA_A`CS`A@xFMf@s@BCj@Vr@BhBh@l@nAzCq@xBVfAzAjB|Ac@
+OR	Orhei	Distrito		qy{Aeuw@_@lAaBrBIp@h@d@Dp@bAnANv@Gp@[f@GlAxB|FlAVf@M`@nBjAWn@mBn@NTgAUc@@i@jCaAf@g@IkBtAw@M_@y@Fs@q@FmAkA{CUuAm@eA{@nAaAs@Ia@Ts@_@}@}Bs@c@\e@vA
+RE	Rezina	Distrito		uo|A{ow@pAi@MdAp@^OlC`@`@F_@P?^~AbBr@QpCv@nBbBr@j@oBp@m@\w@bBPFmAZg@Fq@Ow@cAoAEq@i@e@Hq@`BsB^mAsAJeBdAy@QgA\oBFgDsAu@?i@jA
+RI	Rîșcani	Distrito		ks|Asat@f@`@~@eBrA?f@qAZbA`B{AZm@k@{AiA[w@aAIsCk@y@CwALyAfAwDCcAWy@BeApAiBR_A}@qE_ABIx@{AV_ChD@z@h@l@V`Ao@jB_@X_@Og@LcB]a@pAMtAu@p@[`AtBUnA~CPlAAtARb@Qp@c@b@Jz@h@r@dBfA
+SD	Șoldănești	Distrito		ap|A{rv@tAdBnAWW_@n@_CjA]p@aBZkBw@oBPqCcBs@_@_BQ?G^a@a@NmCq@_@LeAqAh@a@`Da@~@o@Ao@`@c@v@r@x@FfAd@hAdAp@j@@d@W^~@yAfCKjARt@
+SI	Sîngerei	Distrito		ok|Aaru@t@o@GiAT}@bBSj@p@@d@y@d@Bt@x@d@|@FDwBjB]d@@Jr@nAtBn@BR}@?w@`@c@n@N^j@LiB\e@e@qBB{Aq@c@{@Ci@Rg@Sa@kBL_EIcAaAg@OkA{CNeAjBSvC_B_@MlC{AhALvAm@LGl@o@Rm@|@|A~BJhB
+SN	Transnístria	Unidade territorial		yv|Aerv@Py@x@SvARr@b@Js@Su@JkAxAgC_@_Ae@Vk@AeAq@e@iAGgAs@y@b@w@n@a@n@@`@_A`@aDNkAh@kAt@?fDrAnBGfA]x@PdBeArAKl@k@d@wAb@]|Br@^|@Ur@H`@`Ar@z@oAhAaBbBEVgAUqAy@r@_@aBv@_@|@t@bA_@H^x@d@v@bB`Ap@v@mBoA_ABaAWI_A\MQHq@POY_@r@mBZEtAwChAUX@G`@f@[RN\xAGz@`Ai@j@cABs@k@wBJs@O_@CeDeBUcA}@y@N_@p@@d@z@|@gBrAIEMaBW]cE@Qq@a@U}ARu@z@KlABf@xAj@T`@B~@o@lAaBVYXWxAaAf@[z@i@b@K\H^`@f@Qb@yAt@aBf@u@[iBeBqE]kAsAe@`@]vAU?a@QmA{A[Eg@|B_Cp@q@jAR`BlAvAHfA_@xAeAhB_BbB}Ct@g@dAIpEs@vDA~@Ll@nAd@h@uAfAn@d@jA
+SO	Soroca	Distrito		gc}A_ru@`ByE|@kAtAWd@|AbBhAd@sAOiCBmEI_Ae@[r@eDUmAXw@S{@gA[e@kAgAo@i@tAvAR?Rc@`AmAv@Ya@]Ai@p@Bl@lAlADh@OVw@Iw@qAoAIORD~Bv@xC]v@gARd@~ADjAOZmAe@c@He@hAIhBhDYXrA
+ST	Strășeni	Distrito		o|zAqtv@BwB`Aq@`@kAi@}@b@aBCsAgAk@SfA}ApCy@@d@}A`AwAJ{A[wAs@n@c@bA{@JcAUuAv@HjBg@f@kC`AAh@Tb@UfARd@DxAhAvBv@q@n@G^d@~@bBVrCX\p@q@t@b@r@]D}@SmAXcAQy@
+SV	Ștefan Vodă	Distrito		ggzAcwx@rBED|@`An@IbAx@jB|AXtCoANy@fAX\OVwBbBsBEaAS[}AOIaB]Uw@?pCkDtAO^g@Cg@m@iAScAHkFIwAaBeBOz@Np@mA|BQOm@d@IZLb@[TYvAWZk@Dw@~@OhAWLf@~AY|Ao@e@Uw@{@`@Uz@Hp@UN?x@a@ZKfA
+TA	Taraclia	Distrito		sqxAomv@nAcBFoAd@aAr@s@nAQB[u@YIeCSs@eA?s@gCaAOeBb@}@W_BqLoDb@kC_Co@Wi@Ha@r@jBfCrDv@dCvBrAhI@pAyA~@[Da@[i@z@a@fAMvCxEh@z@Mp@m@^T^bB
+TE	Telenești	Distrito		ur{Accv@]mAf@sAB_AOu@Hg@m@kCCgAj@y@a@oBg@LmAWyB}FcBQ]v@q@l@k@nBcBs@[jBq@`B`CrB]dAb@fAzCONjA`Af@HbAM~D`@jBf@Rh@Sz@Bp@b@
+UN	Ungheni	Distrito		mo{Ai{t@vB_B|@_Ep@i@VBdAgArAg@JXt@mB\JhB{DZAh@iCMg@b@Su@u@SvA_BXa@|@k@NiBQyAk@[uDy@_A[eAOrAs@x@yA{DKs@[c@s@AmAtCCzAd@pB]d@MhBG`BJXl@CJXVtK^b@^tB

@@ -1,0 +1,18 @@
+1000
+BDI-2632	Cankuzo	Província		pcEcgz@nA`Bf@mBGm@^s@Z}Al@]t@Ab@m@Lu@Ym@HShA{A~AMMc@ELoAkA}@mCi@QXu@Ew@_@o@u@]}@JwAm@q@Aq@h@o@KiAdA]HgC}AZxDm@~AFzAs@NaBtD\r@x@p@fCpCnAHLr@zCr@
+BDI-2633	Karuzi	Província		btDu}y@fAx@xA`CBlA`@lAbAj@t@hAb@PRlAzB`@h@MLYi@c@F_Az@WrAsAzAEnBjAh@K\a@Hc@w@a@MaAWe@UcCgGiGoAaBWz@Lp@}@lAyEwAoA?eA`@e@pA
+BDI-2634	Rutana	Província		fbFoxy@t@Hl@b@z@bCd@Vj@DzAxAx@DAXUT`@f@pBg@pA`Ap@GdE`@f@Sl@gAbAq@wAsAs@{AEiDq@qABQ{EaAsC_CcCmA_@q@ZyAa@EeCV?Tk@n@uAzE|@lBu@l@
+BDI-2635	Ruyigi	Província		`fEadz@fGhGTbCVd@L`AzCwAdDNlC{@pB?L{At@m@}@mBtA{Ej@o@?UkEoBkABWIg@w@e@QCkAYIQaAk@i@k@}As@s@s@Aa@z@Lb@_BLiAzAIRXl@Mt@c@l@u@@m@\[|A_@r@Fl@
+BDI-2636	Bubanza	Província		~`Esbx@b@FLX`@Lf@FdCEf@MXa@HHv@m@VeAeAaAa@gBNmBMwBf@y@s@g@]PeBk@w@Eq@XwAYcADeBj@yBZcAp@l@n@N`A`@n@OP?`AfA\r@|BNHdBw@|@z@
+BDI-2637	Bururi	Província		vmFomy@a@\At@Y~@q@[iAr@dBj@p@f@^t@c@`@g@UeG]SnBvCdBsAAw@L_@r@gDtBh@jAlEvAfADTTRtBBlFg@xDpCRjFOt@SzBiBnEyB~Dw@UiIy@cAEs@k@_BmAeAi@_AUiAaAiAkCk@M[~@A~@W|BKN]e@}@eEa@q@FqAaAqBf@
+BDI-2638	Cibitoke	Província		lnDiox@CjAd@tABn@}Bj@mAg@aAv@}@De@|@U|BeAfEDrBl@j@fEb@n@[Bh@TVlAP`@OXkBdCaA~@On@_BlBe@^mBTY\SpBMAyA}@{@eBv@OIs@}BgA]?aANQa@o@OaAm@o@wBz@w@B
+BDI-2639	Gitega	Província		b~Dkjy@bBxAjBO`@r@dAg@d@}@j@tAdAr@p@sApAGd@{@v@[pCb@fCdEfAw@nAUK|Ar@fARoBdG\f@Tb@a@_@u@q@g@eBk@hAs@p@ZX_A@u@`@]TU@Yy@E{AyAk@Ee@W{@cCm@c@u@IqB?mCz@eDO{CvAv@`@Ib@]`@i@JoBkA{ADsArA{@VG~@h@b@MXi@L{Ba@e@F
+BDI-2640	Kayanza	Província		nmDi{x@Gb@b@xAD~@b@jAYl@MfA^c@v@CvB{@bAq@xB[dBk@bAELeB`@e@I_@PWpAEY}AvA]Pc@i@uCa@s@kBNcByAa@H}@Ii@nAGfA_Df@Qh@TnAa@~ABl@g@j@DTKVu@iA
+BDI-2641	Makamba	Província		t|Fsjy@d@|@O\}BJ_AV_A@LZjCj@`AhAThAh@~@lAdAj@~ADr@x@bAThIhOiAEsM^}DQUkAO[m@w@QS_@L}Aq@iBcAgAoAeCwD_BoBiCiA{@}As@CPp@pADhDr@zAvArAcAp@m@fA
+BDI-2642	Ngozi	Província		xlD{vy@{FfEa@rC`AJtAj@jAbATb@FxAMbAnA\HR?pAYrAbBIt@hAJWEUf@k@Cm@`@_BUoAPi@~Cg@FgAh@oA|@H`@IRs@d@GSmAc@Qu@iAcAk@a@mACmAyAaCgAy@w@?Ot@C`@dAhAWn@}BiAs@^
+BDI-2643	Kirundo	Província		bpCygz@r@~@RjACx@a@tAl@JpBxAV`@@j@m@vAyBvBGhAm@r@Gb@bCRxCOtCj@lEF`@sCzFgEMoA[q@i@Kc@]]aB}@iBJ[uD{DYsAqASiA\sA]yA|@qCn@
+BDI-2644	Muyinga	Província		|vDopz@y@b@UGIb@[\_Ap@c@BeBaAqAGsCaCe@M~@~C?f@UTo@G_BsAmGcB{B}AC`A]bAyAjBu@^QlAH^ZZ`@k@pCo@xA}@rA\hA]pARXrAtDzDKZ|@hB\`Bb@\h@JZp@LnAXq@r@_@|BhAVo@eAiABa@Nu@v@?NuAd@qAdAa@nA?xEvA|@mAMq@V{@Qg@{Cs@Ms@oAI
+BDI-3364	Bujumbura Mairie	Província		|sEw`x@fIW@gDWgAeAcAoCUeDk@yAD]`@DlAz@fA
+BDI-3365	Muramvya	Província		d`Emvx@vAXp@Yv@DdBj@\Qr@f@vA]f@@rBw@]c@VSa@gA`@g@AQYe@KiCm@aEqAFq@rAeAs@k@uAe@|@eAf@h@tCQb@wA\X|AqADQVH^a@d@
+BDI-4854	Bujumbura Rural	Província		lkEgbx@h@l@XFjEE_CoE{@gAEmA\a@xAEdDj@nCTdAbAVfAAfDrGLf@yDCmFSuBUUgAEmEwAi@kAcDg@}AXc@CWR\b@sBv@g@AwA\g@x@LvBOlB`@fBdA`AWdA
+BDI-5588	Mwaro	Província		r|E_xx@fDuB^s@v@MrA@wCeBs@gAJ}AoATgAv@gCeEqCc@w@Ze@z@l@`EJhCXd@@Pa@f@`@fAb@B|AY

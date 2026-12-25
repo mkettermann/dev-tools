@@ -1,0 +1,8 @@
+1000
+AN	Annobón	Província	2	~yAs~INZVa@Y[q@Ek@X`@Z
+BN	Bioko Norte	Província	1	abFezONsAvAkCBkBRoA\]lA_@mAaAw@S_AgA{Ae@qADcBfAM\Tt@@bAWlBLRMxA[KTpAdAdArAr@
+BS	Bioko Sur	Província	1	abFezOxCJr@f@b@v@`AW^HJ`@MhBLVKn@^d@r@XbDf@bCw@\e@PuBb@_AMoApAkDgCwAgByA{CSi@}@w@M[c@qBm@mA^]\SnACjBwAjC
+CS	Centro Sur	Província		o}@_pR?g{@m@_@g@?k@x@c@PiDt@[Tw@jBoC`Cy@RuA]{FeDaByAu@qBa@KLb@OdBI^i@Zt@pAo@ZZn@OhAv@pCDt@UrB_@`Aa@@_B_@wAb@gB{@cC[_@JkBdC}@r@Ul@BjBe@`@iAA}AYqDr@cB@?vLnBO`CHj@XbAjAz@h@bAPvEJf@N|AfAlG~Cd@bBd@Zd@WjAkGv@}ARIdAb@r@?^Mb@y@TGbCEdAO`@eAbACnBk@Lk@a@u@Z[n@Ir@Vl@vAPpBQpB`@bBn@bA
+KN	Kié-Ntem	Província		kfCsiSbBApDs@|AXhA@d@a@CkBTm@cC_F]gALiA`BeFRuAM{@iAaBT_@ZGtJy@h@[PaAO{BL_C[eCZoEsWBmAN
+LI	Litoral	Província		kfC{{REtLsAdEc@p@gAfAwB?a@TZf@b@XzBe@vFNv@ZnFsApAGbATxBfBn@FvAp@j@v@|CnCt@Tt@]pAwAHa@w@qAAg@|@rBFt@m@vA^h@jDpAtBvBVv@lB@pA^d@Z^r@fDbAb@t@`@Yb@?pAyA_AkEXcAj@e@vBo@e@sBuAcAw@sAVZh@@KgBbAyDZ`BvBIP{ApAsAf@cA?cAWWqBQEe@cBk@o@cAa@cBPqBQqBm@wAs@Wo@H[Z`@t@Mj@oBj@cABa@dAeANcCDUFc@x@_@Ls@?eAc@SHw@|AkAjGe@Ve@[e@cBmG_D}AgAg@OwEKcAQ{@i@cAkAk@YaCI
+WN	Wele-Nzas	Província		uvBipS|@s@jBeC^KbCZfBz@vAc@~A^`@A^aATsBEu@w@qCNiA[o@n@[u@qAh@[H_@NeBMc@`@Jt@pB`BxAzFdDtA\x@SnCaCv@kBZUhDu@b@Qj@y@f@?l@^@gV{l@F[nEZdCM~BNzBQ`Ai@ZuJx@[FU^hA`BLz@StAaBdFMhA\fA

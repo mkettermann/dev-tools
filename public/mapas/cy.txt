@@ -1,0 +1,7 @@
+1000
+01	Nicósia	Distrito		smcAel`Ab@Rx@FCRgBSkA?qC`Bs@LIL@Zn@p@VvBQtCe@bBH`AF\h@j@@TUXh@`Cb@rAb@d@Rl@Fn@AzAh@j@A^g@Pa@^Sd@_@|Bg@d@e@BIjCj@\BT_@XNt@CPF@`AmA\M\e@dABF^HFx@e@Vg@lAs@`AAd@JFT`@Kf@w@QC@QJ@AUc@u@Lw@kAKYk@?SRg@@w@Rq@?w@w@_CHYr@g@j@gAb@a@EiAXkA]U_@kA@WR_@Iy@L]NIsA}BCQPc@Ks@Dm@e@_@e@GRy@Su@Dg@}@a@KW}@b@YG
+02	Limassol	Distrito		_ccAuu_AYjADhAc@`@k@fAs@f@IXv@~B?v@Sp@Av@Sf@?RXj@jAJt@_@N@Zf@`Ad@N`@n@h@VFXUl@JvAdCfAEPo@LqAIsAEW_@@MMH_A]MCYYY?w@j@KVe@Ly@MEPe@e@e@FaAt@C?f@KFPVZCFMMMC{Aa@SwAwBSoDLoCQu@s@LoAKy@d@gAtAc@pCIL
+03	Larnaca	Distrito		{icAk}`A@LPWBm@MN mkcAc|`ARLFGEQS? slcA}w`ADpA]n@Vj@AXOX]F]\?J^JGdATPJ_@XF|@c@JV|@`@Ef@Rt@Sx@d@Fd@^El@Jr@Qb@BPrA|BOHM\Hx@S^AV^jA\Td@@HMb@qCfAuAx@e@nAJr@MUo@YsC[w@w@A\]Io@k@sC{@}@M{Bm@UM_@{AC}Ae@i@s@Mk@]ABOUGK\KDKOMD qjcAiaaANU@e@`@?Th@FOEc@Hw@GGe@l@e@L
+04	Famagusta	Distrito		chcAoeaAO[W}AKmB^m@Ho@BoAm@r@yAj@}@lAFDOzANj@QbANPWb@f@p@BZSZTl@TH^}@j@@@iAd@M
+05	Pafos	Distrito		iucAkr~@IVBJRHP\~Ar@r@j@n@z@^fABrAMd@aBbCJVb@Dp@G|A{@dBKr@e@XNX?j@]t@qAhBm@tAUnA}BJa@N_CjAiDgADwAeCm@KYTWGo@i@Oa@aAe@[g@OAu@^Mv@b@t@@TKAAPPBg@v@a@JGUe@KaA@mAr@Wf@y@d@IGG_@eAC]d@]LaAlA
+NORTE-DE-CHIPRE	Norte de Chipre	Área em disputa		slcA}w`AWHSIC]QUF[bATc@_A\s@OS?c@YG[s@Re@AUe@m@OHcAG?Yv@a@?ORMVZPcAOk@N{AGEm@`AgAp@qAjB_EWgBoAQe@LaBAo@Q]{As@yAiBsEkL}BqDiBiEM}@cAK[[Z`BjClJj@pA~@rGtAdB`@lBl@nAxBpKMdBrBvFz@nMYdHMd@YrFDjC_@hDg@pAEn@~@Wx@GbC@jAJ~@Zr@j@b@v@NhAk@fBU`Cd@Cf@e@^}BRe@`@_@f@Q@_@i@k@@{AGo@Sm@c@e@c@sAi@aCTYAUi@k@G]IaAd@cBPuCWwBo@q@A[HMr@MpCaBjA?fBRBSy@Gc@SUQFeA_@K?K\]\GNY@YWk@\o@ evcAaw~@NlA^YCU
