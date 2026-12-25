@@ -5,6 +5,8 @@
 
 h2 {
   margin: 0;
+  /* Abaixo do topo fixo, quando um link traz a tela até aqui. */
+  scroll-margin-top: calc(48px + var(--sys-space-md));
   font: var(--sys-text-title);
 }
 
@@ -37,7 +39,7 @@ section,
   gap: var(--sys-space-lg);
 }
 
-.estado {
+.nivel {
   padding-top: var(--sys-space-lg);
   border-top: 1px solid var(--sys-outline);
 }

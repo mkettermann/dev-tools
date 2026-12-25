@@ -14,17 +14,14 @@ import { Ficha } from '../../compartilhado/ficha';
 import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
+import { caminhoDoPais, descreverPais, Pais, ROTULOS_DO_PAIS } from '../../compartilhado/pais';
 import { PAISES_COM_MAPA } from '../../compartilhado/paises';
 import { Globo } from './globo';
 import {
   agruparPorContinente,
-  caminhoDoPais,
   coordenadasDoPonto,
-  descrever,
   lerMapa,
   marcar,
-  Pais,
-  ROTULOS,
   VIEW_BOX_PLANO,
 } from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
@@ -44,7 +41,7 @@ export class MapaMundi {
   ];
   protected readonly formato = signal<string | number | null>('esfera');
   protected readonly viewBoxPlano = VIEW_BOX_PLANO;
-  protected readonly rotulos = ROTULOS;
+  protected readonly rotulos = ROTULOS_DO_PAIS;
   protected readonly lugares = LUGARES;
   protected readonly continentes = agruparPorContinente(LUGARES);
   protected readonly opcoes = LUGARES.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
@@ -68,7 +65,7 @@ export class MapaMundi {
   protected readonly nome = computed(() => this.escolhida()?.nome ?? '');
   protected readonly valores = computed(() => {
     const dados = this.consulta.hasValue() ? this.consulta.value() : null;
-    return dados ? descrever(dados) : null;
+    return dados ? descreverPais(dados) : null;
   });
 
   /** No mapa plano e na esfera, só para o lugar pequeno demais para se ver. */

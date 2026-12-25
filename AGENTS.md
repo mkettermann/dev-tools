@@ -6,11 +6,12 @@ em português do Brasil, com acentuação correta.
 ## Regras inegociáveis
 
 1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje usam a
-   rede o service worker, para baixar os arquivos do próprio site, e o Mapa-múndi e o Mapa do país, que consultam a API MasterKey.
+   rede o service worker, para baixar os arquivos do próprio site, o Mapa-múndi e o Mapa do país, que consultam a API
+   MasterKey, e o Mapa do país, que também busca os contornos no próprio site e as imagens das ruas no OpenStreetMap.
    Cada API nova libera na CSP apenas o endereço de que precisa.
 2. **O que a pessoa digita só é guardado no IndexedDB**, e só por `src/app/compartilhado/banco.ts`. Nunca vai para
-   URL, título, `localStorage`, `sessionStorage`, cookie ou console. A exceção, pedida pelo usuário do projeto, é o código
-   do país em `/mapa-pais?pais=BR`. O `localStorage` só guarda o tema e as
+   URL, título, `localStorage`, `sessionStorage`, cookie ou console. A exceção, pedida pelo usuário do projeto, é o lugar
+   escolhido no Mapa do país, como em `/mapa-pais?pais=BR#cidade-PR-4106902`. O `localStorage` só guarda o tema e as
    ferramentas fixadas, com o prefixo `dev-tools:`, e só é acessado por `src/app/compartilhado/armazenamento.ts` (e
    lido por `public/tema-inicial.js`). O Cache Storage só guarda os arquivos publicados do site, com o prefixo
    `dev-tools:app:`, e só é acessado pelo service worker.
@@ -32,6 +33,10 @@ em português do Brasil, com acentuação correta.
 - `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
 - `src/app/compartilhado/mapa.ts`, `ficha.ts` e `api-masterkey.ts`: mapa clicável, cartão de dados e cliente da API,
   usados pelas ferramentas de mapa.
+- `src/app/compartilhado/pais.ts`: dados de um país na API, usados pelas duas ferramentas de mapa.
+- `src/app/ferramentas/mapa-pais/`: a parte da URL depois do `#` é a única fonte do lugar escolhido e o `id` do título para
+  onde a tela vai. `ruas.ts` é o Leaflet, `pais-pequeno.ts` atende os países de até 435 km² e `contornos.ts` lê os arquivos
+  de `public/contornos/`.
 - `src/app/ferramentas/mapa-mundi/globo*`: a esfera. Recupera latitude e longitude do SVG plano e projeta a cada quadro no
   mesmo `mapa.ts`, sem biblioteca 3D.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
@@ -39,7 +44,9 @@ em português do Brasil, com acentuação correta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
 - `scripts/ng.ts`: executa o Angular CLI com a chave da API. É o que `npm start` e `npm run build` usam.
-- `scripts/gerar-mapas.ts`: baixa do IBGE os mapas do Brasil. Roda à mão, com `npm run mapas`: não edite os SVG gerados.
+- `scripts/gerar-mapas.ts`: baixa do IBGE os mapas e os contornos do Brasil. Roda à mão, com `npm run mapas`: não edite os
+  arquivos gerados. Depois, rode `npm run conferir-coordenadas`.
+- `scripts/gerar-mapa-monaco.ts`: baixa do OpenStreetMap os bairros de Mônaco. Roda à mão, com `npm run mapa-monaco`.
 - `scripts/gerar-mapa-mundi.ts`: baixa do Natural Earth o Mapa-múndi e o simplifica com o `mapshaper`. Roda à mão, com
   `npm run mapa-mundi`: não edite o SVG gerado.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.

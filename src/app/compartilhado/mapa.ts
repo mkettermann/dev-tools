@@ -1,4 +1,4 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 
 export interface Forma {
   readonly codigo: string;
@@ -26,6 +26,8 @@ export class Mapa {
   readonly viewBox = input.required<string>();
   readonly grupos = input.required<readonly GrupoDeFormas[]>();
   readonly codigo = model<string>();
+  /** Avisa de todo clique, também na área que já estava escolhida. */
+  readonly clicada = output<string>();
   /** Marca um lugar pequeno demais para se ver. */
   readonly ponto = input<{ readonly x: number; readonly y: number } | null>();
   /** Moldura de uma área desenhada fora do lugar real, no formato do atributo `d`. */
@@ -41,6 +43,11 @@ export class Mapa {
     }
     return null;
   });
+
+  protected clicar(codigo: string): void {
+    this.codigo.set(codigo);
+    this.clicada.emit(codigo);
+  }
 
   readonly grupoEscolhido = input<string>();
   protected readonly grupo = computed(() => this.grupoEscolhido() ?? this.escolhida()?.grupo);

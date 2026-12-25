@@ -1,0 +1,58 @@
+<section>
+  <h2>{{ nome() }}</h2>
+  <div class="controles">
+    <ui-select
+      #seletor
+      ariaLabel="Bairro"
+      textEmpty="Escolha um bairro"
+      [options]="divisoes()"
+      [value]="divisao()"
+      (valueChange)="escolher($event)"
+    />
+    <ui-button
+      tipo="outlined"
+      iconeNome="x-lg"
+      ariaLabel="Limpar bairro"
+      [disabled]="!divisao()"
+      (click)="limpar($event)"
+    >
+      Limpar
+    </ui-button>
+  </div>
+  <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
+  <app-mapa
+    [rotulo]="'Mapa: ' + nome() + '. Pelo teclado, use a lista de bairros.'"
+    [viewBox]="mapa().viewBox"
+    [grupos]="mapa().grupos"
+    [codigo]="divisao()"
+    (clicada)="escolher($event)"
+  />
+</section>
+
+<section class="nivel">
+  <h2 [id]="link()" tabindex="-1">Ruas de {{ nome() }}</h2>
+  <div class="colunas">
+    <div class="fixo">
+      @if (areas(); as areas) {
+        <app-ruas [rotulo]="'Mapa de ruas: ' + nome()" [areas]="areas" [escolhida]="divisao()" />
+      } @else if (contornos.error(); as erro) {
+        <p role="alert">{{ erro.message }}</p>
+        <ui-button iconeNome="arrow-clockwise" (click)="contornos.reload()">
+          Tentar de novo
+        </ui-button>
+      } @else {
+        <ui-skeleton formato="retangulo" altura="70vh" />
+      }
+    </div>
+    <div class="dados">
+      <app-ficha
+        [nome]="nome()"
+        [rotulos]="rotulos"
+        [valores]="valores()"
+        [carregando]="consulta.isLoading()"
+        [erro]="consulta.error()"
+        (tentarDeNovo)="consulta.reload()"
+      />
+    </div>
+  </div>
+</section>

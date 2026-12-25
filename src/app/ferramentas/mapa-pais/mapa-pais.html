@@ -1,6 +1,13 @@
 <app-pagina-ferramenta slug="mapa-pais">
-  @if (mapa(); as mapa) {
-    <div class="controles">
+  <div class="controles">
+    <ui-select
+      ariaLabel="País"
+      textEmpty="Escolha um país"
+      [options]="paises"
+      [value]="pais()"
+      (valueChange)="escolherPais($event)"
+    />
+    @if (pais() && !pequeno()) {
       <ui-select
         #seletorDeEstado
         ariaLabel="Estado"
@@ -9,11 +16,25 @@
         [value]="uf()"
         (valueChange)="escolherEstado($event)"
       />
-      <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!uf()" (click)="limpar($event)">
+      <ui-button
+        tipo="outlined"
+        iconeNome="x-lg"
+        ariaLabel="Limpar estado"
+        [disabled]="!uf()"
+        (click)="limpar($event)"
+      >
         Limpar
       </ui-button>
-    </div>
+    }
+  </div>
 
+  @if (pequeno()) {
+    <app-pais-pequeno [pais]="pais()!" (ir)="ir($event)" />
+    <p class="fonte">
+      Bairros: © colaboradores do OpenStreetMap, licença ODbL. As imagens das ruas vêm do
+      OpenStreetMap, que recebe a área vista.
+    </p>
+  } @else if (mapa(); as mapa) {
     <!-- Pelo teclado, as listas fazem o mesmo que o clique nos mapas. -->
     <div class="territorios">
       <section>
@@ -22,17 +43,19 @@
           [rotulo]="'Mapa: ' + nomeDoPais() + '. Pelo teclado, use a lista de estados.'"
           [viewBox]="mapa.viewBox"
           [grupos]="mapa.grupos"
-          [(codigo)]="uf"
+          [codigo]="uf()"
+          (clicada)="escolherEstado($event)"
         />
       </section>
       <section>
         @if (regiao(); as regiao) {
-          <h2>Região {{ regiao.nome }}</h2>
+          <h2 [id]="links().regiao" tabindex="-1">Região {{ regiao.nome }}</h2>
           <app-mapa
             [rotulo]="'Mapa: Região ' + regiao.nome + '. Pelo teclado, use a lista de estados.'"
             [viewBox]="regiao.caixa"
             [grupos]="[regiao]"
-            [(codigo)]="uf"
+            [codigo]="uf()"
+            (clicada)="aprofundar($event)"
           />
         } @else {
           <h2>Região</h2>
@@ -48,8 +71,8 @@
     </div>
 
     @if (uf()) {
-      <section class="estado">
-        <h2>
+      <section class="nivel">
+        <h2 [id]="links().estado" tabindex="-1">
           {{ nomeDoEstado() }}
           @if (cidades().length; as total) {
             <small>{{ total }} {{ total === 1 ? 'cidade' : 'cidades' }}</small>
@@ -82,7 +105,8 @@
                 [viewBox]="mapa.viewBox"
                 [quadro]="mapa.quadro"
                 [grupos]="mapa.grupos"
-                [(codigo)]="codigoDaCidade"
+                [codigo]="codigoDaCidade()"
+                (clicada)="escolherCidade($event)"
               />
               @if (mapa.quadro) {
                 <p>Fernando de Noronha aparece ampliado no quadro, fora da posição real.</p>
@@ -95,14 +119,6 @@
           </div>
           <div class="dados">
             <app-ficha
-              [nome]="nomeDaCidade()"
-              [rotulos]="rotulosDaCidade"
-              [valores]="valoresDaCidade()"
-              [carregando]="cidade.isLoading()"
-              [erro]="cidade.error()"
-              (tentarDeNovo)="cidade.reload()"
-            />
-            <app-ficha
               [nome]="nomeDoEstado()"
               [rotulos]="rotulosDoEstado"
               [valores]="valoresDoEstado()"
@@ -114,23 +130,47 @@
         </div>
       </section>
     }
+
+    @if (nomeDaCidade()) {
+      <section class="nivel">
+        <h2 [id]="links().cidade" tabindex="-1">{{ nomeDaCidade() }}</h2>
+        <div class="colunas">
+          <div class="fixo">
+            @if (areaDaCidade(); as areas) {
+              <app-ruas
+                [rotulo]="'Mapa de ruas: ' + nomeDaCidade()"
+                [areas]="areas"
+                [sede]="sede()"
+              />
+            } @else if (contornos.error(); as erro) {
+              <p role="alert">{{ erro.message }}</p>
+              <ui-button iconeNome="arrow-clockwise" (click)="contornos.reload()">
+                Tentar de novo
+              </ui-button>
+            } @else {
+              <ui-skeleton formato="retangulo" altura="70vh" />
+            }
+          </div>
+          <div class="dados">
+            <app-ficha
+              [nome]="nomeDaCidade()"
+              [rotulos]="rotulosDaCidade"
+              [valores]="valoresDaCidade()"
+              [carregando]="cidade.isLoading()"
+              [erro]="cidade.error()"
+              (tentarDeNovo)="cidade.reload()"
+            />
+          </div>
+        </div>
+      </section>
+    }
     <p class="fonte">
       Mapas: IBGE, malhas territoriais simplificadas. O mapa do país não mostra as ilhas oceânicas.
+      As imagens das ruas vêm do OpenStreetMap, que recebe a área vista.
     </p>
+  } @else if (pedido()) {
+    <p role="alert">Este país ainda não tem mapa. Escolha um da lista.</p>
   } @else {
-    <div class="controles">
-      <ui-select
-        ariaLabel="País"
-        textEmpty="Escolha um país"
-        [options]="paises"
-        [value]="undefined"
-        (valueChange)="escolherPais($event)"
-      />
-    </div>
-    @if (pedido()) {
-      <p role="alert">Este país ainda não tem mapa. Escolha um da lista.</p>
-    } @else {
-      <p>Por enquanto, só o Brasil está disponível.</p>
-    }
+    <p>Por enquanto, estão disponíveis o Brasil e Mônaco.</p>
   }
 </app-pagina-ferramenta>

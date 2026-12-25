@@ -6,6 +6,38 @@ import {
   formatar,
   preencher,
 } from '../../compartilhado/valores';
+import type { Contornos } from './contornos';
+import type { AreaNasRuas } from './ruas.logica';
+
+/**
+ * Um passo da busca, do país até as ruas. Vira a parte da URL depois do `#` e o `id` do título para onde a tela vai.
+ * O nível diz o que mostrar: em `regiao`, o estado escolhido aparece no mapa da região dele.
+ */
+export type Passo =
+  | { readonly nivel: 'regiao' | 'estado' | 'pais'; readonly codigo: string }
+  | { readonly nivel: 'cidade'; readonly codigo: string; readonly cidade: string };
+
+export function criarLink(passo: Passo): string {
+  return [passo.nivel, passo.codigo, ...(passo.nivel === 'cidade' ? [passo.cidade] : [])].join('-');
+}
+
+/** `null` se o link não for deste formato. Quem usa confere se o lugar existe. */
+export function lerLink(link: string | null): Passo | null {
+  const cidade = /^cidade-([A-Z]{2})-(\d+)$/.exec(link ?? '');
+  if (cidade) {
+    return { nivel: 'cidade', codigo: cidade[1], cidade: cidade[2] };
+  }
+  const outro = /^(regiao|estado|pais)-([A-Z]{2})$/.exec(link ?? '');
+  return outro && { nivel: outro[1] as 'regiao' | 'estado' | 'pais', codigo: outro[2] };
+}
+
+/** Junta o nome das opções ao contorno de cada área. */
+export function localizar(
+  opcoes: readonly { readonly k: string; readonly v: string }[],
+  contornos: Contornos,
+): AreaNasRuas[] {
+  return opcoes.map(({ k, v }) => ({ codigo: k, nome: v, aneis: contornos.get(k) ?? [] }));
+}
 
 export interface MapaLido {
   readonly viewBox: string;

@@ -3,9 +3,11 @@ import {
   caminhoDaCidade,
   caminhoDoEstado,
   Cidade,
+  criarLink,
   descreverCidade,
   descreverEstado,
   Estado,
+  lerLink,
   lerMapa,
   listar,
   ROTULOS_DA_CIDADE,
@@ -50,6 +52,39 @@ const CIDADE: Cidade = {
 describe('lógica do Mapa do país', () => {
   it('tem o desenho de todos os países oferecidos', () => {
     expect(Object.keys(MAPAS_DE_PAISES).sort()).toEqual([...PAISES_COM_MAPA].sort());
+  });
+
+  it('lê os 7 bairros e os 2 setores reservados de Mônaco', () => {
+    const mapa = lerMapa(MAPAS_DE_PAISES['MC']);
+    expect(mapa.grupos).toHaveLength(1);
+    expect(listar(mapa).map(({ v }) => v)).toEqual([
+      'Fontvieille',
+      'Jardin Exotique',
+      'La Condamine',
+      'La Rousse',
+      'Larvotto',
+      'Les Moneghetti',
+      'Monaco-Ville',
+      'Monte-Carlo',
+      'Ravin de Sainte-Dévote',
+    ]);
+  });
+
+  it('cria e lê o link de cada passo, e recusa os outros', () => {
+    for (const link of ['regiao-PR', 'estado-PR', 'pais-MC', 'cidade-PR-4106902']) {
+      expect(criarLink(lerLink(link)!)).toBe(link);
+    }
+    for (const link of [
+      null,
+      '',
+      'conteudo',
+      'estado-pr',
+      'estado-PR-1',
+      'cidade-PR',
+      'xestado-PR',
+    ]) {
+      expect(lerLink(link)).toBeNull();
+    }
   });
 
   it('lê os 27 estados nas cinco regiões', () => {

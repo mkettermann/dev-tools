@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   Component,
   computed,
   ElementRef,
@@ -16,31 +17,52 @@ import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
+import { abrirContornos } from './contornos';
 import {
   caminhoDaCidade,
   caminhoDoEstado,
   Cidade,
+  criarLink,
   descreverCidade,
   descreverEstado,
   Estado,
+  lerLink,
   lerMapa,
   listar,
+  localizar,
+  Passo,
   ROTULOS_DA_CIDADE,
   ROTULOS_DO_ESTADO,
 } from './mapa-pais.logica';
-import { abrirMapaDoEstado, MAPAS_DE_PAISES } from './mapas';
+import { abrirMapaDoEstado, MAPAS_DE_PAISES, PAISES_PEQUENOS } from './mapas';
+import { moverPara } from './mover';
+import { PaisPequeno } from './pais-pequeno';
+import { Ruas } from './ruas';
 
 @Component({
   selector: 'app-mapa-pais',
-  imports: [Ficha, Mapa, PaginaFerramenta, UiButton, UiCard, UiEmptyState, UiSelect, UiSkeleton],
+  imports: [
+    Ficha,
+    Mapa,
+    PaginaFerramenta,
+    PaisPequeno,
+    Ruas,
+    UiButton,
+    UiCard,
+    UiEmptyState,
+    UiSelect,
+    UiSkeleton,
+  ],
   templateUrl: './mapa-pais.html',
   styleUrl: './mapa-pais.css',
 })
 export class MapaPais {
   private readonly router = inject(Router);
-  private readonly parametros = toSignal(inject(ActivatedRoute).queryParamMap, {
-    requireSync: true,
-  });
+  private readonly rota = inject(ActivatedRoute);
+  private readonly parametros = toSignal(this.rota.queryParamMap, { requireSync: true });
+  /** O que vem depois do `#`. É a única fonte do estado e da cidade: recarregar, voltar e compartilhar funcionam. */
+  private readonly link = toSignal(this.rota.fragment, { requireSync: true });
+  private readonly passo = computed(() => lerLink(this.link()));
 
   protected readonly paises = PAISES_COM_MAPA.map((codigo) => ({
     k: codigo,
@@ -51,6 +73,7 @@ export class MapaPais {
   protected readonly pais = computed(() =>
     PAISES_COM_MAPA.find((codigo) => codigo === this.pedido()),
   );
+  protected readonly pequeno = computed(() => PAISES_PEQUENOS.includes(this.pais() ?? ''));
   protected readonly nomeDoPais = computed(() => {
     const pais = this.pais();
     return pais ? nomeDoPais(pais) : '';
@@ -65,16 +88,10 @@ export class MapaPais {
     return mapa ? listar(mapa) : [];
   });
 
-  /** Trocar o país limpa o estado, e trocar o estado limpa a cidade. */
-  protected readonly uf = linkedSignal<string | undefined, string | undefined>({
-    source: this.pais,
-    computation: () => undefined,
+  protected readonly uf = computed(() => {
+    const codigo = this.passo()?.codigo;
+    return this.estados().find(({ k }) => k === codigo)?.k;
   });
-  protected readonly codigoDaCidade = linkedSignal<string | undefined, string | undefined>({
-    source: this.uf,
-    computation: () => undefined,
-  });
-
   protected readonly nomeDoEstado = computed(
     () => this.estados().find(({ k }) => k === this.uf())?.v ?? '',
   );
@@ -97,9 +114,24 @@ export class MapaPais {
     const mapa = this.mapaDoEstado();
     return mapa ? listar(mapa) : [];
   });
-  protected readonly nomeDaCidade = computed(
-    () => this.cidades().find(({ k }) => k === this.codigoDaCidade())?.v ?? '',
-  );
+  protected readonly cidadeEscolhida = computed(() => {
+    const passo = this.passo();
+    return passo?.nivel === 'cidade'
+      ? this.cidades().find(({ k }) => k === passo.cidade)
+      : undefined;
+  });
+  protected readonly codigoDaCidade = computed(() => this.cidadeEscolhida()?.k);
+  protected readonly nomeDaCidade = computed(() => this.cidadeEscolhida()?.v ?? '');
+
+  /** O `id` do título de cada nível. */
+  protected readonly links = computed(() => {
+    const codigo = this.uf() ?? '';
+    return {
+      regiao: criarLink({ nivel: 'regiao', codigo }),
+      estado: criarLink({ nivel: 'estado', codigo }),
+      cidade: criarLink({ nivel: 'cidade', codigo, cidade: this.codigoDaCidade() ?? '' }),
+    };
+  });
 
   protected readonly rotulosDoEstado = ROTULOS_DO_ESTADO;
   protected readonly estado = resource({
@@ -123,8 +155,60 @@ export class MapaPais {
     return cidade ? descreverCidade(cidade) : null;
   });
 
+  /** Um arquivo serve para todas as cidades do estado: trocar de cidade não o baixa de novo. */
+  protected readonly contornos = resource({
+    params: () => (this.codigoDaCidade() ? `${this.pais()}-${this.uf()}`.toLowerCase() : undefined),
+    loader: ({ params, abortSignal }) => abrirContornos(params, abortSignal),
+  });
+  protected readonly areaDaCidade = computed(() => {
+    const cidade = this.cidadeEscolhida();
+    return cidade && this.contornos.hasValue() ? localizar([cidade], this.contornos.value()) : null;
+  });
+  protected readonly sede = computed<[number, number] | null>(() => {
+    const cidade = this.cidade.hasValue() ? this.cidade.value() : null;
+    return cidade && cidade.latitude !== null && cidade.longitude !== null
+      ? [cidade.latitude, cidade.longitude]
+      : null;
+  });
+
   private readonly seletorDeEstado = viewChild('seletorDeEstado', { read: ElementRef });
   private readonly seletorDeCidade = viewChild('seletorDeCidade', { read: ElementRef });
+
+  /** Link aberto sem mover a tela, como ao limpar a cidade. */
+  private parado: string | null = null;
+  /** Título para onde a tela ainda precisa ir. O da cidade só existe depois que o mapa do estado abre. */
+  private readonly destino = linkedSignal<string | null, string | null>({
+    source: this.link,
+    computation: (link) => (link === this.parado ? null : link),
+  });
+
+  constructor() {
+    afterRenderEffect(() => {
+      this.links();
+      const destino = this.destino();
+      if (destino && moverPara(destino)) {
+        this.destino.set(null);
+      }
+    });
+  }
+
+  private abrir(passo: Passo): void {
+    this.ir(criarLink(passo));
+  }
+
+  protected ir(link: string): void {
+    this.parado = null;
+    if (link === this.link()) {
+      // O roteador ignora o endereço repetido, mas a pessoa pode ter rolado a página.
+      this.destino.set(link);
+    } else {
+      this.navegar(link);
+    }
+  }
+
+  private navegar(fragment?: string): void {
+    this.router.navigate([], { queryParamsHandling: 'preserve', fragment });
+  }
 
   protected escolherPais(valor: unknown): void {
     if (valor) {
@@ -132,21 +216,39 @@ export class MapaPais {
     }
   }
 
-  protected escolherEstado(valor: unknown): void {
-    this.uf.set(typeof valor === 'string' && valor ? valor : undefined);
+  protected escolherEstado(codigo: unknown): void {
+    if (typeof codigo === 'string' && codigo) {
+      this.abrir({ nivel: 'regiao', codigo });
+    } else {
+      this.navegar();
+    }
   }
 
-  protected escolherCidade(valor: unknown): void {
-    this.codigoDaCidade.set(typeof valor === 'string' && valor ? valor : undefined);
+  protected aprofundar(codigo: string): void {
+    this.abrir({ nivel: 'estado', codigo });
+  }
+
+  protected escolherCidade(cidade: unknown): void {
+    const codigo = this.uf();
+    if (codigo && typeof cidade === 'string' && cidade) {
+      this.abrir({ nivel: 'cidade', codigo, cidade });
+    } else {
+      this.fecharCidade();
+    }
+  }
+
+  private fecharCidade(): void {
+    this.parado = this.links().estado;
+    this.navegar(this.parado);
   }
 
   protected limpar(evento: MouseEvent): void {
-    this.uf.set(undefined);
+    this.navegar();
     devolverFoco(evento, this.seletorDeEstado());
   }
 
   protected limparCidade(evento: MouseEvent): void {
-    this.codigoDaCidade.set(undefined);
+    this.fecharCidade();
     devolverFoco(evento, this.seletorDeCidade());
   }
 }

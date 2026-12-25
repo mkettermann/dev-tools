@@ -6,8 +6,11 @@ import { CATALOGO, SITE } from '../src/app/catalogo.ts';
 
 const RAIZ = join(import.meta.dirname, '..');
 
-/** O site só usa ícones do Bootstrap Icons (`bi`). As fontes do Font Awesome (`fa`) vêm junto com o CSS da biblioteca. */
-const FORA_DO_CACHE = /^media\/fa-/;
+/**
+ * O site só usa ícones do Bootstrap Icons (`bi`). As fontes do Font Awesome (`fa`) vêm junto com o CSS da biblioteca.
+ * Os contornos somam quase 5 MB e só servem sobre as ruas, que dependem da internet.
+ */
+const FORA_DO_CACHE = /^(media\/fa-|contornos\/)/;
 
 /** Os caminhos são relativos ao manifesto, que fica na raiz do site. */
 const MANIFESTO = {

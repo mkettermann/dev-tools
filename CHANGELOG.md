@@ -9,6 +9,49 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.11.0 (2026-12-25)
+
+O Mapa do país agora vai do país até as ruas da cidade, e Mônaco entrou na lista.
+
+### Adicionado
+
+- Mapa de ruas no último nível, com o Leaflet e o OpenStreetMap: contorno do município, ponto da sede e dados ao lado.
+- Cada clique, no mapa ou na lista, leva a tela ao título do próximo nível: país, região, estado e cidade.
+- Cada nível tem um link próprio, que pode ser salvo ou compartilhado. O botão Voltar do navegador retorna um nível.
+- Mônaco, com os 7 bairros e os 2 setores reservados. Por ser pequeno, tem um mapa só, seguido das ruas do país inteiro.
+- Lista de países sempre visível no Mapa do país.
+
+### Alterado
+
+- Os dados da cidade ficam ao lado do mapa de ruas, e não mais junto dos dados do estado.
+- Clicar de novo no estado, no mapa do país ou da região, fecha a cidade aberta.
+- O site passa a carregar imagens do OpenStreetMap, só no mapa de ruas.
+
+### Conferência das coordenadas
+
+Das 5.571 sedes de município, 5.569 ficam dentro do contorno mostrado. As outras duas ficam na divisa: Catuji (MG), a 34
+metros, e Flor da Serra do Sul (PR), a 10 metros.
+
+### Validação da versão anterior (1.10.1)
+
+No site publicado, com o Chrome, passaram: países acompanhando o zoom, Antártida inteira, clique em Barbados com o zoom no
+máximo e altura do mapa plano. O teste em um celular real e a instalação pelo menu do navegador dependem de teste manual e
+continuam na lista abaixo.
+
+### A validar
+
+- [ ] No Brasil, clicar no Paraná leva à Região Sul; clicar nele de novo, no mapa da região, leva ao Paraná; clicar em
+      Curitiba leva ao mapa de ruas.
+- [ ] Escolher o estado e a cidade nas listas faz o mesmo.
+- [ ] As ruas, o contorno, o ponto da sede e os dados de Curitiba aparecem.
+- [ ] Abrir um link com `#cidade-PR-4106902` em uma aba nova vai direto para Curitiba.
+- [ ] Voltar, no navegador, retorna um nível.
+- [ ] No Mapa-múndi, Ir para o país abre Mônaco. Clicar em um bairro leva às ruas, com ele em destaque.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.10.1 (2026-12-25)
 
 Correção do zoom no Mapa-múndi.

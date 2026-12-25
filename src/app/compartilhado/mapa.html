@@ -14,7 +14,7 @@
           [attr.d]="forma.desenho"
           [attr.data-code]="forma.codigo"
           [class.escolhido]="forma.codigo === codigo()"
-          (click)="codigo.set(forma.codigo)"
+          (click)="clicar(forma.codigo)"
         >
           <title>{{ forma.nome }}</title>
         </path>

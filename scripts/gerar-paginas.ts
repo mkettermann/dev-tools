@@ -5,14 +5,14 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { API_MASTERKEY, CATALOGO, SITE, tituloDaPagina } from '../src/app/catalogo.ts';
+import { API_MASTERKEY, CATALOGO, RUAS_OSM, SITE, tituloDaPagina } from '../src/app/catalogo.ts';
 import { gerarManifesto, gerarServiceWorker } from './gerar-pwa.ts';
 
 const PASTA = join(import.meta.dirname, '../dist/dev-tools/browser');
 
 const CSP =
   "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; " +
-  `img-src 'self' data:; connect-src ${API_MASTERKEY}; ` +
+  `img-src 'self' data: ${RUAS_OSM}; connect-src 'self' ${API_MASTERKEY}; ` +
   "manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'";
 
 interface Pagina {

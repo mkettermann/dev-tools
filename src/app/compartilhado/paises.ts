@@ -1,7 +1,7 @@
 const NOMES = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
 
 /** Países que a ferramenta Mapa do país já desenha, em ISO 3166-1 alfa-2. */
-export const PAISES_COM_MAPA: readonly string[] = ['BR'];
+export const PAISES_COM_MAPA: readonly string[] = ['BR', 'MC'];
 
 /** Nome em português, que vem do navegador e não depende da API. */
 export function nomeDoPais(codigo: string): string {

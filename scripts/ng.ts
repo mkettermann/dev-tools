@@ -4,21 +4,11 @@
  * escopo `geografico.ler`.
  */
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chave } from './chave.ts';
 
 const RAIZ = join(import.meta.dirname, '..');
 
-function lerDoEnv(): string {
-  try {
-    const texto = readFileSync(join(RAIZ, '.env'), 'utf8');
-    return /^\s*MASTERKEY\s*[=:]\s*(.*)$/m.exec(texto)?.[1] ?? '';
-  } catch {
-    return '';
-  }
-}
-
-const chave = (process.env['MASTERKEY'] || lerDoEnv()).trim().replace(/^(["'])(.*)\1$/, '$2');
 if (chave && !/^mk_[\w-]+$/.test(chave)) {
   // Não mostra o valor: a saída do build é pública no GitHub Actions.
   console.error('A variável MASTERKEY não tem o formato de uma chave da API (mk_...).');

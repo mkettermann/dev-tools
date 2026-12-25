@@ -23,8 +23,11 @@ export const SITE = {
   descricao: 'Pequenas ferramentas para desenvolvedores, direto no navegador.',
 } as const;
 
-/** Única API externa. A CSP do build libera conexões só para este endereço. */
+/** Única API externa. A CSP do build libera conexões só para este endereço e para o próprio site. */
 export const API_MASTERKEY = 'https://www.mk.app.br';
+
+/** Servidor das imagens de ruas do Mapa do país. A CSP só libera imagens dele. */
+export const RUAS_OSM = 'https://tile.openstreetmap.org';
 
 export const CATALOGO: readonly Ferramenta[] = [
   {
@@ -74,12 +77,16 @@ export const CATALOGO: readonly Ferramenta[] = [
   {
     slug: 'mapa-pais',
     titulo: 'Mapa do país',
-    descricao:
-      'Mostra regiões, estados e cidades do país no mapa, com população, área, DDD e códigos.',
+    descricao: 'Vai do país até as ruas da cidade pelo mapa, com população, área, DDD e códigos.',
     icone: 'map',
     categoria: 'Consultas',
     palavrasChave: [
       'brasil',
+      'mônaco',
+      'ruas',
+      'bairro',
+      'leaflet',
+      'openstreetmap',
       'estado',
       'uf',
       'cidade',

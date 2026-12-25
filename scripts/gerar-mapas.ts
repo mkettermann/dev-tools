@@ -1,23 +1,37 @@
 /**
- * Baixa do IBGE as malhas do Brasil e gera os SVG da ferramenta Mapa do país. Rode com `npm run mapas` só quando o
- * IBGE publicar uma malha nova: os arquivos ficam no repositório, e nem o build nem o site consultam o IBGE.
+ * Baixa do IBGE as malhas do Brasil e gera os SVG e os contornos da ferramenta Mapa do país. Rode com `npm run mapas`
+ * só quando o IBGE publicar uma malha nova: os arquivos ficam no repositório, e nem o build nem o site consultam o IBGE.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import mapshaper from 'mapshaper';
+import {
+  type Anel,
+  type Area,
+  desenhar,
+  enquadrar,
+  limites,
+  PASTA_DOS_CONTORNOS,
+  PASTA_DOS_MAPAS,
+  type Ponto,
+  projetar,
+  salvar,
+  salvarContornos,
+} from './desenho.ts';
 
 const IBGE = 'https://servicodados.ibge.gov.br/api';
-const PASTA = join(import.meta.dirname, '../src/app/ferramentas/mapa-pais/mapas');
 
-/** Maior lado do desenho. As coordenadas são inteiras, para o arquivo ficar pequeno. */
-const LADO = 10_000;
+/**
+ * Erro máximo do contorno que o Leaflet mostra, em metros. Vem da malha `maxima`: na `minima`, dos SVG, dezenas de sedes
+ * ficariam fora do próprio município.
+ */
+const TOLERANCIA = 80;
+/** Quatro casas decimais, cerca de 11 metros. */
+const ESCALA = 10_000;
 
 /** A leste daqui só há ilhas oceânicas, menores que um pixel no mapa do país, que ele teria de encolher para mostrar. */
 const LIMITE_LESTE = -34;
 
 const FERNANDO_DE_NORONHA = '2605459';
-
-type Ponto = readonly [number, number];
-type Anel = readonly Ponto[];
 
 interface Malha {
   readonly features: readonly {
@@ -37,11 +51,6 @@ interface Municipio {
   readonly 'regiao-nome': string;
 }
 
-interface Area {
-  readonly codigo: string;
-  readonly aneis: readonly Anel[];
-}
-
 async function baixar<T>(caminho: string): Promise<T> {
   const resposta = await fetch(`${IBGE}/${caminho}`);
   if (!resposta.ok) {
@@ -52,80 +61,31 @@ async function baixar<T>(caminho: string): Promise<T> {
 
 async function baixarMalha(area: string, qualidade: string, divisao: string): Promise<Area[]> {
   const formato = encodeURIComponent('application/vnd.geo+json');
-  const { features } = await baixar<Malha>(
-    `v4/malhas/${area}?formato=${formato}&qualidade=${qualidade}&intrarregiao=${divisao}`,
+  return lerMalha(
+    await baixar<Malha>(
+      `v4/malhas/${area}?formato=${formato}&qualidade=${qualidade}&intrarregiao=${divisao}`,
+    ),
   );
+}
+
+function lerMalha({ features }: Malha): Area[] {
   return features.map(({ properties, geometry }) => ({
     codigo: properties.codarea,
     aneis: geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat(),
   }));
 }
 
-function limites(aneis: readonly Anel[]) {
-  const xs = aneis.flatMap((anel) => anel.map(([x]) => x));
-  const ys = aneis.flatMap((anel) => anel.map(([, y]) => y));
-  const menor = (valores: number[]) => valores.reduce((a, b) => Math.min(a, b));
-  const maior = (valores: number[]) => valores.reduce((a, b) => Math.max(a, b));
-  return { x0: menor(xs), y0: menor(ys), x1: maior(xs), y1: maior(ys) };
-}
-
-/** Projeção policônica, a dos mapas do Brasil feitos pelo IBGE, com o meridiano central no meio da área. */
-function projetar(areas: readonly Area[]): Area[] {
-  const { x0, x1 } = limites(areas.flatMap(({ aneis }) => aneis));
-  const radianos = Math.PI / 180;
-  const meridiano = (x0 + x1) / 2;
-  return areas.map(({ codigo, aneis }) => ({
-    codigo,
-    aneis: aneis.map((anel) =>
-      anel.map(([longitude, latitude]): Ponto => {
-        const lambda = (longitude - meridiano) * radianos;
-        const phi = latitude * radianos;
-        if (Math.abs(phi) < 1e-9) {
-          return [lambda, 0];
-        }
-        const angulo = lambda * Math.sin(phi);
-        return [Math.sin(angulo) / Math.tan(phi), -phi - (1 - Math.cos(angulo)) / Math.tan(phi)];
-      }),
-    ),
-  }));
-}
-
-/** Leva as áreas para o quadro do SVG. Quem define o tamanho são só as áreas de `referencia`. */
-function enquadrar(areas: readonly Area[], referencia: readonly Area[] = areas) {
-  const { x0, y0, x1, y1 } = limites(referencia.flatMap(({ aneis }) => aneis));
-  const escala = LADO / Math.max(x1 - x0, y1 - y0);
-  return {
-    largura: Math.round((x1 - x0) * escala),
-    altura: Math.round((y1 - y0) * escala),
-    areas: areas.map(({ codigo, aneis }) => ({
-      codigo,
-      aneis: aneis.map((anel) =>
-        anel.map(([x, y]): Ponto => [Math.round((x - x0) * escala), Math.round((y - y0) * escala)]),
-      ),
-    })),
-  };
-}
-
-/** Escreve os anéis no atributo `d`, com distâncias relativas e sem os pontos que o arredondamento uniu. */
-function desenhar(codigo: string, aneis: readonly Anel[]): string {
-  const partes = aneis.map((anel) => {
-    const pontos = anel.filter(
-      ([x, y], i) => i === 0 || x !== anel[i - 1][0] || y !== anel[i - 1][1],
-    );
-    // O último ponto repete o primeiro: o `z` já fecha.
-    pontos.pop();
-    if (pontos.length < 3) {
-      return '';
-    }
-    const [[x, y], ...resto] = pontos;
-    const passos = resto.map(([a, b], i) => `${a - pontos[i][0]},${b - pontos[i][1]}`);
-    return `M${x},${y}l${passos.join(' ')}z`;
-  });
-  const desenho = partes.join('');
-  if (!desenho) {
-    throw new Error(`A área ${codigo} sumiu no arredondamento.`);
-  }
-  return desenho;
+/** Contornos dos municípios, simplificados juntos para as divisas continuarem iguais dos dois lados. */
+async function baixarContornos(estado: number): Promise<Area[]> {
+  const formato = encodeURIComponent('application/vnd.geo+json');
+  const malha = await baixar<Malha>(
+    `v4/malhas/estados/${estado}?formato=${formato}&qualidade=maxima&intrarregiao=municipio`,
+  );
+  const saida = await mapshaper.applyCommands(
+    `-i malha.json -simplify dp interval=${TOLERANCIA} keep-shapes -o saida.json format=geojson precision=${1 / ESCALA}`,
+    { 'malha.json': JSON.stringify(malha) },
+  );
+  return lerMalha(JSON.parse(String(saida['saida.json'])) as Malha);
 }
 
 /** Amplia Fernando de Noronha em um quadro no canto do mapa: no lugar real, Pernambuco ficaria minúsculo. */
@@ -167,18 +127,13 @@ function comQuadroDeNoronha(areas: readonly Area[]) {
   };
 }
 
-async function salvar(nome: string, atributos: string, linhas: readonly string[]): Promise<void> {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" ${atributos}>\n${linhas.join('\n')}\n</svg>\n`;
-  await writeFile(join(PASTA, `${nome}.svg`), svg);
-  console.log(`Gerado: ${nome}.svg (${Math.round(svg.length / 1024)} kB)`);
-}
-
 const municipios = await baixar<Municipio[]>('v1/localidades/municipios?view=nivelado');
 if (municipios.some((item) => /["&<]/.test(item['municipio-nome'] + item['UF-nome']))) {
   throw new Error('Há um nome com caractere especial de XML, que a ferramenta não sabe ler.');
 }
 const estados = [...new Map(municipios.map((item) => [item['UF-id'], item])).values()];
-await mkdir(PASTA, { recursive: true });
+await mkdir(PASTA_DOS_MAPAS, { recursive: true });
+await mkdir(PASTA_DOS_CONTORNOS, { recursive: true });
 
 const doPais = await baixarMalha('paises/BR', 'intermediaria', 'UF');
 const brasil = enquadrar(
@@ -232,4 +187,10 @@ for (const estado of estados) {
         `<path data-code="${codigo}" data-nome="${nomes.get(codigo)}" d="${desenhar(codigo, aneis)}"/>`,
     ),
   );
+
+  const contornos = await baixarContornos(estado['UF-id']);
+  if (contornos.length !== nomes.size || contornos.some(({ codigo }) => !nomes.has(codigo))) {
+    throw new Error(`Os contornos e a lista de municípios não batem: ${estado['UF-sigla']}`);
+  }
+  await salvarContornos(`br-${estado['UF-sigla'].toLowerCase()}`, ESCALA, contornos);
 }

@@ -1,0 +1,34 @@
+app-ruas {
+  display: grid;
+  gap: var(--sys-space-xs);
+}
+
+app-ruas .caixa {
+  /* Sobra página em volta, para rolar com o dedo sem arrastar o mapa. */
+  height: min(70vh, 720px);
+  /* As camadas do Leaflet não passam por cima do topo fixo. */
+  isolation: isolate;
+  border: 1px solid var(--sys-outline);
+  border-radius: var(--sys-radius-md);
+  font: var(--sys-text-caption);
+}
+
+app-ruas .contorno {
+  fill: var(--sys-primary);
+  fill-opacity: 0.12;
+  stroke: var(--sys-primary);
+  stroke-width: 2.5;
+}
+
+app-ruas .contorno.escolhido {
+  fill-opacity: 0.4;
+  stroke-width: 4;
+}
+
+/* As ruas são claras nos dois temas: o ponto também não muda. */
+app-ruas .sede {
+  fill: #c62828;
+  fill-opacity: 1;
+  stroke: #fff;
+  stroke-width: 3;
+}

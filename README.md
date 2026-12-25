@@ -12,7 +12,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
-| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, só com o Brasil |
+| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com o Brasil e Mônaco |
 
 ## Dados e rede
 
@@ -21,6 +21,9 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
 - O Mapa-múndi e o Mapa do país enviam à API MasterKey (`https://www.mk.app.br`) o código do país, do estado ou da cidade
   escolhida e o endereço do site. Nenhuma outra ferramenta envia dados.
+- O último nível do Mapa do país carrega as imagens das ruas de `https://tile.openstreetmap.org`. O OpenStreetMap recebe a
+  área vista e o domínio do site, que ele exige.
+- O lugar escolhido no Mapa do país fica na URL, depois do `#`, para o link poder ser salvo ou compartilhado.
 - Em produção, uma Content Security Policy faz o próprio navegador bloquear conexões com qualquer outro endereço.
 - O service worker baixa e guarda no navegador somente os arquivos do próprio site, para ele abrir sem internet.
 - O `localStorage` guarda somente o tema (`dev-tools:tema`) e as ferramentas fixadas (`dev-tools:fixadas`).
@@ -73,6 +76,20 @@ npm run mapa-mundi  # baixa o Natural Earth, confere os 250 lugares e regrava o 
   separados, e Somalilândia e norte de Chipre dentro da Somália e de Chipre.
 - O desenho é simplificado: serve para localizar, não para medir.
 
+## Níveis do Mapa do país
+
+Cada clique, no mapa ou na lista, leva a tela ao título do nível seguinte e muda o link:
+
+| Clique | Vai para | Link |
+| --- | --- | --- |
+| Paraná, no mapa do Brasil | Região Sul | `?pais=BR#regiao-PR` |
+| Paraná, no mapa da Região Sul | Paraná | `?pais=BR#estado-PR` |
+| Curitiba, no mapa do Paraná | Ruas de Curitiba, com o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
+| Um bairro, no mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
+
+Um país do tamanho de Curitiba (435 km²) ou menor tem um mapa só, com as divisões oficiais, e as ruas do país inteiro
+abaixo. As divisões se destacam nos dois mapas, sem link próprio.
+
 ## Mapas do Brasil
 
 Os SVG de [mapas/](src/app/ferramentas/mapa-pais/mapas/) vêm das malhas territoriais do IBGE (API de malhas v4), com os nomes
@@ -80,14 +97,29 @@ da API de localidades. Eles ficam no repositório: nem o build nem o site consul
 malha nova, rode:
 
 ```bash
-npm run mapas  # baixa do IBGE, confere os municípios e regrava os 28 arquivos
+npm run mapas  # baixa do IBGE, confere os municípios e regrava os 28 mapas e os 27 contornos
+npm run conferir-coordenadas  # confere, na API, se a sede de cada município fica dentro do contorno
 ```
 
 - O desenho é simplificado, na projeção policônica: serve para localizar, não para medir.
+- Os contornos sobre as ruas ficam em [public/contornos/](public/contornos/), um arquivo por estado. Vêm da malha mais
+  detalhada do IBGE, com erro de até 80 metros. O service worker não os guarda, porque as ruas dependem da internet.
+- Na conferência de dezembro de 2026, 5.569 das 5.571 sedes ficaram dentro do contorno. As outras estão a 34 metros
+  (Catuji, MG) e 10 metros (Flor da Serra do Sul, PR) da divisa, também na malha completa: é o arredondamento da coordenada.
 - As ilhas oceânicas ficam fora do mapa do país. Em Pernambuco, Fernando de Noronha aparece ampliado em um quadro.
 - Para adicionar um país, inclua o mapa em `mapas.ts`, da ferramenta Mapa do país, e o código ISO 3166-1 alfa-2 em
   `PAISES_COM_MAPA`, em [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts). O botão do Mapa-múndi passa a
-  valer para ele.
+  valer para ele. Se o país for pequeno, inclua o código também em `PAISES_PEQUENOS`, em `mapas.ts`.
+
+## Mapa de Mônaco
+
+Os 7 bairros e os 2 setores reservados são os da Ordonnance Souveraine nº 4.481, de 2013. O desenho vem do
+[OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do OpenStreetMap. Os arquivos `mc.svg` e `mc.txt`
+seguem a licença [ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT. Os limites incluem a água dos portos.
+
+```bash
+npm run mapa-monaco  # baixa do OpenStreetMap e regrava os dois arquivos
+```
 
 ## Aplicativo instalável e cache
 
@@ -148,4 +180,4 @@ GitHub Pages. Se um teste falhar, nada é publicado.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE), exceto o mapa de Mônaco, que segue a ODbL.

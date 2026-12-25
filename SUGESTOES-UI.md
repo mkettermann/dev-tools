@@ -7,6 +7,7 @@ avaliada: 5.5.0. Quando uma sugestão for atendida, registre a versão da biblio
 | --- | --- | --- |
 | [`ui-mapa`](#ui-mapa) | Componente novo | Aberta |
 | [`ui-globo`](#ui-globo) | Componente novo | Aberta |
+| [`ui-mapa-ruas`](#ui-mapa-ruas) | Componente novo | Aberta |
 | [`ui-lista-descricao`](#ui-lista-descricao) | Componente novo | Aberta |
 | [Foco do `ui-select`](#foco-do-ui-select) | Correção | Aberta |
 | [Tecla Espaço](#tecla-espaço-em-ui-button-ui-copiar-e-ui-select) | Correção | Aberta |
@@ -36,6 +37,7 @@ componente serve para estados, plantas de loja ou assentos.
 | Saída | Tipo | Quando |
 | --- | --- | --- |
 | `valueChange` | `string \| undefined` | A região escolhida mudou |
+| `regiaoClicada` | `string` | Houve um clique, mesmo na região já escolhida. Serve para avançar para outro mapa |
 | `regiaoFocada` | `string \| undefined` | O ponteiro ou o foco entrou em uma região ou saiu dela |
 
 **Aparência.** Só tokens `--sys-*`, para acompanhar os temas claro e escuro. A região escolhida tem cor e contorno, para
@@ -94,6 +96,46 @@ mesmos do `ui-mapa`.
 
 **Pronto quando.** Soltar o ponteiro depois de girar não escolhe uma região, regiões cortadas pelo horizonte terminam na
 borda, e o giro se mantém fluido com 175 países.
+
+## `ui-mapa-ruas`
+
+**Problema.** Não há componente para mostrar uma área sobre um mapa de ruas. Quem precisa usa o Leaflet direto e refaz
+estilo, tradução, tratamento de erro e limpeza.
+
+**Onde fez falta.** Último nível do Mapa do país. A solução local é
+[src/app/ferramentas/mapa-pais/ruas.ts](src/app/ferramentas/mapa-pais/ruas.ts).
+
+**O que faz.** Mostra as ruas, desenha contornos e um ponto por cima e enquadra tudo ao abrir. O Leaflet seria uma
+dependência opcional, baixada só quando o componente aparece.
+
+| Entrada | Tipo | Padrão | Uso |
+| --- | --- | --- | --- |
+| `areas` | `{ codigo: string; nome: string; aneis: [number, number][][] }[]` | `[]` | Contornos em latitude e longitude |
+| `value` | `string \| undefined` | `undefined` | Código da área em destaque |
+| `ponto` | `[number, number] \| null` | `null` | Lugar marcado |
+| `servidor` | `string` | obrigatória | Endereço das imagens, com `{z}`, `{x}` e `{y}` |
+| `atribuicao` | `string` | obrigatória | Crédito exigido pelo servidor |
+| `ariaLabel` | `string` | obrigatória | Nome do mapa para leitores de tela |
+
+| Saída | Tipo | Quando |
+| --- | --- | --- |
+| `areaClicada` | `string` | Houve um clique em uma área |
+| `falha` | `void` | Uma imagem não carregou |
+
+**Aparência.** Contorno com `--sys-primary` e preenchimento de 12%, ou 40% na área em destaque, que também tem traço mais
+grosso. As camadas do mapa não passam por cima de topo fixo nem de modal.
+
+**Acessibilidade.** Setas movem, mais e menos mudam o zoom, e os botões têm nome em português. A roda do mouse só muda o
+zoom depois do clique no mapa, para não prender a rolagem. Sem animação com `prefers-reduced-motion`.
+
+**Exemplo.**
+
+```html
+<ui-mapa-ruas ariaLabel="Ruas de Curitiba" [areas]="areas" [ponto]="sede" [servidor]="url" [atribuicao]="credito" />
+```
+
+**Pronto quando.** O mapa abre enquadrado, funciona por mouse, toque e teclado, mantém os contornos quando as imagens
+falham e não deixa nada na memória ao sair da página.
 
 ## `ui-lista-descricao`
 

@@ -5,3 +5,13 @@ declare module '*.svg' {
   const conteudo: string;
   export default conteudo;
 }
+
+/** O formato que o empacotador aceita sem aviso. Os tipos são os do pacote. */
+declare module 'leaflet/dist/leaflet-src.esm.js' {
+  export * from 'leaflet';
+}
+
+declare module 'leaflet/dist/leaflet.css' {
+  const conteudo: string;
+  export default conteudo;
+}
