@@ -8,13 +8,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { UiButton, UiSelect } from '@masterkeymaterial/ui';
+import { UiButton, UiButtonToggle, UiSelect } from '@masterkeymaterial/ui';
 import { consultarApi } from '../../compartilhado/api-masterkey';
 import { Ficha } from '../../compartilhado/ficha';
 import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { PAISES_COM_MAPA } from '../../compartilhado/paises';
+import { Globo } from './globo';
 import {
   agruparPorContinente,
   caminhoDoPais,
@@ -30,12 +31,18 @@ const LUGARES = lerMapa(mapa);
 
 @Component({
   selector: 'app-mapa-mundi',
-  imports: [Ficha, Mapa, PaginaFerramenta, UiButton, UiSelect],
+  imports: [Ficha, Globo, Mapa, PaginaFerramenta, UiButton, UiButtonToggle, UiSelect],
   templateUrl: './mapa-mundi.html',
   styleUrl: './mapa-mundi.css',
 })
 export class MapaMundi {
+  protected readonly formatos = [
+    { chave: 'esfera', label: 'Esfera' },
+    { chave: 'plano', label: 'Plano' },
+  ];
+  protected readonly formato = signal<string | number | null>('esfera');
   protected readonly rotulos = ROTULOS;
+  protected readonly lugares = LUGARES;
   protected readonly continentes = agruparPorContinente(LUGARES);
   protected readonly opcoes = LUGARES.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
   protected readonly vazio = {
@@ -64,7 +71,14 @@ export class MapaMundi {
     return dados ? descrever(dados) : null;
   });
 
-  /** Só para o lugar sem desenho. `null` quando ele fica fora da área do mapa. */
+  /** Só para o lugar sem desenho. */
+  protected readonly coordenadas = computed(() => {
+    const { latitude, longitude } = this.dados() ?? {};
+    return latitude != null && longitude != null && !this.escolhida()?.desenho
+      ? { latitude, longitude }
+      : undefined;
+  });
+  /** No mapa plano, só para o lugar sem desenho. `null` quando ele fica fora da área do mapa. */
   protected readonly posicao = computed(() => {
     const dados = this.dados();
     return dados && !this.escolhida()?.desenho ? posicionar(dados) : undefined;

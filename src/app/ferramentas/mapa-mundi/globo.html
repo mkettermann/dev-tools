@@ -1,0 +1,48 @@
+<div
+  class="palco"
+  role="group"
+  tabindex="0"
+  aria-label="Globo terrestre. As setas giram, e mais e menos mudam o zoom. Para escolher, use a lista de países."
+  (keydown)="usarTeclado($event)"
+>
+  <div
+    class="esfera"
+    [class.arrastando]="arrastando()"
+    [style.--zoom]="zoom()"
+    (pointerdown)="iniciarArraste($event)"
+    (pointermove)="arrastar($event)"
+    (pointerup)="terminarArraste()"
+    (pointercancel)="terminarArraste()"
+  >
+    <svg class="grade" [attr.viewBox]="viewBox" aria-hidden="true">
+      <path [attr.d]="grade()" />
+    </svg>
+    <app-mapa
+      rotulo="Mapa-múndi em esfera. Pelo teclado, use a lista de países."
+      [viewBox]="viewBox"
+      [grupos]="grupos()"
+      [grupoEscolhido]="grupoEscolhido()"
+      [ponto]="ponto()"
+      [(codigo)]="codigo"
+    />
+    <div class="luz"></div>
+  </div>
+</div>
+<div class="zoom">
+  <ui-button
+    tipo="outlined"
+    iconeNome="plus-lg"
+    ariaLabel="Aproximar"
+    title="Aproximar"
+    [disabled]="zoom() >= zoomMaximo"
+    (click)="aproximar(1)"
+  />
+  <ui-button
+    tipo="outlined"
+    iconeNome="dash-lg"
+    ariaLabel="Afastar"
+    title="Afastar"
+    [disabled]="zoom() <= 1"
+    (click)="aproximar(-1)"
+  />
+</div>

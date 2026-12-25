@@ -51,6 +51,7 @@ ui-drawer:not(.aberto) .drawer-panel {
 .controles {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--sys-space-xs);
 }
 

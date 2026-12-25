@@ -1,6 +1,12 @@
 import { ICONES_FONTE } from '@masterkeymaterial/ui';
 import { rotasDeFerramentas } from './app.routes';
-import { agruparPorCategoria, buscarFerramentas, CATALOGO, Ferramenta } from './catalogo';
+import {
+  agruparPorCategoria,
+  buscarFerramentas,
+  CATALOGO,
+  Ferramenta,
+  mesPorExtenso,
+} from './catalogo';
 
 const ficticias: Ferramenta[] = [
   {
@@ -33,6 +39,13 @@ describe('catálogo', () => {
     const slugs = CATALOGO.map(({ slug }) => slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
+  });
+
+  it('mostra o mês da atualização por extenso', () => {
+    expect(mesPorExtenso('2026-01')).toBe('janeiro de 2026');
+    CATALOGO.forEach(({ atualizadaEm }) =>
+      expect(atualizadaEm ?? '2026-01').toMatch(/^\d{4}-(0[1-9]|1[0-2])$/),
+    );
   });
 
   it('usa ícones que existem na biblioteca', () => {

@@ -20,10 +20,18 @@
     >
       Ir para o país
     </ui-button>
+    <ui-button-toggle aria-label="Formato do mapa" [opcoes]="formatos" [(valor)]="formato" />
   </div>
 
-  <div class="colunas">
-    <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
+  <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
+  @if (formato() === 'esfera') {
+    <app-globo
+      [lugares]="lugares"
+      [grupoEscolhido]="escolhida()?.continente"
+      [coordenadas]="coordenadas()"
+      [(codigo)]="codigo"
+    />
+  } @else {
     <app-mapa
       rotulo="Mapa-múndi. Pelo teclado, use a lista de países."
       viewBox="0 0 900 441"
@@ -32,17 +40,19 @@
       [ponto]="posicao()"
       [(codigo)]="codigo"
     />
-    <div class="dados">
-      <app-ficha
-        [nome]="nome()"
-        [rotulos]="rotulos"
-        [valores]="valores()"
-        [carregando]="consulta.isLoading()"
-        [erro]="consulta.error()"
-        [aviso]="posicao() === null ? 'Este lugar fica fora da área do mapa.' : ''"
-        [vazio]="vazio"
-        (tentarDeNovo)="consulta.reload()"
-      />
-    </div>
+  }
+  <div>
+    <app-ficha
+      [nome]="nome()"
+      [rotulos]="rotulos"
+      [valores]="valores()"
+      [carregando]="consulta.isLoading()"
+      [erro]="consulta.error()"
+      [aviso]="
+        formato() === 'plano' && posicao() === null ? 'Este lugar fica fora da área do mapa.' : ''
+      "
+      [vazio]="vazio"
+      (tentarDeNovo)="consulta.reload()"
+    />
   </div>
 </app-pagina-ferramenta>

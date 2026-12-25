@@ -12,6 +12,8 @@ export interface Ferramenta {
   readonly icone: string;
   readonly categoria: string;
   readonly palavrasChave: readonly string[];
+  /** Ano e mês da última mudança na ferramenta, como `2026-12`. Aparece na página dela. */
+  readonly atualizadaEm?: string;
 }
 
 export const SITE = {
@@ -63,7 +65,11 @@ export const CATALOGO: readonly Ferramenta[] = [
       'moeda',
       'fuso horário',
       'população',
+      'globo',
+      'esfera',
+      '3d',
     ],
+    atualizadaEm: '2026-12',
   },
   {
     slug: 'mapa-pais',
@@ -86,11 +92,21 @@ export const CATALOGO: readonly Ferramenta[] = [
       'gentílico',
       'geografia',
     ],
+    atualizadaEm: '2026-12',
   },
 ];
 
 export function tituloDaPagina(titulo: string): string {
   return `${titulo} | ${SITE.nome}`;
+}
+
+/** `2026-12` vira "dezembro de 2026". */
+export function mesPorExtenso(anoMes: string): string {
+  return new Intl.DateTimeFormat('pt-BR', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${anoMes}-01T00:00:00Z`));
 }
 
 export function ferramentaPorSlug(slug: string): Ferramenta {

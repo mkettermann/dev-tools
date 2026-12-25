@@ -9,6 +9,41 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.9.0 (2026-12-25)
+
+O Mapa-múndi virou um globo.
+
+### Adicionado
+
+- Mapa-múndi em uma esfera grande e clicável, que gira ao arrastar com o mouse ou o dedo. Escolher um país, no globo ou na
+  lista, o traz para a frente.
+- Botões de aproximar e afastar. Pelo teclado, as setas giram o globo, e mais e menos mudam o zoom.
+- Botão para alternar entre Esfera e Plano, sem perder o país escolhido.
+- Mês e ano da última atualização da ferramenta, no Mapa-múndi e no Mapa do país.
+
+### Alterado
+
+- No Mapa-múndi, os dados do país ficam abaixo do mapa, em colunas, e não mais ao lado.
+- Na esfera, a Antártida e os outros lugares que o mapa plano não alcança também são marcados com um ponto.
+
+### Validação da versão anterior (1.8.0)
+
+Sem falhas no site publicado, com o Chrome: foco da busca nos dois temas e na largura do celular, Limpar da cidade e foco
+pelo teclado. O toque em um celular real e a instalação pelo menu do navegador dependem de teste manual e continuam na
+lista abaixo.
+
+### A validar
+
+- [ ] O Mapa-múndi abre na esfera, com a América do Sul de frente.
+- [ ] Arrastar gira a esfera sem escolher um país, e clicar em um país o escolhe e centraliza.
+- [ ] Escolher o Japão pela lista gira a esfera até ele, e os dados aparecem abaixo.
+- [ ] Escolher Singapura ou a Antártida mostra um ponto na esfera.
+- [ ] Os botões de zoom, as setas e as teclas mais e menos funcionam.
+- [ ] Alternar entre Esfera e Plano mantém o país escolhido.
+- [ ] As duas ferramentas de mapa mostram "Última atualização: dezembro de 2026".
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum clareamento fica preso após o toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.8.0 (2026-12-25)
 
 Ajustes nas listas dos mapas e no fluxo de publicação.

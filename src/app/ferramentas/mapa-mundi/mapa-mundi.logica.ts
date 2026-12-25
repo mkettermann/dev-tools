@@ -19,6 +19,12 @@ export interface Lugar {
   readonly desenho: string | null;
 }
 
+/** Em graus. */
+export interface Coordenadas {
+  readonly latitude: number;
+  readonly longitude: number;
+}
+
 export interface Idioma {
   readonly nome: string;
   readonly ordem: number;
@@ -177,6 +183,18 @@ export function posicionar({
   const x = ((leste - esquerda) / (direita - esquerda)) * 900;
   const y = ((sul - topo) / (base - topo)) * 441;
   return x >= 0 && x <= 900 && y >= 0 && y <= 441 ? { x, y } : null;
+}
+
+/** O inverso de `posicionar`: latitude e longitude de um ponto do SVG. */
+export function coordenadasDoPonto(x: number, y: number): Coordenadas {
+  const { raio, meridiano, esquerda, direita, topo, base } = PROJECAO;
+  const graus = 180 / Math.PI;
+  const leste = esquerda + (x / 900) * (direita - esquerda);
+  const sul = topo + (y / 441) * (base - topo);
+  return {
+    latitude: ((Math.atan(Math.exp(-sul / (1.25 * raio))) - Math.PI / 4) / 0.4) * graus,
+    longitude: (leste / raio) * graus + meridiano,
+  };
 }
 
 export function descrever(pais: Pais, agora = new Date()): Record<string, string> {

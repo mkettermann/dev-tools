@@ -1,0 +1,80 @@
+:host {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+/* Com zoom, a esfera passa do palco e é cortada nele. */
+.palco {
+  --diametro: min(80dvh, 100cqw);
+  display: grid;
+  place-content: center;
+  height: var(--diametro);
+  overflow: hidden;
+  border-radius: var(--sys-radius-md);
+}
+
+.esfera {
+  position: relative;
+  width: calc(var(--diametro) * var(--zoom));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sys-primary) 14%, var(--sys-surface));
+  cursor: grab;
+  user-select: none;
+  /* No celular, arrastar sobre a esfera gira, em vez de rolar a página. */
+  touch-action: none;
+}
+
+.esfera.arrastando {
+  cursor: grabbing;
+}
+
+/* Sem isso, os países sob o ponteiro piscariam ao girar. */
+.esfera.arrastando app-mapa {
+  pointer-events: none;
+}
+
+.grade,
+.luz {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grade path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sys-on-surface-variant) 30%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+app-mapa {
+  position: relative;
+}
+
+/* Brilho de um lado e sombra na borda: é o que dá volume. */
+.luz {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 28%,
+    rgb(255 255 255 / 20%),
+    transparent 45%,
+    rgb(0 0 0 / 15%) 75%,
+    rgb(0 0 0 / 45%)
+  );
+}
+
+.zoom {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: var(--sys-space-2xs);
+}
+
+/* Os botões ficam sobre os países: sem fundo, o ícone se perderia. */
+.zoom ui-button {
+  border-radius: var(--sys-radius-lg);
+  background: var(--sys-surface);
+}

@@ -32,6 +32,8 @@ em português do Brasil, com acentuação correta.
 - `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
 - `src/app/compartilhado/mapa.ts`, `ficha.ts` e `api-masterkey.ts`: mapa clicável, cartão de dados e cliente da API,
   usados pelas ferramentas de mapa.
+- `src/app/ferramentas/mapa-mundi/globo*`: a esfera. Recupera latitude e longitude do SVG plano e projeta a cada quadro no
+  mesmo `mapa.ts`, sem biblioteca 3D.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
@@ -75,6 +77,7 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
    `CHANGELOG.md`. Se ela ainda não foi publicada, registre isso e mantenha os itens na lista nova. O que falhar é corrigido na versão nova: não se volta a uma versão anterior.
 2. Trabalhe direto na `master`: sem forks nem branches de tarefa.
 3. Suba a versão a cada iteração com `npm version <patch|minor|major> --no-git-tag-version`.
+   Se a ferramenta mudou e tem `atualizadaEm` no `catalogo.ts`, atualize o ano e mês: a data aparece na página.
 4. Registre no `CHANGELOG.md`, que é público, o que mudou, o resultado da validação anterior e uma nova lista
    "A validar".
 5. Teste localmente e, com a tarefa concluída, faça o commit na `master` sem esperar pedido, já com o changelog.

@@ -1,18 +1,5 @@
-.colunas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--sys-space-lg);
-}
-
-@media (min-width: 1024px) {
-  .colunas {
-    grid-template-columns: minmax(0, 1fr) 300px;
-  }
-
-  /* A coluna de dados é mais alta: o mapa a acompanha, abaixo do topo fixo. */
-  app-mapa {
-    position: sticky;
-    top: calc(48px + var(--sys-space-md));
-  }
+:host {
+  --mapa-altura: 80vh;
+  /* Abaixo do mapa, a ficha tem a largura toda. */
+  --ficha-colunas: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
 }

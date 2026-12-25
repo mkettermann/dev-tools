@@ -13,6 +13,9 @@ p {
 }
 
 dl {
+  display: grid;
+  grid-template-columns: var(--ficha-colunas, minmax(0, 1fr));
+  column-gap: var(--sys-space-lg);
   margin: var(--sys-space-xs) 0 var(--sys-space-sm);
 }
 

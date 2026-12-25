@@ -6,6 +6,7 @@ avaliada: 5.5.0. Quando uma sugestão for atendida, registre a versão da biblio
 | Sugestão | Tipo | Situação |
 | --- | --- | --- |
 | [`ui-mapa`](#ui-mapa) | Componente novo | Aberta |
+| [`ui-globo`](#ui-globo) | Componente novo | Aberta |
 | [`ui-lista-descricao`](#ui-lista-descricao) | Componente novo | Aberta |
 | [Foco do `ui-select`](#foco-do-ui-select) | Correção | Aberta |
 | [Tecla Espaço](#tecla-espaço-em-ui-button-ui-copiar-e-ui-select) | Correção | Aberta |
@@ -56,6 +57,43 @@ leitor de tela. Regiões pequenas precisam de uma área de toque maior que o des
 
 **Pronto quando.** Escolher funciona por mouse, toque e teclado; 900 regiões não travam a página; o contraste entre
 regiões e fundo é de pelo menos 3:1 nos dois temas; e sem `regioes` aparece um `ui-empty-state`.
+
+## `ui-globo`
+
+**Problema.** Não há componente para mostrar regiões clicáveis em uma esfera.
+
+**Onde fez falta.** Mapa-múndi. A solução local é
+[src/app/ferramentas/mapa-mundi/globo.ts](src/app/ferramentas/mapa-mundi/globo.ts), em SVG e sem biblioteca 3D.
+
+**O que faz.** Mostra as regiões do lado da frente em uma esfera que gira ao arrastar. Escolher uma região a traz para o
+centro.
+
+| Entrada | Tipo | Padrão | Uso |
+| --- | --- | --- | --- |
+| `regioes` | `{ codigo: string; nome: string; aneis: [longitude: number, latitude: number][][]; grupo?: string }[]` | obrigatória | Contornos em graus |
+| `ariaLabel` | `string` | obrigatória | Nome do globo para leitores de tela |
+| `value` | `model<string \| undefined>` | `undefined` | Código da região escolhida |
+| `ponto` | `{ latitude: number; longitude: number }` | nenhum | Marca um lugar sem desenho |
+| `zoomMaximo` | `number` | `6` | Limite dos botões de aproximar |
+
+| Saída | Tipo | Quando |
+| --- | --- | --- |
+| `valueChange` | `string \| undefined` | A região escolhida mudou |
+
+**Aparência.** Tokens `--sys-*`, meridianos e paralelos discretos, brilho de um lado e sombra na borda. Os destaques são os
+mesmos do `ui-mapa`.
+
+**Acessibilidade.** Uma parada do Tab: as setas giram, e mais e menos mudam o zoom. Uma lista ao lado escolhe a região. Com
+`prefers-reduced-motion`, o giro até a região é imediato, e a esfera nunca gira sozinha.
+
+**Exemplo.**
+
+```html
+<ui-globo ariaLabel="Globo terrestre" [regioes]="paises" [(value)]="codigo" />
+```
+
+**Pronto quando.** Soltar o ponteiro depois de girar não escolhe uma região, regiões cortadas pelo horizonte terminam na
+borda, e o giro se mantém fluido com 175 países.
 
 ## `ui-lista-descricao`
 
