@@ -1,11 +1,12 @@
 {
   "name": "dev-tools",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "scripts": {
     "ng": "ng",
     "start": "node scripts/ng.ts serve",
     "build": "node scripts/ng.ts build && node scripts/gerar-paginas.ts",
     "mapas": "node scripts/gerar-mapas.ts",
+    "mapa-mundi": "node scripts/gerar-mapa-mundi.ts",
     "test": "ng test --watch=false && node --test \"scripts/*.test.ts\"",
     "test:watch": "ng test"
   },
@@ -29,6 +30,7 @@
     "@types/node": "^24.19.5",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.0.0",
+    "mapshaper": "^0.8.31",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

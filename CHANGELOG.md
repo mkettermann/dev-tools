@@ -9,6 +9,40 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.10.0 (2026-12-25)
+
+Mapa novo e mais detalhado no Mapa-múndi, com todos os lugares desenhados.
+
+### Adicionado
+
+- Os 250 lugares da lista agora têm desenho no Mapa-múndi. Antes eram 175: faltavam a Antártida, ilhas do Caribe e do
+  Pacífico e países pequenos, como Singapura e Malta.
+
+### Alterado
+
+- O mapa vem do Natural Earth 1:10m, em domínio público, com litoral e fronteiras mais detalhados e sem vãos entre os países.
+- O Saara Ocidental aparece inteiro, e o norte de Chipre faz parte de Chipre, como nos códigos da API.
+- O ponto que marca os lugares pequenos aparece na hora, sem esperar os dados.
+- O mapa plano ficou mais alto, para mostrar a Antártida.
+
+### Validação da versão anterior (1.9.0)
+
+Sem falhas no site publicado, com o Chrome: abertura na esfera, arraste, clique, lista, pontos, zoom, teclado, troca entre
+Esfera e Plano e data da última atualização. O teste em um celular real e a instalação pelo menu do navegador dependem de
+teste manual e continuam na lista abaixo.
+
+### A validar
+
+- [ ] O Mapa-múndi mostra o mapa novo na esfera e no plano, sem vãos entre os países.
+- [ ] Escolher a Antártida mostra o continente inteiro na esfera, sem linha até o polo.
+- [ ] Escolher Singapura ou o Vaticano mostra um ponto na esfera e no plano.
+- [ ] A Rússia aparece sem emenda no extremo leste.
+- [ ] Clicar em uma ilha pequena com o zoom no máximo, como Barbados, a escolhe.
+- [ ] Os dados do país aparecem abaixo do mapa.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.9.0 (2026-12-25)
 
 O Mapa-múndi virou um globo.

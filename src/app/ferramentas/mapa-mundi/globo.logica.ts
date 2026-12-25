@@ -1,5 +1,13 @@
 import type { GrupoDeFormas } from '../../compartilhado/mapa';
-import { coordenadasDoPonto, type Coordenadas, type Lugar } from './mapa-mundi.logica';
+import {
+  centralizar,
+  coordenadasDoPonto,
+  LARGURA,
+  lerAneis,
+  type Coordenadas,
+  type Lugar,
+  type Ponto,
+} from './mapa-mundi.logica';
 
 /** Ponto na esfera de raio 1: x para a direita, y para cima e z para quem olha. */
 export type Vetor = readonly [x: number, y: number, z: number];
@@ -19,7 +27,7 @@ const MEIO = 500;
 const RAIO = 498;
 const RADIANOS = Math.PI / 180;
 /** Maior trecho reto, em unidades do SVG plano (cerca de 2 graus). Acima disso, a reta destoaria da curva da esfera. */
-const PASSO = 5;
+const PASSO = 500;
 
 export function paraVetor({ latitude, longitude }: Coordenadas): Vetor {
   const raio = Math.cos(latitude * RADIANOS);
@@ -50,58 +58,37 @@ function naTela(x: number, y: number): string {
   return `${Math.round((MEIO + RAIO * x) * 10) / 10},${Math.round((MEIO - RAIO * y) * 10) / 10}`;
 }
 
-/** Lê um desenho do SVG plano, que só usa `M`, `l` e `Z`. */
-function lerAneis(desenho: string): { x: number; y: number }[][] {
-  return [...desenho.matchAll(/M([^Z]+)Z/g)].map(([, anel]) => {
-    let x = 0;
-    let y = 0;
-    return anel.split('l').map((par) => {
-      const [dx, dy] = par.split(',').map(Number);
-      x += dx;
-      y += dy;
-      return { x, y };
-    });
-  });
+/** Nas bordas do SVG plano: os lados e o polo sul, que só a Antártida alcança e que nele é uma linha inteira. */
+function noCorte(ponto: Ponto): boolean {
+  return Math.abs(ponto.x) >= LARGURA / 2 - 1 || coordenadasDoPonto(ponto).latitude < -89.9;
 }
 
-function area(anel: readonly { x: number; y: number }[]): number {
-  const soma = anel.reduce((total, { x, y }, i) => {
+function paraEsfera(anel: readonly Ponto[]): Vetor[] {
+  return anel.flatMap((ponto, i) => {
+    const { x, y } = ponto;
     const proximo = anel[(i + 1) % anel.length];
-    return total + x * proximo.y - proximo.x * y;
-  }, 0);
-  return Math.abs(soma / 2);
-}
-
-function paraEsfera(anel: readonly { x: number; y: number }[]): Vetor[] {
-  return anel.flatMap(({ x, y }, i) => {
-    const proximo = anel[(i + 1) % anel.length];
+    if (noCorte(ponto) && noCorte(proximo)) {
+      // Na esfera, o corte não existe: do trecho sobre ele, fica só a ponta do litoral.
+      return noCorte(anel.at(i - 1)!) ? [] : [paraVetor(coordenadasDoPonto(ponto))];
+    }
     const [dx, dy] = [proximo.x - x, proximo.y - y];
     const partes = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / PASSO));
     return Array.from({ length: partes }, (_, parte) =>
-      paraVetor(coordenadasDoPonto(x + (dx * parte) / partes, y + (dy * parte) / partes)),
+      paraVetor(coordenadasDoPonto({ x: x + (dx * parte) / partes, y: y + (dy * parte) / partes })),
     );
   });
 }
 
-/** O centro é o da maior parte do país: o da França fica na Europa, e não no meio do Atlântico. */
-function centralizar(anel: readonly Vetor[]): Coordenadas {
-  const [x, y, z] = anel.reduce(([a, b, c], [d, e, f]) => [a + d, b + e, c + f] as const, [
-    0, 0, 0,
-  ] as Vetor);
-  return {
-    latitude: Math.atan2(y, Math.hypot(x, z)) / RADIANOS,
-    longitude: Math.atan2(x, z) / RADIANOS,
-  };
-}
-
 export function montarTerritorios(lugares: readonly Lugar[]): Territorio[] {
-  return lugares.flatMap(({ codigo, nome, continente, desenho }) => {
-    if (!desenho) {
-      return [];
-    }
-    const planos = lerAneis(desenho).sort((a, b) => area(b) - area(a));
-    const aneis = planos.map(paraEsfera);
-    return [{ codigo, nome, continente, aneis, centro: centralizar(aneis[0]) }];
+  return lugares.map(({ codigo, nome, continente, desenho }) => {
+    const planos = lerAneis(desenho);
+    return {
+      codigo,
+      nome,
+      continente,
+      aneis: planos.map(paraEsfera),
+      centro: coordenadasDoPonto(centralizar(planos)),
+    };
   });
 }
 

@@ -6,7 +6,7 @@ import {
   projetar,
   projetarPonto,
 } from './globo.logica';
-import { coordenadasDoPonto, lerMapa, posicionar } from './mapa-mundi.logica';
+import { lerMapa } from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
 describe('lógica do globo', () => {
@@ -19,21 +19,8 @@ describe('lógica do globo', () => {
       ),
     );
 
-  it('volta do ponto do mapa plano para latitude e longitude', () => {
-    for (const lugar of [
-      { latitude: -14, longitude: -53 },
-      { latitude: 65, longitude: 170 },
-      { latitude: 1.3, longitude: 103.8 },
-    ]) {
-      const { x, y } = posicionar(lugar)!;
-      const volta = coordenadasDoPonto(x, y);
-      expect(volta.latitude).toBeCloseTo(lugar.latitude, 6);
-      expect(volta.longitude).toBeCloseTo(lugar.longitude, 6);
-    }
-  });
-
   it('acha o centro da maior parte de cada país', () => {
-    expect(territorios).toHaveLength(175);
+    expect(territorios).toHaveLength(250);
     const perto = (codigo: string, latitude: number, longitude: number) => {
       expect(Math.abs(centroDe(codigo).latitude - latitude)).toBeLessThan(8);
       expect(Math.abs(centroDe(codigo).longitude - longitude)).toBeLessThan(8);
@@ -42,11 +29,23 @@ describe('lógica do globo', () => {
     perto('FR', 47, 2);
     perto('AU', -26, 134);
     perto('JP', 36, 138);
+    // As partes separadas pelo antimeridiano estão unidas.
+    perto('RU', 62, 97);
+    perto('FJ', -18, 178);
+    expect(centroDe('AQ').latitude).toBeLessThan(-75);
+  });
+
+  it('não leva para a esfera o corte do mapa plano na Antártida', () => {
+    const [antartida] = territorios.find(({ codigo }) => codigo === 'AQ')!.aneis;
+    // O litoral mais ao sul fica perto de 86 graus. Além dele, só haveria a linha até o polo.
+    expect(Math.min(...antartida.map(([, y]) => y))).toBeGreaterThan(
+      Math.sin((-88 * Math.PI) / 180),
+    );
   });
 
   it('desenha só o lado da frente, dentro da esfera', () => {
     const brasil = formas(-12, -53);
-    expect(brasil.size).toBe(175);
+    expect(brasil.size).toBe(250);
     expect(brasil.get('BR')).toMatch(/^M/);
     expect(brasil.get('JP')).toBe('');
     expect(formas(36, 138).get('BR')).toBe('');

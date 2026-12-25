@@ -57,6 +57,22 @@ chave só para este site, com:
 
 Sem a chave, o build funciona, e os mapas avisam que ela não foi configurada.
 
+## Mapa do mundo
+
+O [mapa-mundi.svg](src/app/ferramentas/mapa-mundi/mapa-mundi.svg) vem do [Natural Earth](https://www.naturalearthdata.com/)
+1:10m, em domínio público, e tem um desenho para cada um dos 250 lugares da API. Ele fica no repositório: nem o build nem o
+site consultam o Natural Earth. Para gerá-lo de novo:
+
+```bash
+npm run mapa-mundi  # baixa o Natural Earth, confere os 250 lugares e regrava o SVG
+```
+
+- A versão dos dados é um commit fixo, em [scripts/gerar-mapa-mundi.ts](scripts/gerar-mapa-mundi.ts). O mesmo arquivo tem a
+  lista de lugares e o nível de detalhe.
+- As fronteiras disputadas seguem os códigos da API: Crimeia na Ucrânia, Saara Ocidental inteiro, Kosovo e Taiwan
+  separados, e Somalilândia e norte de Chipre dentro da Somália e de Chipre.
+- O desenho é simplificado: serve para localizar, não para medir.
+
 ## Mapas do Brasil
 
 Os SVG de [mapas/](src/app/ferramentas/mapa-pais/mapas/) vêm das malhas territoriais do IBGE (API de malhas v4), com os nomes

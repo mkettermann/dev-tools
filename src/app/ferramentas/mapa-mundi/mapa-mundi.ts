@@ -19,11 +19,13 @@ import { Globo } from './globo';
 import {
   agruparPorContinente,
   caminhoDoPais,
+  coordenadasDoPonto,
   descrever,
   lerMapa,
+  marcar,
   Pais,
-  posicionar,
   ROTULOS,
+  VIEW_BOX_PLANO,
 } from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
@@ -41,6 +43,7 @@ export class MapaMundi {
     { chave: 'plano', label: 'Plano' },
   ];
   protected readonly formato = signal<string | number | null>('esfera');
+  protected readonly viewBoxPlano = VIEW_BOX_PLANO;
   protected readonly rotulos = ROTULOS;
   protected readonly lugares = LUGARES;
   protected readonly continentes = agruparPorContinente(LUGARES);
@@ -62,26 +65,20 @@ export class MapaMundi {
     loader: ({ params, abortSignal }) =>
       consultarApi<Pais>(caminhoDoPais(params), MASTERKEY_CHAVE, abortSignal),
   });
-  private readonly dados = computed(() =>
-    this.consulta.hasValue() ? this.consulta.value() : undefined,
-  );
   protected readonly nome = computed(() => this.escolhida()?.nome ?? '');
   protected readonly valores = computed(() => {
-    const dados = this.dados();
+    const dados = this.consulta.hasValue() ? this.consulta.value() : null;
     return dados ? descrever(dados) : null;
   });
 
-  /** Só para o lugar sem desenho. */
-  protected readonly coordenadas = computed(() => {
-    const { latitude, longitude } = this.dados() ?? {};
-    return latitude != null && longitude != null && !this.escolhida()?.desenho
-      ? { latitude, longitude }
-      : undefined;
+  /** No mapa plano e na esfera, só para o lugar pequeno demais para se ver. */
+  protected readonly ponto = computed(() => {
+    const lugar = this.escolhida();
+    return lugar && marcar(lugar);
   });
-  /** No mapa plano, só para o lugar sem desenho. `null` quando ele fica fora da área do mapa. */
-  protected readonly posicao = computed(() => {
-    const dados = this.dados();
-    return dados && !this.escolhida()?.desenho ? posicionar(dados) : undefined;
+  protected readonly coordenadas = computed(() => {
+    const ponto = this.ponto();
+    return ponto && coordenadasDoPonto(ponto);
   });
 
   private readonly router = inject(Router);

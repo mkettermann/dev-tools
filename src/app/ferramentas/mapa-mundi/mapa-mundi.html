@@ -34,10 +34,10 @@
   } @else {
     <app-mapa
       rotulo="Mapa-múndi. Pelo teclado, use a lista de países."
-      viewBox="0 0 900 441"
+      [viewBox]="viewBoxPlano"
       [grupos]="continentes"
       [grupoEscolhido]="escolhida()?.continente"
-      [ponto]="posicao()"
+      [ponto]="ponto()"
       [(codigo)]="codigo"
     />
   }
@@ -48,9 +48,6 @@
       [valores]="valores()"
       [carregando]="consulta.isLoading()"
       [erro]="consulta.error()"
-      [aviso]="
-        formato() === 'plano' && posicao() === null ? 'Este lugar fica fora da área do mapa.' : ''
-      "
       [vazio]="vazio"
       (tentarDeNovo)="consulta.reload()"
     />

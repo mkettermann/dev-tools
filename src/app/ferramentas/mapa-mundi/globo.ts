@@ -40,7 +40,7 @@ export class Globo {
   readonly lugares = input.required<readonly Lugar[]>();
   readonly codigo = model<string>();
   readonly grupoEscolhido = input<string>();
-  /** Onde fica o lugar escolhido, quando ele não tem desenho. */
+  /** Onde fica o lugar escolhido, quando ele é pequeno demais para se ver. */
   readonly coordenadas = input<Coordenadas>();
 
   protected readonly viewBox = VIEW_BOX;
@@ -57,9 +57,7 @@ export class Globo {
     return lugar ? projetarPonto(lugar, this.centro()) : null;
   });
   private readonly destino = computed(
-    () =>
-      this.territorios().find(({ codigo }) => codigo === this.codigo())?.centro ??
-      this.coordenadas(),
+    () => this.territorios().find(({ codigo }) => codigo === this.codigo())?.centro,
   );
 
   private quadro = 0;

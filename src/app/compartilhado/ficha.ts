@@ -23,8 +23,6 @@ export class Ficha {
   readonly valores = input.required<Readonly<Record<string, string>> | null>();
   readonly carregando = input.required<boolean>();
   readonly erro = input<Error>();
-  /** Frase acima dos dados. */
-  readonly aviso = input('');
   /** O que mostrar sem nada escolhido. Se faltar, o cartão não aparece. */
   readonly vazio = input<{
     readonly icone: string;

@@ -26,7 +26,7 @@ export class Mapa {
   readonly viewBox = input.required<string>();
   readonly grupos = input.required<readonly GrupoDeFormas[]>();
   readonly codigo = model<string>();
-  /** Marca um lugar que o mapa não desenha. */
+  /** Marca um lugar pequeno demais para se ver. */
   readonly ponto = input<{ readonly x: number; readonly y: number } | null>();
   /** Moldura de uma área desenhada fora do lugar real, no formato do atributo `d`. */
   readonly quadro = input<string | null>();
@@ -42,7 +42,6 @@ export class Mapa {
     return null;
   });
 
-  /** Tinge o grupo também quando a área escolhida não tem desenho. */
   readonly grupoEscolhido = input<string>();
   protected readonly grupo = computed(() => this.grupoEscolhido() ?? this.escolhida()?.grupo);
 }

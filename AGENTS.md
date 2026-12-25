@@ -40,6 +40,8 @@ em português do Brasil, com acentuação correta.
   ferramenta não importa outra.
 - `scripts/ng.ts`: executa o Angular CLI com a chave da API. É o que `npm start` e `npm run build` usam.
 - `scripts/gerar-mapas.ts`: baixa do IBGE os mapas do Brasil. Roda à mão, com `npm run mapas`: não edite os SVG gerados.
+- `scripts/gerar-mapa-mundi.ts`: baixa do Natural Earth o Mapa-múndi e o simplifica com o `mapshaper`. Roda à mão, com
+  `npm run mapa-mundi`: não edite o SVG gerado.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.
 - `scripts/gerar-pwa.ts`: chamado pelo anterior, cria o manifesto e o `sw.js` com a lista de arquivos do cache.
 - `src/service-worker/sw.js`: política de cache, descrita no [README](README.md#aplicativo-instalável-e-cache). Os

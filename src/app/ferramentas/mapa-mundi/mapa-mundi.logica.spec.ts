@@ -1,11 +1,13 @@
 import {
   agruparPorContinente,
   caminhoDoPais,
+  coordenadasDoPonto,
   descrever,
   lerMapa,
+  marcar,
   Pais,
-  posicionar,
   ROTULOS,
+  VIEW_BOX_PLANO,
 } from './mapa-mundi.logica';
 import { textoParaCopiar } from '../../compartilhado/valores';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
@@ -40,10 +42,9 @@ const PAIS: Pais = {
 };
 
 describe('lógica do Mapa-múndi', () => {
-  it('lê os países do SVG e os lugares sem desenho, com nome em português e em ordem', () => {
+  it('lê os 250 lugares da API, todos com desenho, nome em português e em ordem', () => {
     const formas = lerMapa(mapa);
     expect(formas).toHaveLength(250);
-    expect(formas.filter(({ desenho }) => desenho)).toHaveLength(175);
     expect(new Set(formas.map(({ codigo }) => codigo)).size).toBe(250);
     expect(formas.filter(({ codigo, nome }) => codigo === nome)).toEqual([]);
     expect(formas[0].nome).toBe('Afeganistão');
@@ -53,7 +54,14 @@ describe('lógica do Mapa-múndi', () => {
   it('separa os países pelos continentes da API', () => {
     const grupos = agruparPorContinente(lerMapa(mapa));
     const total = Object.fromEntries(grupos.map((g) => [g.nome, g.formas.length]));
-    expect(total).toEqual({ África: 50, América: 32, Ásia: 45, Europa: 41, Oceania: 7 });
+    expect(total).toEqual({
+      África: 59,
+      América: 55,
+      Antártida: 4,
+      Ásia: 50,
+      Europa: 53,
+      Oceania: 29,
+    });
   });
 
   it('busca tudo em uma consulta', () => {
@@ -66,14 +74,25 @@ describe('lógica do Mapa-múndi', () => {
     expect(mapa).not.toMatch(/<(text|circle)|fill|stroke|style/);
   });
 
-  it('posiciona no mapa pela latitude e longitude', () => {
-    const cingapura = posicionar({ latitude: 1.3, longitude: 103.8 });
-    expect(cingapura?.x).toBeCloseTo(680.7, 0);
-    expect(cingapura?.y).toBeCloseTo(281.8, 0);
-    // A oeste do antimeridiano do mapa, o ponto dá a volta e aparece à direita.
-    expect(posicionar({ latitude: -14, longitude: -175 })?.x).toBeGreaterThan(850);
-    expect(posicionar({ latitude: -90, longitude: 0 })).toBeNull();
-    expect(posicionar({ latitude: null, longitude: null })).toBeNull();
+  it('marca com um ponto só os lugares pequenos demais para se ver', () => {
+    const lugares = new Map(lerMapa(mapa).map((lugar) => [lugar.codigo, lugar]));
+    const coordenadas = (codigo: string) => {
+      const ponto = marcar(lugares.get(codigo)!);
+      return ponto && coordenadasDoPonto(ponto);
+    };
+    expect(coordenadas('SG')?.latitude).toBeCloseTo(1.35, 1);
+    expect(coordenadas('SG')?.longitude).toBeCloseTo(103.8, 1);
+    expect(coordenadas('VA')?.latitude).toBeCloseTo(41.9, 1);
+    expect(coordenadas('VA')?.longitude).toBeCloseTo(12.45, 1);
+    // A oeste do antimeridiano do mapa, o lugar dá a volta e aparece à direita.
+    expect(marcar(lugares.get('WS')!)?.x).toBeGreaterThan(40_000);
+    for (const codigo of ['BR', 'AQ', 'PT', 'JM', 'FJ']) {
+      expect(coordenadas(codigo), codigo).toBeUndefined();
+    }
+  });
+
+  it('usa no mapa plano a mesma área do SVG', () => {
+    expect(mapa).toContain(`viewBox="${VIEW_BOX_PLANO}"`);
   });
 
   it('descreve o país com números em português', () => {

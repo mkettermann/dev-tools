@@ -10,9 +10,6 @@
         Tentar de novo
       </ui-button>
     } @else if (carregando() || valores()) {
-      @if (aviso()) {
-        <p>{{ aviso() }}</p>
-      }
       <dl [attr.aria-busy]="carregando()">
         @for (rotulo of rotulos(); track rotulo) {
           <div>

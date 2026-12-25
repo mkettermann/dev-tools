@@ -13,7 +13,7 @@ describe('MapaMundi', () => {
     await fixture.whenStable();
     const elemento = fixture.nativeElement as HTMLElement;
     expect(elemento.contains(document.activeElement)).toBe(false);
-    expect(elemento.querySelectorAll('app-globo [data-code]')).toHaveLength(175);
+    expect(elemento.querySelectorAll('app-globo [data-code]')).toHaveLength(250);
     expect(elemento.querySelector('header')?.textContent).toMatch(
       /Última atualização:\s*[a-zç]+ de \d{4}/,
     );
@@ -58,8 +58,27 @@ describe('MapaMundi', () => {
       .click();
     await fixture.whenStable();
     expect(elemento.querySelector('app-globo')).toBeNull();
-    expect(elemento.querySelectorAll('app-mapa [data-code]')).toHaveLength(175);
+    expect(elemento.querySelectorAll('app-mapa [data-code]')).toHaveLength(250);
     expect(elemento.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('BR');
+  });
+
+  it('marca o lugar pequeno na esfera e no plano, sem esperar a API', async () => {
+    const fixture = TestBed.createComponent(MapaMundi);
+    await fixture.whenStable();
+    const elemento = fixture.nativeElement as HTMLElement;
+    elemento.querySelector('[data-code=SG]')!.dispatchEvent(new MouseEvent('click'));
+    await fixture.whenStable();
+    // Aparece quando o giro traz o lugar para a frente.
+    await vi.waitFor(
+      () => expect(elemento.querySelector('app-globo path.ponto')).not.toBeNull(),
+      2000,
+    );
+
+    [...elemento.querySelectorAll('button')]
+      .find(({ textContent }) => textContent?.trim() === 'Plano')!
+      .click();
+    await fixture.whenStable();
+    expect(elemento.querySelector('path.ponto')).not.toBeNull();
   });
 
   it('só vai para o país que já tem mapa, com o código na URL', async () => {
