@@ -1,31 +1,18 @@
 <section>
   <h2>{{ nome() }}</h2>
   <div class="controles">
-    <ui-select
-      #seletor
-      ariaLabel="Bairro"
-      textEmpty="Escolha um bairro"
-      [options]="divisoes()"
-      [value]="divisao()"
-      (valueChange)="escolher($event)"
-    />
-    <ui-button
-      tipo="outlined"
-      iconeNome="x-lg"
-      ariaLabel="Limpar bairro"
-      [disabled]="!divisao()"
-      (click)="limpar($event)"
+    <ui-button tipo="outlined" iconeNome="arrow-down" (click)="ir.emit(link())"
+      >Ver as ruas</ui-button
     >
-      Limpar
-    </ui-button>
   </div>
-  <!-- Pelo teclado, a lista acima faz o mesmo que o clique no mapa. -->
+  <!-- Pelo teclado, o botão acima faz o mesmo que o clique no mapa. -->
   <app-mapa
-    [rotulo]="'Mapa: ' + nome() + '. Pelo teclado, use a lista de bairros.'"
+    class="atalho"
+    [rotulo]="'Mapa: ' + nome() + '. Pelo teclado, use o botão Ver as ruas.'"
     [viewBox]="mapa().viewBox"
     [grupos]="mapa().grupos"
-    [codigo]="divisao()"
-    (clicada)="escolher($event)"
+    [codigo]="pais()"
+    (click)="ir.emit(link())"
   />
 </section>
 
@@ -34,7 +21,7 @@
   <div class="colunas">
     <div class="fixo">
       @if (areas(); as areas) {
-        <app-ruas [rotulo]="'Mapa de ruas: ' + nome()" [areas]="areas" [escolhida]="divisao()" />
+        <app-ruas [rotulo]="'Mapa de ruas: ' + nome()" [areas]="areas" />
       } @else if (contornos.error(); as erro) {
         <p role="alert">{{ erro.message }}</p>
         <ui-button iconeNome="arrow-clockwise" (click)="contornos.reload()">

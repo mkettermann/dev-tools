@@ -10,7 +10,7 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import type { FeatureGroup, Map as MapaLeaflet, Polygon } from 'leaflet';
+import type { FeatureGroup, Map as MapaLeaflet } from 'leaflet';
 import estilo from 'leaflet/dist/leaflet.css' with { loader: 'text' };
 import { RUAS_OSM } from '../../catalogo';
 import type { Coordenada } from './contornos';
@@ -45,8 +45,6 @@ function aplicarEstilo(): void {
 export class Ruas {
   readonly rotulo = input.required<string>();
   readonly areas = input.required<readonly AreaNasRuas[]>();
-  /** Área em destaque, quando há mais de uma. */
-  readonly escolhida = input<string>();
   readonly sede = input<Coordenada | null>(null);
 
   protected readonly falha = signal('');
@@ -57,7 +55,6 @@ export class Ruas {
     contornos: FeatureGroup;
     sede: FeatureGroup;
   } | null>(null);
-  private readonly poligonos = signal<ReadonlyMap<string, Polygon>>(new Map());
 
   constructor() {
     let destruido = false;
@@ -85,30 +82,15 @@ export class Ruas {
       }
       const { L, mapa, contornos } = pronto;
       contornos.clearLayers();
-      this.poligonos.set(
-        new Map(
-          areas.map(({ codigo, nome, aneis }) => [
-            codigo,
-            // Os anéis juntos formam um desenho só: o que fica dentro de outro vira um furo.
-            L.polygon([...aneis], { className: 'contorno' })
-              .bindTooltip(nome, { sticky: true })
-              .addTo(contornos),
-          ]),
-        ),
-      );
+      for (const { nome, aneis } of areas) {
+        // Os anéis juntos formam um desenho só: o que fica dentro de outro vira um furo.
+        L.polygon([...aneis], { className: 'contorno' })
+          .bindTooltip(nome, { sticky: true })
+          .addTo(contornos);
+      }
       const limites = enquadrar(areas);
       if (limites) {
         mapa.fitBounds(limites, { animate: false, padding: [16, 16] });
-      }
-    });
-
-    effect(() => {
-      const escolhida = this.escolhida();
-      for (const [codigo, poligono] of this.poligonos()) {
-        poligono.getElement()?.classList.toggle('escolhido', codigo === escolhida);
-        if (codigo === escolhida) {
-          poligono.bringToFront();
-        }
       }
     });
 

@@ -9,6 +9,42 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.13.0 (2026-12-25)
+
+O Mapa do país para no nível da cidade: bairros e outras regiões pequenas não têm mais mapa.
+
+### Alterado
+
+- Mônaco aparece inteiro, sem os bairros. Clicar em qualquer parte do mapa, ou no botão Ver as ruas, leva ao mapa de ruas. O
+  link `?pais=MC#pais-MC` continua valendo.
+- Países e divisões com menos de 500 km² não são subdivididos. Antes, o limite era de 435 km² e valia só para países.
+- A regra do projeto passa a permitir estado da interface no `localStorage` e no `sessionStorage`, sem nada sensível. O
+  banco do navegador continua sendo a primeira opção, e o que é digitado nas ferramentas só vai para ele. O que o site guarda
+  hoje não mudou.
+
+### Removido
+
+- Lista de bairros e destaque do bairro escolhido em Mônaco.
+
+### Validação da versão anterior (1.12.0)
+
+No site publicado, com o Chrome, passou: a primeira visita e as recargas não mostram o aviso "Sistema Atualizado". A recarga
+automática só pode ser vista na publicação desta versão. Os testes em um celular real e a instalação pelo menu do navegador
+dependem de teste manual. Tudo isso continua na lista abaixo. O aviso antigo da 1.11.0 não foi validado e saiu da lista, porque
+essa versão já foi substituída.
+
+### A validar
+
+- [ ] Com a 1.12.0 aberta, a publicação da 1.13.0 recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
+      por 3 segundos.
+- [ ] No Mapa-múndi, Ir para o país abre Mônaco, sem bairros. Clicar no mapa, também fora do contorno, leva às ruas.
+- [ ] Em Mônaco, o botão Ver as ruas faz o mesmo pelo teclado, e os dados do país aparecem ao lado das ruas.
+- [ ] No Brasil, a sequência país, região, estado e cidade continua igual.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.12.0 (2026-12-25)
 
 O site passa a se atualizar sozinho.

@@ -131,19 +131,21 @@ describe('MapaPais', () => {
     expect(mapas(pagina)).toHaveLength(1);
   });
 
-  it('mostra Mônaco em um mapa só, com um link único para as ruas', async () => {
+  it('mostra Mônaco sem divisões, e o clique em qualquer parte do mapa leva às ruas', async () => {
     const pagina = await abrir('/mapa-pais?pais=MC');
     expect(mapas(pagina)).toHaveLength(1);
-    expect(mapas(pagina)[0].querySelectorAll('g path')).toHaveLength(9);
+    expect(mapas(pagina)[0].querySelectorAll('g path')).toHaveLength(1);
+    expect(pagina.querySelectorAll('ui-select')).toHaveLength(1);
     expect(pagina.querySelectorAll('app-ruas')).toHaveLength(1);
     expect(titulos(pagina)).toEqual(['Mônaco']);
 
-    await clicar(pagina.querySelector('[data-code="MC-FO"]'));
+    await clicar(pagina.querySelector('[data-code=MC]'));
     expect(endereco()).toBe('/mapa-pais?pais=MC#pais-MC');
-    await clicar(pagina.querySelector('[data-code="MC-LA"]'));
-    expect(endereco()).toBe('/mapa-pais?pais=MC#pais-MC');
-    expect(pagina.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('MC-LA');
-    expect(movidos).toEqual(['#pais-MC Ruas de Mônaco', '#pais-MC Ruas de Mônaco']);
+    await clicar(pagina.querySelector('app-mapa svg'));
+    await clicar(
+      [...pagina.querySelectorAll('button')].find((b) => b.textContent?.includes('Ver as ruas')),
+    );
+    expect(movidos).toEqual(Array(3).fill('#pais-MC Ruas de Mônaco'));
   });
 
   it('volta ao seletor quando o país sai da URL', async () => {

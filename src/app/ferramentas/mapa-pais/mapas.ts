@@ -1,13 +1,10 @@
 import brasil from './mapas/br.svg' with { loader: 'text' };
 import monaco from './mapas/mc.svg' with { loader: 'text' };
 
-/** Mapa de cada país, com a primeira divisão oficial dele. As chaves são as de `PAISES_COM_MAPA`. */
+/** Mapa de cada país: com os estados ou, nos de `PAISES_PEQUENOS`, só o contorno. As chaves são as de `PAISES_COM_MAPA`. */
 export const MAPAS_DE_PAISES: Readonly<Record<string, string>> = { BR: brasil, MC: monaco };
 
-/**
- * Países do tamanho de Curitiba (435 km²) ou menores. Eles têm um mapa só, seguido das ruas do país inteiro, sem um link por
- * divisão.
- */
+/** Países com menos de 500 km². Eles não têm divisões: o clique no mapa leva direto às ruas do país inteiro. */
 export const PAISES_PEQUENOS: readonly string[] = ['MC'];
 
 /** Um arquivo por estado, baixado só quando o estado é escolhido. O empacotador exige o caminho escrito por extenso. */

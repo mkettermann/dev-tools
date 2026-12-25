@@ -18,6 +18,11 @@ p {
   margin: 0;
 }
 
+/* O mapa inteiro leva às ruas, também fora do contorno. */
+.atalho {
+  cursor: pointer;
+}
+
 .fonte {
   font: var(--sys-text-caption);
 }

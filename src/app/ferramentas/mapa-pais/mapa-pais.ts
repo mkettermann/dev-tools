@@ -85,7 +85,8 @@ export class MapaPais {
   });
   protected readonly estados = computed(() => {
     const mapa = this.mapa();
-    return mapa ? listar(mapa) : [];
+    // O país pequeno não tem estados: a única área do mapa é ele mesmo.
+    return mapa && !this.pequeno() ? listar(mapa) : [];
   });
 
   protected readonly uf = computed(() => {

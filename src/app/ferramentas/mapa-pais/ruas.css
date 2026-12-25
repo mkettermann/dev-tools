@@ -20,11 +20,6 @@ app-ruas .contorno {
   stroke-width: 2.5;
 }
 
-app-ruas .contorno.escolhido {
-  fill-opacity: 0.4;
-  stroke-width: 4;
-}
-
 /* As ruas são claras nos dois temas: o ponto também não muda. */
 app-ruas .sede {
   fill: #c62828;

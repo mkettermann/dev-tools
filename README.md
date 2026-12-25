@@ -85,10 +85,11 @@ Cada clique, no mapa ou na lista, leva a tela ao título do nível seguinte e mu
 | Paraná, no mapa do Brasil | Região Sul | `?pais=BR#regiao-PR` |
 | Paraná, no mapa da Região Sul | Paraná | `?pais=BR#estado-PR` |
 | Curitiba, no mapa do Paraná | Ruas de Curitiba, com o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
-| Um bairro, no mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
+| Qualquer parte do mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
 
-Um país do tamanho de Curitiba (435 km²) ou menor tem um mapa só, com as divisões oficiais, e as ruas do país inteiro
-abaixo. As divisões se destacam nos dois mapas, sem link próprio.
+O último nível é a cidade ou a metrópole: bairros, vilas e outras regiões pequenas não têm mapa. Um país ou uma divisão com
+menos de 500 km² não é subdividido, e o clique leva direto às ruas. Hoje, só Mônaco está nesse caso: a menor divisão do Brasil
+com mapa próprio é o Distrito Federal, com 5.761 km².
 
 ## Mapas do Brasil
 
@@ -113,9 +114,9 @@ npm run conferir-coordenadas  # confere, na API, se a sede de cada município fi
 
 ## Mapa de Mônaco
 
-Os 7 bairros e os 2 setores reservados são os da Ordonnance Souveraine nº 4.481, de 2013. O desenho vem do
-[OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do OpenStreetMap. Os arquivos `mc.svg` e `mc.txt`
-seguem a licença [ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT. Os limites incluem a água dos portos.
+O contorno é a união dos bairros do [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do
+OpenStreetMap, porque o limite do país inclui o mar territorial. Os arquivos `mc.svg` e `mc.txt` seguem a licença
+[ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT. O contorno inclui a água dos portos.
 
 ```bash
 npm run mapa-monaco  # baixa do OpenStreetMap e regrava os dois arquivos

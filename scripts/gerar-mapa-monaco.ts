@@ -1,10 +1,12 @@
 /**
- * Baixa do OpenStreetMap os bairros de Mônaco e gera o SVG e os contornos da ferramenta Mapa do país. Rode com
- * `npm run mapa-monaco` só quando a divisão mudar: nem o build nem o site consultam o Overpass.
+ * Baixa do OpenStreetMap o contorno de Mônaco e gera o SVG e o contorno da ferramenta Mapa do país. Rode com
+ * `npm run mapa-monaco` só quando o território mudar: nem o build nem o site consultam o Overpass.
  *
- * São os 7 bairros e os 2 setores reservados da Ordonnance Souveraine nº 4.481, de 2013.
+ * O limite do país no OpenStreetMap inclui o mar territorial. Por isso, o contorno é a união dos 7 bairros e dos 2 setores
+ * reservados da Ordonnance Souveraine nº 4.481, de 2013, que não aparecem no resultado.
  */
 import { mkdir } from 'node:fs/promises';
+import mapshaper from 'mapshaper';
 import {
   type Anel,
   type Area,
@@ -20,18 +22,10 @@ import {
 
 const OVERPASS = 'https://overpass-api.de/api/interpreter';
 
-/** Códigos ISO 3166-2, com a grafia do governo de Mônaco. */
-const BAIRROS: Readonly<Record<string, string>> = {
-  'MC-CO': 'La Condamine',
-  'MC-FO': 'Fontvieille',
-  'MC-JE': 'Jardin Exotique',
-  'MC-LA': 'Larvotto',
-  'MC-MC': 'Monte-Carlo',
-  'MC-MG': 'Les Moneghetti',
-  'MC-MO': 'Monaco-Ville',
-  'MC-SD': 'Ravin de Sainte-Dévote',
-  'MC-VR': 'La Rousse',
-};
+const PAIS = 'MC';
+
+/** Partes que o Overpass tem de devolver, em ISO 3166-2. */
+const BAIRROS = 'MC-CO MC-FO MC-JE MC-LA MC-MC MC-MG MC-MO MC-SD MC-VR';
 
 /** Cinco casas decimais, cerca de um metro: o país inteiro tem 3 km. */
 const ESCALA = 100_000;
@@ -79,13 +73,45 @@ if (!resposta.ok) {
   throw new Error(`O Overpass respondeu ${resposta.status}. Tente de novo em alguns minutos.`);
 }
 const { elements } = (await resposta.json()) as { elements: Relacao[] };
-const areas = elements
+const bairros = elements
   .map((relacao): Area => ({ codigo: relacao.tags['ISO3166-2'], aneis: juntar(relacao) }))
   .sort((a, b) => a.codigo.localeCompare(b.codigo));
-if (areas.map(({ codigo }) => codigo).join() !== Object.keys(BAIRROS).join()) {
-  throw new Error(`Os bairros não são os esperados: ${areas.map(({ codigo }) => codigo)}`);
+if (bairros.map(({ codigo }) => codigo).join(' ') !== BAIRROS) {
+  throw new Error(`Os bairros não são os esperados: ${bairros.map(({ codigo }) => codigo)}`);
 }
 
+/** Une os bairros em um contorno só. */
+async function unir(partes: readonly Area[]): Promise<Area> {
+  const { 'saida.json': saida } = await mapshaper.applyCommands(
+    '-i bairros.json -clean -dissolve -o saida.json format=geojson geojson-type=FeatureCollection',
+    {
+      'bairros.json': {
+        type: 'FeatureCollection',
+        features: partes.flatMap(({ aneis }) =>
+          aneis.map((anel) => ({
+            type: 'Feature',
+            properties: {},
+            geometry: { type: 'Polygon', coordinates: [anel] },
+          })),
+        ),
+      },
+    },
+  );
+  const { features } = JSON.parse(String(saida)) as {
+    features: {
+      geometry:
+        { type: 'Polygon'; coordinates: Anel[] } | { type: 'MultiPolygon'; coordinates: Anel[][] };
+    }[];
+  };
+  return {
+    codigo: PAIS,
+    aneis: features.flatMap(({ geometry }) =>
+      geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat(),
+    ),
+  };
+}
+
+const areas = [await unir(bairros)];
 await mkdir(PASTA_DOS_MAPAS, { recursive: true });
 await mkdir(PASTA_DOS_CONTORNOS, { recursive: true });
 const mapa = enquadrar(projetar(areas));
@@ -94,7 +120,7 @@ await salvar(
   `viewBox="0 0 ${mapa.largura} ${mapa.altura}"`,
   mapa.areas.map(
     ({ codigo, aneis }) =>
-      `<path data-code="${codigo}" data-nome="${BAIRROS[codigo]}" d="${desenhar(codigo, aneis)}"/>`,
+      `<path data-code="${codigo}" data-nome="Mônaco" d="${desenhar(codigo, aneis)}"/>`,
   ),
 );
 await salvarContornos('mc', ESCALA, areas);

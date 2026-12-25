@@ -1,4 +1,4 @@
-import { PAISES_COM_MAPA } from '../../compartilhado/paises';
+import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
 import {
   caminhoDaCidade,
   caminhoDoEstado,
@@ -13,7 +13,7 @@ import {
   ROTULOS_DA_CIDADE,
   ROTULOS_DO_ESTADO,
 } from './mapa-pais.logica';
-import { abrirMapaDoEstado, MAPAS_DE_PAISES } from './mapas';
+import { abrirMapaDoEstado, MAPAS_DE_PAISES, PAISES_PEQUENOS } from './mapas';
 
 const ESTADO: Estado = {
   uf: 'PR',
@@ -54,20 +54,10 @@ describe('lógica do Mapa do país', () => {
     expect(Object.keys(MAPAS_DE_PAISES).sort()).toEqual([...PAISES_COM_MAPA].sort());
   });
 
-  it('lê os 7 bairros e os 2 setores reservados de Mônaco', () => {
-    const mapa = lerMapa(MAPAS_DE_PAISES['MC']);
-    expect(mapa.grupos).toHaveLength(1);
-    expect(listar(mapa).map(({ v }) => v)).toEqual([
-      'Fontvieille',
-      'Jardin Exotique',
-      'La Condamine',
-      'La Rousse',
-      'Larvotto',
-      'Les Moneghetti',
-      'Monaco-Ville',
-      'Monte-Carlo',
-      'Ravin de Sainte-Dévote',
-    ]);
+  it('tem só o contorno dos países pequenos', () => {
+    for (const pais of PAISES_PEQUENOS) {
+      expect(listar(lerMapa(MAPAS_DE_PAISES[pais]))).toEqual([{ k: pais, v: nomeDoPais(pais) }]);
+    }
   });
 
   it('cria e lê o link de cada passo, e recusa os outros', () => {

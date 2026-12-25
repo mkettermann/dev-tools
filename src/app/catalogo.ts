@@ -84,7 +84,6 @@ export const CATALOGO: readonly Ferramenta[] = [
       'brasil',
       'mônaco',
       'ruas',
-      'bairro',
       'leaflet',
       'openstreetmap',
       'estado',

@@ -1,6 +1,6 @@
 /**
  * Único ponto do projeto que acessa o `localStorage`.
- * As chaves são uma lista fechada: nada do que o usuário digita pode ser guardado.
+ * Só estado da interface, sem nada sensível: as chaves são uma lista fechada. Para o resto, use `banco.ts`.
  */
 type Chave = 'tema' | 'fixadas';
 

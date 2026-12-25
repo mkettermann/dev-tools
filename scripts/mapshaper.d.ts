@@ -1,4 +1,4 @@
-/** O pacote não traz tipos: só o que `gerar-mapa-mundi.ts` usa. */
+/** O pacote não traz tipos: só o que os scripts dos mapas usam. */
 declare module 'mapshaper' {
   const mapshaper: {
     applyCommands(
