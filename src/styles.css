@@ -70,6 +70,18 @@ ui-drawer:not(.aberto) .drawer-panel {
   outline-offset: 2px;
 }
 
-.controles ui-select input:focus-visible {
+.controles ui-select input:focus-visible,
+.e-select-search:focus-visible {
   outline: none !important;
+}
+
+/* Na lista aberta, o contorno envolve a busca inteira. Fica por dentro, porque o painel corta o que passa da borda. */
+.e-select-search-area:has(.e-select-search:focus-visible) {
+  outline: 2px solid var(--sys-primary-texto);
+  outline-offset: -2px;
+}
+
+/* Afasta o texto do contorno. */
+.e-select-options-container .e-select-search-area .e-select-search {
+  padding-inline-start: var(--sys-space-sm);
 }

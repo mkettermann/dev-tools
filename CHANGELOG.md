@@ -9,6 +9,40 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.8.0 (2026-12-25)
+
+Ajustes nas listas dos mapas e no fluxo de publicação.
+
+### Adicionado
+
+- Mapa do país: botão Limpar ao lado da lista de cidades, que tira só a cidade e mantém o estado.
+
+### Alterado
+
+- O commit na `master` continua fazendo parte de cada iteração, mas a publicação volta a ser manual, pelo desenvolvedor.
+
+### Corrigido
+
+- Na busca dentro das listas, o contorno de foco acompanha os cantos arredondados e envolve o campo inteiro. Antes, era
+  quadrado e aparecia cortado.
+- Acionar Limpar com a tecla Enter, no Mapa-múndi e no Mapa do país, não abre mais a lista sozinha.
+
+### Validação da versão anterior (1.7.0)
+
+Sem falhas no site publicado, com o Chrome e a API real: Ir para o país, URL com e sem país, Paraná, troca pelo mapa da
+região, dados de cidade, busca sem acento, Fernando de Noronha, largura do celular, os dois temas e uso sem internet. O
+toque em um celular real e a instalação pelo menu do navegador dependem de teste manual e continuam na lista abaixo.
+
+### A validar
+
+- [ ] No Mapa-múndi e no Mapa do país, a busca dentro da lista mostra o foco arredondado e sem cortes, nos temas claro e
+      escuro e no celular.
+- [ ] Com uma cidade escolhida, o Limpar ao lado dela tira a cidade do mapa e dos dados e mantém o estado.
+- [ ] Sem cidade escolhida, esse botão fica desabilitado.
+- [ ] Pelo teclado, Limpar leva o foco para a lista, sem abri-la, e um novo Enter a abre.
+- [ ] Em um celular real, nenhum clareamento fica preso após o toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.7.0 (2026-12-25)
 
 Nova ferramenta: Mapa do país, que começa pelo Brasil.

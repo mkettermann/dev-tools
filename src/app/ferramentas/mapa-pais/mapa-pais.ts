@@ -12,6 +12,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UiButton, UiCard, UiEmptyState, UiSelect, UiSkeleton } from '@masterkeymaterial/ui';
 import { consultarApi } from '../../compartilhado/api-masterkey';
 import { Ficha } from '../../compartilhado/ficha';
+import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
@@ -123,6 +124,7 @@ export class MapaPais {
   });
 
   private readonly seletorDeEstado = viewChild('seletorDeEstado', { read: ElementRef });
+  private readonly seletorDeCidade = viewChild('seletorDeCidade', { read: ElementRef });
 
   protected escolherPais(valor: unknown): void {
     if (valor) {
@@ -140,9 +142,11 @@ export class MapaPais {
 
   protected limpar(evento: MouseEvent): void {
     this.uf.set(undefined);
-    // Pelo teclado (`detail` zero), o foco se perderia: o botão fica desabilitado.
-    if (evento.detail === 0) {
-      this.seletorDeEstado()?.nativeElement.querySelector('input')?.focus();
-    }
+    devolverFoco(evento, this.seletorDeEstado());
+  }
+
+  protected limparCidade(evento: MouseEvent): void {
+    this.codigoDaCidade.set(undefined);
+    devolverFoco(evento, this.seletorDeCidade());
   }
 }

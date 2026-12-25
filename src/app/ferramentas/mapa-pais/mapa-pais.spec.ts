@@ -55,6 +55,16 @@ describe('MapaPais', () => {
       'Paraná',
     ]);
 
+    // Limpar a cidade mantém o estado e devolve o foco à lista de cidades.
+    const limparCidade = pagina.querySelector<HTMLButtonElement>('.estado .controles button')!;
+    expect(limparCidade.disabled).toBe(false);
+    await clicar(limparCidade);
+    expect(estado.querySelector('path.escolhido')).toBeNull();
+    expect(pais.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('PR');
+    expect(limparCidade.disabled).toBe(true);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Cidade');
+    await clicar(estado.querySelector('[data-code="4106902"]'));
+
     // Trocar o estado pela região atualiza o país e limpa a cidade.
     await clicar(regiao.querySelector('[data-code=SC]'));
     expect(pais.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('SC');

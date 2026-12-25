@@ -72,13 +72,14 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 ## Fluxo de cada iteração
 
 1. Valide no site publicado (<https://mkettermann.github.io/dev-tools/>) a lista "A validar" da última versão do
-   `CHANGELOG.md`. O que falhar é corrigido na versão nova: não se volta a uma versão anterior.
+   `CHANGELOG.md`. Se ela ainda não foi publicada, registre isso e mantenha os itens na lista nova. O que falhar é corrigido na versão nova: não se volta a uma versão anterior.
 2. Trabalhe direto na `master`: sem forks nem branches de tarefa.
 3. Suba a versão a cada iteração com `npm version <patch|minor|major> --no-git-tag-version`.
 4. Registre no `CHANGELOG.md`, que é público, o que mudou, o resultado da validação anterior e uma nova lista
    "A validar".
-5. Teste localmente e faça um commit que já inclua o changelog.
-6. Termine com o push da `master`, que inicia a publicação pelo GitHub Actions, e confira se o workflow passou.
+5. Teste localmente e, com a tarefa concluída, faça o commit na `master` sem esperar pedido, já com o changelog.
+6. Não faça push: publicar é manual e cabe ao desenvolvedor. O push da `master` inicia a publicação pelo GitHub Actions.
+   Termine avisando que o commit está pronto para publicar.
 
 Se houver dúvida ou faltar contexto, pergunte no próprio chat, no início ou durante a execução.
 

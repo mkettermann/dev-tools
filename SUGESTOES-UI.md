@@ -93,13 +93,16 @@ vazio, e a altura não muda entre o carregamento e o resultado de uma linha.
 **Problema.** O foco fica no `<input>` interno, que não ocupa o campo todo. O contorno aparece só em volta do texto e deixa
 a seta de fora. Além disso, o componente não tem borda própria, e o campo se confunde com texto comum.
 
-**Onde fez falta.** Lista de países do Mapa-múndi. A solução local usa `:focus-within` no `ui-select` e `::ng-deep` para
-tirar o contorno do `<input>`.
+Na lista aberta, o campo de busca tem o mesmo problema: ele não tem indicação de foco própria, e o contorno padrão do site
+fica quadrado e cortado pelo `overflow: hidden` do painel, que tem cantos arredondados.
+
+**Onde fez falta.** Listas do Mapa-múndi e do Mapa do país. A solução local, em [src/styles.css](src/styles.css), usa
+`:focus-within` no `ui-select`, tira o contorno dos dois `<input>` e contorna a `.e-select-search-area` por dentro.
 
 **Sugestão.** Desenhar a borda e o contorno de foco no próprio componente, com os tokens do tema, acompanhando o raio da
-borda, e tirar o contorno do `<input>` interno.
+borda, e tirar o contorno do `<input>` interno. Na busca, contornar a área inteira, com a lupa, por dentro do painel.
 
-**Pronto quando.** Pelo teclado, há um único contorno, em volta do campo inteiro, com contraste de pelo menos 3:1 nos dois
+**Pronto quando.** Pelo teclado, há um único contorno, em volta do campo inteiro ou da área de busca, sem cortes, com contraste de pelo menos 3:1 nos dois
 temas, e quem usa o componente não precisa de CSS para isso.
 
 ## Tecla Espaço em `ui-button`, `ui-copiar` e `ui-select`

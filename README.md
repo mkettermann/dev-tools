@@ -112,12 +112,14 @@ redirecionando.
 
 Cada iteração termina em uma versão nova, sempre na branch `master`:
 
-1. Valide a versão publicada no site com a lista "A validar" do [CHANGELOG.md](CHANGELOG.md).
+1. Valide a versão publicada no site com a lista "A validar" do [CHANGELOG.md](CHANGELOG.md). Se a última ainda não foi
+   publicada, os itens dela passam para a lista nova.
 2. Faça a mudança. Se a validação encontrou um problema, a correção entra nesta versão nova, sem voltar à anterior.
 3. Suba a versão com `npm version <patch|minor|major> --no-git-tag-version`. O rodapé do site lê o `package.json`.
 4. Registre no changelog o que mudou, o resultado da validação e o que validar na próxima iteração.
 5. Rode `npm test` e `npm run build`, e só então faça o commit, com o changelog incluído.
-6. Faça o push da `master`, que inicia a publicação, e confira se o workflow passou.
+6. O commit não publica nada. Quando quiser publicar, o desenvolvedor faz o push da `master` e confere se o workflow
+   passou.
 
 ## Publicação
 

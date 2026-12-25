@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { UiButton, UiSelect } from '@masterkeymaterial/ui';
 import { consultarApi } from '../../compartilhado/api-masterkey';
 import { Ficha } from '../../compartilhado/ficha';
+import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { PAISES_COM_MAPA } from '../../compartilhado/paises';
@@ -78,10 +79,7 @@ export class MapaMundi {
 
   protected limpar(evento: MouseEvent): void {
     this.codigo.set(undefined);
-    // Pelo teclado (`detail` zero), o foco se perderia: o botão fica desabilitado.
-    if (evento.detail === 0) {
-      this.seletor().nativeElement.querySelector('input')?.focus();
-    }
+    devolverFoco(evento, this.seletor());
   }
 
   protected irParaPais(): void {

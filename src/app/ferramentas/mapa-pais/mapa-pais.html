@@ -57,12 +57,22 @@
         </h2>
         <div class="controles">
           <ui-select
+            #seletorDeCidade
             ariaLabel="Cidade"
             textEmpty="Escolha uma cidade"
             [options]="cidades()"
             [value]="codigoDaCidade()"
             (valueChange)="escolherCidade($event)"
           />
+          <ui-button
+            tipo="outlined"
+            iconeNome="x-lg"
+            ariaLabel="Limpar cidade"
+            [disabled]="!codigoDaCidade()"
+            (click)="limparCidade($event)"
+          >
+            Limpar
+          </ui-button>
         </div>
         <div class="colunas">
           <div class="fixo">
