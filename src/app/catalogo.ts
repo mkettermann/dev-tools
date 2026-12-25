@@ -46,7 +46,8 @@ export const CATALOGO: readonly Ferramenta[] = [
   {
     slug: 'mapa-mundi',
     titulo: 'Mapa-múndi',
-    descricao: 'Mostra população, área, idiomas, DDI e códigos do país escolhido no mapa.',
+    descricao:
+      'Mostra capital, população, idiomas, moeda, fusos e códigos do país escolhido no mapa.',
     icone: 'globe-americas',
     categoria: 'Consultas',
     palavrasChave: [
@@ -58,6 +59,10 @@ export const CATALOGO: readonly Ferramenta[] = [
       'locale',
       'idioma',
       'siscomex',
+      'capital',
+      'moeda',
+      'fuso horário',
+      'população',
     ],
   },
 ];

@@ -22,6 +22,7 @@ import {
   agruparPorContinente,
   descrever,
   lerMapa,
+  posicionar,
   ROTULOS,
   textoParaCopiar,
 } from './mapa-mundi.logica';
@@ -37,7 +38,7 @@ const FORMAS = lerMapa(mapa);
 })
 export class MapaMundi {
   protected readonly rotulos = ROTULOS;
-  protected readonly continentes = agruparPorContinente(FORMAS);
+  protected readonly continentes = agruparPorContinente(FORMAS.filter(({ desenho }) => desenho));
   protected readonly opcoes = FORMAS.map(({ codigo, nome }) => ({ k: codigo, v: nome }));
 
   protected readonly codigo = signal<string | undefined>(undefined);
@@ -52,11 +53,22 @@ export class MapaMundi {
   private readonly dados = computed(() =>
     this.consulta.hasValue() ? this.consulta.value() : undefined,
   );
-  protected readonly nome = computed(() => this.dados()?.pais.nome ?? this.escolhida()?.nome ?? '');
+  protected readonly nome = computed(() => this.escolhida()?.nome ?? '');
   protected readonly valores = computed(() => {
     const dados = this.dados();
     return dados ? descrever(dados) : null;
   });
+
+  private readonly posicao = computed(() => {
+    const dados = this.dados();
+    return dados && !this.escolhida()?.desenho ? posicionar(dados) : undefined;
+  });
+  /** Marca o lugar que o mapa não desenha. O traço tem comprimento zero: só aparece a ponta redonda. */
+  protected readonly ponto = computed(() => {
+    const posicao = this.posicao();
+    return posicao ? `M${posicao.x},${posicao.y}h0` : null;
+  });
+  protected readonly foraDoMapa = computed(() => this.posicao() === null);
 
   /** Lido em voz alta por leitores de tela. */
   protected readonly situacao = computed(() => {

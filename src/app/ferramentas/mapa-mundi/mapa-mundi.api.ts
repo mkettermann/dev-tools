@@ -1,5 +1,5 @@
 import { API_MASTERKEY } from '../../catalogo';
-import { DadosDoPais, escolherPrincipal, Idioma, Locale, Pais } from './mapa-mundi.logica';
+import { CAMPOS, Pais } from './mapa-mundi.logica';
 
 const LIMITE_MS = 15_000;
 
@@ -19,37 +19,20 @@ export async function consultarPais(
   codigo: string,
   chave: string,
   cancelar: AbortSignal,
-): Promise<DadosDoPais | null> {
+): Promise<Pais | null> {
   if (!chave) {
     throw new ErroDaApi(MENSAGENS['API_KEY_MISSING']);
   }
   const sinal = AbortSignal.any([cancelar, AbortSignal.timeout(LIMITE_MS)]);
-  const pais = escolherPrincipal(await listar<Pais>('pais', { iso2: codigo }, chave, sinal));
-  if (!pais) {
-    return null;
-  }
-  const [idiomas, locales] = await Promise.all([
-    listar<Idioma>('pais-idioma', { pais_id: pais.id }, chave, sinal),
-    listar<Locale>('locale', { pais_id: pais.id }, chave, sinal),
-  ]);
-  return { pais, idiomas, locales };
-}
-
-async function listar<T>(
-  recurso: string,
-  filtros: Record<string, string>,
-  chave: string,
-  signal: AbortSignal,
-): Promise<T[]> {
   let resposta: Response;
-  let corpo: { dados?: { itens?: T[] } | null; erros?: string[] };
+  let corpo: { dados?: Pais | null; erros?: string[] };
   try {
     resposta = await fetch(
-      `${API_MASTERKEY}/api/publica/v1/${recurso}?${new URLSearchParams({ ...filtros, tamanho: '100' })}`,
+      `${API_MASTERKEY}/api/publica/v1/pais/codigo/${codigo}?incluir=idiomas,localidades&campos=${CAMPOS}`,
       {
         headers: { Authorization: `Bearer ${chave}`, 'X-Pagina-Origem': document.baseURI },
         credentials: 'omit',
-        signal,
+        signal: sinal,
       },
     );
     corpo = await resposta.json();
@@ -62,11 +45,14 @@ async function listar<T>(
       `Muitas consultas em pouco tempo. Tente de novo em ${segundos > 0 ? `${segundos} segundos` : 'um minuto'}.`,
     );
   }
-  if (!resposta.ok || !corpo.dados?.itens) {
+  if (resposta.status === 404 && corpo.erros?.includes('NOT_FOUND')) {
+    return null;
+  }
+  if (!resposta.ok || !corpo.dados) {
     const conhecido = corpo.erros?.find((erro) => Object.hasOwn(MENSAGENS, erro));
     throw new ErroDaApi(
       conhecido ? MENSAGENS[conhecido] : 'A API teve um problema. Tente de novo em instantes.',
     );
   }
-  return corpo.dados.itens;
+  return corpo.dados;
 }

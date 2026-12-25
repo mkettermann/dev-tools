@@ -79,6 +79,21 @@ path.contorno {
   pointer-events: none;
 }
 
+/* Mesmo tamanho em qualquer tela, porque o traço não acompanha a escala do mapa. */
+path.ponto {
+  fill: none;
+  stroke: var(--sys-primary);
+  stroke-width: 12;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+path.ponto.borda {
+  stroke: var(--sys-on-background);
+  stroke-width: 16;
+}
+
 h2 {
   margin: 0;
   font: var(--sys-text-title);
@@ -131,5 +146,11 @@ dd {
 @media (min-width: 1024px) {
   .colunas {
     grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  /* A coluna de dados é mais alta: o mapa a acompanha, abaixo do topo fixo. */
+  svg {
+    position: sticky;
+    top: calc(48px + var(--sys-space-md));
   }
 }

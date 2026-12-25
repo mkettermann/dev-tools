@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { MapaMundi } from './mapa-mundi';
+import { ROTULOS } from './mapa-mundi.logica';
 
 /** Nos testes, `MASTERKEY_CHAVE` é vazia: a consulta falha sem chamar a rede. */
 describe('MapaMundi', () => {
@@ -24,7 +25,7 @@ describe('MapaMundi', () => {
     elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
     fixture.detectChanges();
     expect(elemento.querySelector('h2')?.textContent).toBe('Brasil');
-    expect(elemento.querySelectorAll('ui-skeleton')).toHaveLength(11);
+    expect(elemento.querySelectorAll('ui-skeleton')).toHaveLength(ROTULOS.length);
 
     await fixture.whenStable();
     expect(elemento.querySelector('ui-skeleton')).toBeNull();

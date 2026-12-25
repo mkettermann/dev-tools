@@ -17,15 +17,14 @@ describe('API do Mapa-múndi', () => {
     expect(rede).not.toHaveBeenCalled();
   });
 
-  it('envia a chave e o endereço da página, e busca idiomas e locales do país', async () => {
-    const rede = responder(200, { dados: { itens: [{ id: 'x', nome: 'Brasil', km2: '1' }] } });
+  it('envia a chave e o endereço da página, e busca tudo em uma consulta', async () => {
+    const rede = responder(200, { dados: { iso2: 'BR' } });
     const dados = await consultarPais('BR', 'mk_ficticia', nunca);
-    expect(dados?.pais.nome).toBe('Brasil');
-    expect(rede.mock.calls.map(([url]) => String(url).split('/v1/')[1])).toEqual([
-      'pais?iso2=BR&tamanho=100',
-      'pais-idioma?pais_id=x&tamanho=100',
-      'locale?pais_id=x&tamanho=100',
-    ]);
+    expect(dados?.iso2).toBe('BR');
+    expect(rede).toHaveBeenCalledOnce();
+    expect(String(rede.mock.calls[0][0]).split('/v1/')[1]).toMatch(
+      /^pais\/codigo\/BR\?incluir=idiomas,localidades&campos=iso2,iso3,num3,/,
+    );
     expect(rede.mock.calls[0][1]?.headers).toEqual({
       Authorization: 'Bearer mk_ficticia',
       'X-Pagina-Origem': document.baseURI,
@@ -33,14 +32,15 @@ describe('API do Mapa-múndi', () => {
   });
 
   it('devolve null quando a API não tem o país', async () => {
-    responder(200, { dados: { itens: [] } });
-    expect(await consultarPais('XK', 'mk_ficticia', nunca)).toBeNull();
+    responder(404, { dados: null, erros: ['NOT_FOUND'] });
+    expect(await consultarPais('XX', 'mk_ficticia', nunca)).toBeNull();
   });
 
   it.each([
     [401, 'API_KEY_INVALID', 'não é mais válida'],
     [403, 'API_ORIGIN_DENIED', 'não está liberada para o endereço'],
     [403, 'API_SCOPE_DENIED', 'não tem permissão'],
+    [404, 'OUTRO', 'teve um problema'],
     [500, 'OUTRO', 'teve um problema'],
   ])('explica o erro %s %s', async (status, erro, mensagem) => {
     responder(status, { dados: null, erros: [erro] });

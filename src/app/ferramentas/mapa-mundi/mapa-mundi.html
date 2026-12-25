@@ -41,6 +41,10 @@
       @if (escolhida(); as forma) {
         <path class="contorno" [attr.d]="forma.desenho" />
       }
+      @if (ponto(); as desenho) {
+        <path class="ponto borda" [attr.d]="desenho" />
+        <path class="ponto" [attr.d]="desenho" />
+      }
     </svg>
 
     <ui-card [elevacao]="1">
@@ -61,6 +65,9 @@
             Tentar de novo
           </ui-button>
         } @else if (consulta.isLoading() || valores()) {
+          @if (foraDoMapa()) {
+            <p>Este lugar fica fora da área do mapa.</p>
+          }
           <dl [attr.aria-busy]="consulta.isLoading()">
             @for (rotulo of rotulos; track rotulo) {
               <div>

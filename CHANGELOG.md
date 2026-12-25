@@ -9,6 +9,45 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.6.0 (2026-12-25)
+
+O Mapa-múndi usa os dados corrigidos e ampliados da API MasterKey.
+
+### Adicionado
+
+- Nome oficial, capital, sub-região, densidade, moeda, domínio de internet e fusos horários, com a diferença atual para o
+  UTC e os nomes IANA.
+- 75 lugares pequenos demais para o desenho, como Singapura, Malta e Cabo Verde, na lista de países. Ao escolher um deles,
+  um ponto mostra onde ele fica.
+- Dados do Kosovo, com o aviso de que os códigos dele não são da ISO.
+
+### Alterado
+
+- A população aparece por inteiro, com ano e fonte, e a área, com a fonte.
+- Os idiomas são separados em oficiais, oficiais em parte do território, nacionais e de uso comum.
+- O DDI mostra o código de área dos países que dividem o +1.
+- O nome do país é sempre o mesmo da lista, também no texto copiado.
+- Cada país escolhido faz uma consulta à API, e não três.
+- No computador, o mapa continua visível ao rolar os dados.
+
+### Validação da versão anterior (1.5.0)
+
+Sem falhas no site publicado, com o Chrome: destaque do continente pelo mapa e pelo mouse, Limpar, página sem foco
+inicial, contorno do campo inteiro, temas claro e escuro e largura do celular. O destaque após o toque em um celular real e a
+instalação pelo menu do navegador dependem de teste manual e continuam na lista abaixo.
+
+### A validar
+
+- [ ] Clicar em um país mostra os dados novos com uma só consulta à API.
+- [ ] Escolher Singapura na lista mostra um ponto no lugar certo e tinge a Ásia.
+- [ ] Escolher a Antártida mostra os dados e avisa que o lugar fica fora do mapa.
+- [ ] Kosovo mostra os dados e avisa que os códigos não são da ISO.
+- [ ] Porto Rico mostra o DDI com os códigos de área.
+- [ ] Copiar leva todos os dados, com o nome da lista.
+- [ ] No computador, o mapa acompanha a rolagem, e no celular a página cabe na tela, nos temas claro e escuro.
+- [ ] Em um celular real, nenhum clareamento fica preso após o toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.5.0 (2026-12-24)
 
 O Mapa-múndi destaca o continente inteiro.

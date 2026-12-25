@@ -1,38 +1,56 @@
 import {
   agruparPorContinente,
   descrever,
-  escolherPrincipal,
   lerMapa,
   Pais,
+  posicionar,
+  ROTULOS,
   textoParaCopiar,
 } from './mapa-mundi.logica';
 import mapa from './mapa-mundi.svg' with { loader: 'text' };
 
 const PAIS: Pais = {
-  id: '1',
-  nome: 'Brasil',
   iso2: 'BR',
   iso3: 'BRA',
-  num: '76',
+  num3: '076',
+  iso_oficial: true,
+  nome_oficial: 'República Federativa do Brasil',
+  capital: 'Brasília',
   continente: 'América',
+  sub_regiao: 'América do Sul',
+  populacao: 212812405,
+  populacao_ano: 2025,
+  populacao_fonte: 'Banco Mundial',
+  area_km2: 8510420,
+  area_fonte: 'Banco Mundial',
+  area_criterio: 'total',
+  densidade: 25.01,
+  moeda: 'BRL',
   ddi: '+55',
+  ddi_area: [],
+  fusos: ['America/Sao_Paulo', 'America/Noronha', 'America/Bahia'],
+  tld: '.br',
   siscomex: '105',
   sped: '1058',
-  pop: '200000',
-  km2: '8515767.00',
+  latitude: -14,
+  longitude: -53,
+  _idiomas: [{ ordem: 1, nome: 'Português', tipo: 'oficial_nacional' }],
+  _localidades: [{ codigo: 'pt-BR' }],
 };
 
 describe('lógica do Mapa-múndi', () => {
-  it('lê todos os países do SVG, com nome em português e em ordem', () => {
+  it('lê os países do SVG e os lugares sem desenho, com nome em português e em ordem', () => {
     const formas = lerMapa(mapa);
-    expect(formas).toHaveLength(175);
+    expect(formas).toHaveLength(250);
+    expect(formas.filter(({ desenho }) => desenho)).toHaveLength(175);
+    expect(new Set(formas.map(({ codigo }) => codigo)).size).toBe(250);
     expect(formas.filter(({ codigo, nome }) => codigo === nome)).toEqual([]);
     expect(formas[0].nome).toBe('Afeganistão');
     expect(formas.find(({ codigo }) => codigo === 'BR')?.nome).toBe('Brasil');
   });
 
   it('separa os países pelos continentes da API', () => {
-    const grupos = agruparPorContinente(lerMapa(mapa));
+    const grupos = agruparPorContinente(lerMapa(mapa).filter(({ desenho }) => desenho));
     const total = Object.fromEntries(grupos.map((g) => [g.continente, g.formas.length]));
     expect(total).toEqual({ África: 50, América: 32, Ásia: 45, Europa: 41, Oceania: 7 });
   });
@@ -41,37 +59,76 @@ describe('lógica do Mapa-múndi', () => {
     expect(mapa).not.toMatch(/<(text|circle)|fill|stroke|style/);
   });
 
-  it('descarta as ilhas que dividem o código com o país', () => {
-    const ilha = { ...PAIS, nome: 'Ilha', km2: '741.00' };
-    expect(escolherPrincipal([ilha, PAIS])?.nome).toBe('Brasil');
-    expect(escolherPrincipal([PAIS, ilha])?.nome).toBe('Brasil');
-    expect(escolherPrincipal([])).toBeNull();
+  it('posiciona no mapa pela latitude e longitude', () => {
+    const cingapura = posicionar({ latitude: 1.3, longitude: 103.8 });
+    expect(cingapura?.x).toBeCloseTo(680.7, 0);
+    expect(cingapura?.y).toBeCloseTo(281.8, 0);
+    // A oeste do antimeridiano do mapa, o ponto dá a volta e aparece à direita.
+    expect(posicionar({ latitude: -14, longitude: -175 })?.x).toBeGreaterThan(850);
+    expect(posicionar({ latitude: -90, longitude: 0 })).toBeNull();
+    expect(posicionar({ latitude: null, longitude: null })).toBeNull();
   });
 
-  it('descreve o país com números em português e idiomas em ordem', () => {
-    const valores = descrever({
-      pais: PAIS,
-      idiomas: [
-        { ordem: 2, oficialidade: false, _lingua: { nome: 'Espanhol' } },
-        { ordem: 1, oficialidade: true, _lingua: { nome: 'Português' } },
-      ],
-      locales: [{ codigo: 'pt-BR' }],
-    });
-    expect(valores['População']).toBe('Cerca de 200 milhões de habitantes');
-    expect(valores['Área']).toBe('8.515.767 km²');
-    expect(valores['Idiomas']).toBe('Português (oficial), Espanhol');
+  it('descreve o país com números em português', () => {
+    const valores = descrever(PAIS);
+    expect(Object.keys(valores)).toEqual([...ROTULOS]);
+    expect(valores['População']).toBe('212.812.405 habitantes em 2025 (Banco Mundial)');
+    expect(valores['Área']).toBe('8.510.420 km² (Banco Mundial)');
+    expect(valores['Densidade']).toBe('25,01 habitantes por km²');
+    expect(valores['Idiomas']).toBe('Português (oficial)');
+    expect(valores['Moeda']).toMatch(/^real brasileiro \(BRL\)$/i);
+    expect(valores['Fusos horários hoje']).toBe('UTC−03:00, UTC−02:00');
     expect(valores['ISO 3166-1 numérico']).toBe('076');
-    expect(textoParaCopiar('Brasil', valores)).toMatch(/^Brasil\nContinente: América\n/);
+    expect(textoParaCopiar('Brasil', valores)).toMatch(
+      /^Brasil\nNome oficial: República Federativa do Brasil\n/,
+    );
   });
 
-  it.each([
-    ['10', 'Cerca de 10 mil habitantes'],
-    ['1354000', 'Cerca de 1,354 bilhão de habitantes'],
-    ['0', 'Não informado'],
-    [null, 'Não informado'],
-  ])('formata a população %s', (pop, esperado) => {
-    const valores = descrever({ pais: { ...PAIS, pop }, idiomas: [], locales: [] });
-    expect(valores['População']).toBe(esperado);
-    expect(valores['Idiomas']).toBe('Não informado');
+  it('agrupa os idiomas pelo tipo, sem esconder um tipo desconhecido', () => {
+    const _idiomas = [
+      { ordem: 5, nome: 'Outro', tipo: 'novo' },
+      { ordem: 4, nome: 'Romanche', tipo: 'oficial_regional' },
+      { ordem: 2, nome: 'Francês', tipo: 'oficial_nacional' },
+      { ordem: 1, nome: 'Alemão', tipo: 'oficial_nacional' },
+    ];
+    expect(descrever({ ...PAIS, _idiomas })['Idiomas']).toBe(
+      'Alemão, Francês (oficiais); Romanche (oficial em parte do território); Outro',
+    );
+  });
+
+  it('mostra os códigos de área, o horário de verão e os códigos fora da ISO', () => {
+    const pais: Pais = {
+      ...PAIS,
+      iso2: 'XK',
+      iso_oficial: false,
+      ddi: '+1',
+      ddi_area: ['787', '939'],
+      fusos: ['Europe/London', 'Fuso/Inexistente'],
+    };
+    const inverno = descrever(pais, new Date('2026-01-15T12:00:00Z'));
+    expect(inverno['DDI']).toBe('+1 787, +1 939');
+    expect(inverno['ISO 3166-1 alfa-2']).toBe('XK (uso comum, fora da ISO)');
+    expect(inverno['Fusos horários hoje']).toBe('UTC+00:00');
+    const verao = descrever(pais, new Date('2026-07-15T12:00:00Z'));
+    expect(verao['Fusos horários hoje']).toBe('UTC+01:00');
+  });
+
+  it('distingue lugar desabitado de dado que falta', () => {
+    const deserto = descrever({ ...PAIS, populacao: 0, populacao_ano: null, densidade: 0 });
+    expect(deserto['População']).toBe('Sem população permanente');
+    expect(deserto['Densidade']).toBe('0 habitantes por km²');
+    const vazio = descrever({
+      ...PAIS,
+      populacao: null,
+      area_km2: null,
+      densidade: null,
+      capital: null,
+      moeda: null,
+      fusos: [],
+      _idiomas: [],
+      _localidades: [],
+    });
+    const semDado = Object.values(vazio).filter((valor) => valor === 'Não informado');
+    expect(semDado).toHaveLength(9);
   });
 });
