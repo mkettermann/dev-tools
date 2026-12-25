@@ -1,4 +1,5 @@
 import {
+  CIDADE_UNICA,
   caminhoDaCidade,
   caminhoDoEstado,
   Cidade,
@@ -95,7 +96,8 @@ describe('lógica do Mapa do país', () => {
     const codigos = new Set<string>();
     const prefixos = new Set<string>();
     for (const { k } of listar(lerMapa(MAPA_DO_BRASIL))) {
-      const cidades = listar(lerMapa(await abrirMapaDoEstado('BR', k)));
+      const unica = CIDADE_UNICA[k];
+      const cidades = unica ? [unica] : listar(lerMapa(await abrirMapaDoEstado('BR', k)));
       expect(new Set(cidades.map((cidade) => cidade.k.slice(0, 2))).size).toBe(1);
       prefixos.add(cidades[0].k.slice(0, 2));
       cidades.forEach((cidade) => codigos.add(cidade.k));

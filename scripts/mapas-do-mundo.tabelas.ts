@@ -26,8 +26,14 @@ export const COM_DIVISOES = (
   'TN TR TT TW TZ UA UG US UY UZ VE VN VU WS XK YE ZA ZM ZW'
 ).split(' ');
 
-/** Só o contorno: menores que 500 km², só com divisões menores que isso ou com uma divisão só. */
-export const SEM_DIVISOES = 'SG'.split(' ');
+/**
+ * Só o contorno: menores que 500 km², só com divisões menores que isso, com uma divisão só ou sem divisões na fonte. Os que a
+ * fonte desenha com poucos pontos vêm do OpenStreetMap, em outro script.
+ */
+export const SEM_DIVISOES = (
+  'AD AG AI AQ AS AX BB BH BM BQ BV CC CK CX DM EH FK FM FO GD GF GP GS GU HK HM IM IO KI KN KY LC ' +
+  'LI MH MO MP MQ MT MU MV NR PM PR PW RE SC SG SH SJ SM TC TO TV UM VC VG VI WF YT'
+).split(' ');
 
 /** Área que a fonte atribui a outro país ou a nenhum, pelo `adm1_code`. As fronteiras seguem as do Mapa-múndi. */
 export const PAIS_DA_AREA: Readonly<Record<string, string>> = {
@@ -1408,8 +1414,10 @@ export const TIPOS_DO_PAIS: Readonly<Record<string, Readonly<Record<string, stri
 /** Países que atravessam a linha de 180°, e o lado para onde vai a parte que está do outro. */
 export const ANTIMERIDIANO: Readonly<Record<string, 'leste' | 'oeste'>> = {
   FJ: 'leste',
+  KI: 'leste',
   NZ: 'leste',
   RU: 'leste',
+  UM: 'leste',
   US: 'oeste',
 };
 
@@ -1451,6 +1459,8 @@ export const LIMITES: Readonly<
   ],
   // Jan Mayen.
   NO: [[3, 57, 32, 72]],
+  // Navassa, no Caribe. As outras ficam no Pacífico.
+  UM: [[160, -5, 205, 30]],
   // O Havaí tem ilhas desabitadas a 2 mil quilômetros das principais.
   US: [
     [-130, 24, -66, 50],

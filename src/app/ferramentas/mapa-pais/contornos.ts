@@ -1,5 +1,9 @@
 /** Contornos reais das áreas, para o Leaflet. Sem importar nada, porque `scripts/conferir-coordenadas.ts` lê este arquivo no Node. */
 
+/** Lugares com o contorno do OpenStreetMap, sob a licença ODbL. Os outros são do Natural Earth, em domínio público. */
+export const DO_OPENSTREETMAP: readonly string[] =
+  'AW BL CW GG GI JE MC MF MS NF NU PN SX TK VA'.split(' ');
+
 /** Latitude e longitude, na ordem do Leaflet. */
 export type Coordenada = [number, number];
 

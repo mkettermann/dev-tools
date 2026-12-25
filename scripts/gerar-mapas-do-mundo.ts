@@ -1,7 +1,7 @@
 /**
  * Baixa do Natural Earth (domínio público) os países e as divisões e gera um arquivo por país em `public/mapas/`. Rode com
- * `npm run mapas-do-mundo`, ou `npm run mapas-do-mundo -- AR PT` para só alguns. O Brasil vem do IBGE e Mônaco, do
- * OpenStreetMap, em outros scripts. As correções da fonte ficam em `mapas-do-mundo.tabelas.ts`.
+ * `npm run mapas-do-mundo`, ou `npm run mapas-do-mundo -- AR PT` para só alguns. O Brasil vem do IBGE, e 15 lugares
+ * muito pequenos, do OpenStreetMap, em outros scripts. As correções da fonte ficam em `mapas-do-mundo.tabelas.ts`.
  */
 import mapshaper from 'mapshaper';
 import type { Anel, Ponto } from './desenho.ts';
@@ -97,6 +97,30 @@ function moverLongitudes<T>(
         ? { ...geometry, coordinates: doPoligono(geometry.coordinates) }
         : { ...geometry, coordinates: geometry.coordinates.map(doPoligono) },
   };
+}
+
+/**
+ * A fonte leva a Antártida até a latitude -90 e fecha o contorno por lá, e a simplificação confunde esses pontos, que são o mesmo
+ * lugar. Ficam só os dois cantos, que o mapa de ruas usa para fechar a área e o mapa do país ignora.
+ */
+function refazerPolo(anel: Anel): Anel {
+  const pontos = anel
+    .slice(0, -1)
+    .filter(([x, y]) => y > -89.9 && !(Math.abs(x) > 179.99 && y < -84.4));
+  const salto = pontos.findIndex(([x], i) => Math.abs(x - pontos.at(i - 1)![0]) > 300);
+  if (salto < 0) {
+    return anel;
+  }
+  const [antes, depois] = [pontos.at(salto - 1)![0], pontos[salto][0]].map(
+    (x) => Math.sign(x) * 180,
+  );
+  const refeito: Ponto[] = [
+    ...pontos.slice(0, salto),
+    [antes, -90],
+    [depois, -90],
+    ...pontos.slice(salto),
+  ];
+  return [...refeito, refeito[0]];
 }
 
 /** Une as partes de cada código e simplifica tudo junto, para as divisas continuarem iguais dos dois lados. */
@@ -241,7 +265,11 @@ for (const pais of paises) {
       const quadro = QUADROS[pais]?.findIndex((codigos) =>
         codigos.includes(area.properties.codigo),
       );
-      return { ...area.properties, quadro: (quadro ?? -1) + 1, aneis: lerAneis(area) };
+      return {
+        ...area.properties,
+        quadro: (quadro ?? -1) + 1,
+        aneis: pais === 'AQ' ? lerAneis(area).map(refazerPolo) : lerAneis(area),
+      };
     })
     .sort((a, b) => (a.codigo < b.codigo ? -1 : 1));
   problemas.push(

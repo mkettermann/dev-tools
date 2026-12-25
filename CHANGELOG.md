@@ -9,6 +9,49 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.16.0 (2026-12-25)
+
+O Mapa do país está completo: os 250 lugares do Mapa-múndi abrem o próprio mapa.
+
+### Adicionado
+
+- Mapa de mais 72 países e territórios, só com o contorno, porque são pequenos ou não têm divisões. O clique leva às ruas do lugar
+  inteiro. Entre eles estão Andorra, Malta, Hong Kong, Porto Rico e Antártida.
+- Contorno do OpenStreetMap, mais detalhado, para 14 lugares muito pequenos, como Gibraltar, Aruba e Vaticano. Esses arquivos
+  seguem a licença ODbL.
+- Nos arquipélagos espalhados, como Maldivas, Kiribati e Polinésia Francesa, as ilhas pequenas demais para se ver aparecem como
+  círculos.
+
+### Alterado
+
+- O Distrito Federal vai direto às ruas de Brasília, com os dados dos dois. Os links `#estado-DF` e `#cidade-DF-5300108`
+  continuam valendo e levam ao mesmo lugar.
+- No Mapa-múndi, o botão Ir para o país vale para qualquer lugar escolhido.
+- Para quem desenvolve: `npm run mapas-do-osm` substitui `npm run mapa-monaco`, e as regras do plano de expansão agora estão no
+  `AGENTS.md` e no `README.md`.
+
+### Validação da versão anterior (1.15.0)
+
+A 1.14.0 e a 1.15.0 ainda não foram publicadas. Os itens delas continuam na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.13.0 aberta, a publicação da versão nova recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
+      por 3 segundos.
+- [ ] Argentina, Estados Unidos, Portugal, Reino Unido e Ucrânia abrem pelo clique, pela lista e pelo link da divisão.
+- [ ] Singapura e Mônaco levam às ruas do país inteiro.
+- [ ] Os dados do país aparecem ao lado das ruas, com a chave de produção.
+- [ ] Sem internet, depois da primeira visita, os mapas dos países abrem.
+- [ ] No Brasil, a sequência país, região, estado e cidade continua igual.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+- [ ] Alemanha, Japão, Nigéria, Rússia e Fiji abrem pelo clique no Mapa-múndi, com o mapa inteiro visível.
+- [ ] Em um celular real, um mapa com muitas divisões, como o da Turquia, abre sem demora.
+- [ ] Andorra, Porto Rico, Maldivas, Vaticano e Antártida abrem pelo clique no Mapa-múndi e pela lista, com as ruas abaixo.
+- [ ] Distrito Federal, pelo clique na Região Centro-Oeste e pelos dois links, mostra as ruas de Brasília e os dados dos dois.
+
 ## 1.15.0 (2026-12-25)
 
 O Mapa do país chega a todos os países com divisões grandes o bastante para um mapa: são 178 lugares na lista.

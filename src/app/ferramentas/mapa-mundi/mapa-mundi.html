@@ -14,8 +14,7 @@
     <ui-button
       tipo="outlined"
       iconeNome="arrow-right"
-      [disabled]="!temMapa()"
-      [title]="codigo() && !temMapa() ? 'Este país ainda não tem mapa próprio' : ''"
+      [disabled]="!codigo()"
       (click)="irParaPais()"
     >
       Ir para o país

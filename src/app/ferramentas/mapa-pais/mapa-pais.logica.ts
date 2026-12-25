@@ -36,6 +36,11 @@ export function lerLink(link: string | null): Passo | null {
   return outro && { nivel: outro[1] as 'regiao' | 'estado' | 'pais', codigo: outro[2] };
 }
 
+/** Estados com uma cidade só. A tela pula o mapa deles e mostra as ruas da cidade, com os dados dos dois. */
+export const CIDADE_UNICA: Readonly<
+  Record<string, { readonly k: string; readonly v: string } | undefined>
+> = { DF: { k: '5300108', v: 'Brasília' } };
+
 /** Junta o nome das opções ao contorno de cada área. */
 export function localizar(
   opcoes: readonly { readonly k: string; readonly v: string }[],

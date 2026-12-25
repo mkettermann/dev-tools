@@ -48,7 +48,10 @@ describe('desenho do país', () => {
 
   it('desenha com o norte para cima, sem sair do quadro e com a área proporcional', () => {
     const { viewBox, formas, quadro } = desenharPais(
-      { limites: [], areas: [area('N', 0, quadrado(60, 10)), area('S', 0, quadrado(40, 10))] },
+      {
+        limites: [],
+        areas: [area('N', 0, quadrado(60, 10, 3)), area('S', 0, quadrado(40, 10, 3))],
+      },
       'País',
     );
     const [, , largura, altura] = viewBox.split(' ').map(Number);
@@ -59,7 +62,7 @@ describe('desenho do país', () => {
       expect(x >= 0 && x <= largura && y >= 0 && y <= altura).toBe(true);
     }
     expect(Math.max(...norte.map(([, y]) => y))).toBeLessThan(Math.min(...sul.map(([, y]) => y)));
-    // Um grau de longitude a 60° é bem menor que a 40°.
+    // A mesma largura em graus, a 60°, é bem menor que a 40°.
     const larguraDe = (pontos: number[][]) =>
       Math.max(...pontos.map(([x]) => x)) - Math.min(...pontos.map(([x]) => x));
     expect(larguraDe(norte) / larguraDe(sul)).toBeCloseTo(
@@ -91,6 +94,32 @@ describe('desenho do país', () => {
     const { formas, pontos } = desenharPais(mapa, 'País');
     expect(formas[0].desenho.match(/M/g)).toHaveLength(1);
     expect([...pontos.keys()]).toEqual(['C']);
+  });
+
+  it('no arquipélago espalhado, a ilha pequena vira um círculo, e as vizinhas dela não o repetem', () => {
+    const ilhas = [quadrado(0, 0, 0.01), quadrado(0, 0.02, 0.01), quadrado(20, 20, 0.01)];
+    const abrir = (...aneis: Coordenada[][]) =>
+      desenharPais({ limites: [], areas: [area('A', 0, ...aneis)] }, 'País');
+    const desenhar = (...aneis: Coordenada[][]) => abrir(...aneis).formas[0].desenho;
+    // Com folga para os círculos da borda.
+    expect(abrir(...ilhas).viewBox).toMatch(/^-120 -120 /);
+    expect(desenhar(...ilhas).match(/M[^M]+a60,60[^M]+Z/g)).toHaveLength(2);
+    // Com uma ilha grande, as pequenas ficam como são.
+    expect(desenhar(...ilhas, quadrado(5, 5, 5))).not.toContain('a60,60');
+  });
+
+  it('desenha a Antártida com o polo no centro, sem a borda que só fecha a área', () => {
+    const volta = [-180, -90, 0, 90, 180].map((x): Coordenada => [-70, x]);
+    const mapa = { limites: [], areas: [area('AQ', 0, [...volta, [-90, 180], [-90, -180]])] };
+    const { viewBox, formas } = desenharPais(mapa, 'Antártida');
+    expect(viewBox).toBe('0 0 10000 10000');
+    expect(lerPontos(formas[0].desenho)).toEqual([
+      [5000, 10000],
+      [0, 5000],
+      [5000, 0],
+      [10000, 5000],
+      [5000, 10000],
+    ]);
   });
 
   it('usa o nome do país na área sem divisões', () => {

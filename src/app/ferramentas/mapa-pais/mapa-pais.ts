@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect,
   Component,
@@ -16,12 +17,13 @@ import { Ficha } from '../../compartilhado/ficha';
 import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
-import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
-import { abrirContornos, abrirPais } from './contornos';
+import { nomeDoPais, PAISES } from '../../compartilhado/paises';
+import { abrirContornos, abrirPais, DO_OPENSTREETMAP } from './contornos';
 import {
   caminhoDaCidade,
   caminhoDoEstado,
   Cidade,
+  CIDADE_UNICA,
   criarLink,
   descreverCidade,
   descreverEstado,
@@ -44,6 +46,7 @@ import { Ruas } from './ruas';
   imports: [
     Ficha,
     Mapa,
+    NgTemplateOutlet,
     OutroPais,
     PaginaFerramenta,
     Ruas,
@@ -64,15 +67,14 @@ export class MapaPais {
   private readonly link = toSignal(this.rota.fragment, { requireSync: true });
   protected readonly passo = computed(() => lerLink(this.link()));
 
-  protected readonly paises = PAISES_COM_MAPA.map((codigo) => ({
+  protected readonly paises = PAISES.map((codigo) => ({
     k: codigo,
     v: nomeDoPais(codigo),
   })).sort((a, b) => a.v.localeCompare(b.v, 'pt-BR'));
   protected readonly pedido = computed(() => this.parametros().get('pais')?.toUpperCase());
-  /** Só existe para país com mapa. */
-  protected readonly pais = computed(() =>
-    PAISES_COM_MAPA.find((codigo) => codigo === this.pedido()),
-  );
+  /** Só existe para um código da lista. */
+  protected readonly pais = computed(() => PAISES.find((codigo) => codigo === this.pedido()));
+  protected readonly doOpenStreetMap = computed(() => DO_OPENSTREETMAP.includes(this.pais() ?? ''));
   protected readonly brasil = computed(() => this.pais() === 'BR');
   protected readonly nomeDoPais = computed(() => {
     const pais = this.pais();
@@ -105,11 +107,12 @@ export class MapaPais {
     this.mapa()?.grupos.find(({ formas }) => formas.some(({ codigo }) => codigo === this.uf())),
   );
 
+  protected readonly cidadeUnica = computed(() => CIDADE_UNICA[this.uf() ?? '']);
   protected readonly arquivo = resource({
     params: () => {
       const pais = this.pais();
       const uf = this.uf();
-      return pais && uf ? { pais, uf } : undefined;
+      return pais && uf && !this.cidadeUnica() ? { pais, uf } : undefined;
     },
     loader: async ({ params }) => lerMapa(await abrirMapaDoEstado(params.pais, params.uf)),
   });
@@ -122,9 +125,10 @@ export class MapaPais {
   });
   protected readonly cidadeEscolhida = computed(() => {
     const passo = this.passo();
-    return passo?.nivel === 'cidade'
-      ? this.cidades().find(({ k }) => k === passo.cidade)
-      : undefined;
+    return (
+      this.cidadeUnica() ??
+      (passo?.nivel === 'cidade' ? this.cidades().find(({ k }) => k === passo.cidade) : undefined)
+    );
   });
   protected readonly codigoDaCidade = computed(() => this.cidadeEscolhida()?.k);
   protected readonly nomeDaCidade = computed(() => this.cidadeEscolhida()?.v ?? '');
@@ -138,6 +142,12 @@ export class MapaPais {
       cidade: criarLink({ nivel: 'cidade', codigo, cidade: this.codigoDaCidade() ?? '' }),
     };
   });
+  /** Com uma cidade só, os links do estado e da cidade levam ao mesmo título. */
+  protected readonly idDoEstado = computed(() =>
+    this.cidadeUnica() && this.passo()?.nivel === 'cidade'
+      ? this.links().cidade
+      : this.links().estado,
+  );
 
   protected readonly rotulosDoEstado = ROTULOS_DO_ESTADO;
   protected readonly estado = resource({

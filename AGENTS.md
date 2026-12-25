@@ -41,7 +41,14 @@ em português do Brasil, com acentuação correta.
   de `public/contornos/` e `public/mapas/`, e `desenho-do-pais.ts` projeta e desenha os de `public/mapas/`.
 - Limite das divisões no Mapa do país: o último nível é a cidade ou a metrópole. Não crie mapa de bairro, vila, território
   tribal nem de outra região menor. País ou divisão com menos de 500 km² não é subdividido: o clique leva direto às ruas.
-- Expansão do Mapa do país para o mundo: siga as regras e as fases do [PLANO-MAPAS.md](PLANO-MAPAS.md).
+- Cidades só sob demanda: fora do Brasil, todo país tem um mapa só, com as divisões, e o clique em uma delas abre as ruas. Outro
+  país só recebe o nível das cidades se o usuário do projeto pedir.
+- País sem divisões: o que tem menos de 500 km², só divisões menores que isso ou uma divisão só. Nível com um item só é pulado,
+  como o do Distrito Federal, que vai direto a Brasília.
+- Offline é prioridade: todos os mapas abrem sem internet. Só as imagens das ruas, os contornos das cidades e os dados da API
+  precisam dela.
+- Os 250 lugares do Mapa-múndi estão em `src/app/compartilhado/paises.ts`, e cada um tem o seu mapa. A fonte é o Natural Earth,
+  menos no Brasil (IBGE) e nos lugares de `DO_OPENSTREETMAP`, em `contornos.ts`, que seguem a licença ODbL.
 - `src/app/ferramentas/mapa-mundi/globo*`: a esfera. Recupera latitude e longitude do SVG plano e projeta a cada quadro no
   mesmo `mapa.ts`, sem biblioteca 3D.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
@@ -53,7 +60,8 @@ em português do Brasil, com acentuação correta.
   arquivos gerados. Depois, rode `npm run conferir-coordenadas`.
 - `scripts/gerar-mapas-do-mundo.ts`: gera os arquivos de `public/mapas/` com o Natural Earth. Roda à mão, com
   `npm run mapas-do-mundo`: não edite os arquivos gerados. As correções vão em `mapas-do-mundo.tabelas.ts`.
-- `scripts/gerar-mapa-monaco.ts`: baixa do OpenStreetMap o contorno de Mônaco. Roda à mão, com `npm run mapa-monaco`.
+- `scripts/gerar-mapas-do-osm.ts`: baixa do OpenStreetMap o contorno de Mônaco e de mais 14 lugares muito pequenos. Roda à mão,
+  com `npm run mapas-do-osm`.
 - `scripts/gerar-mapa-mundi.ts`: baixa do Natural Earth o Mapa-múndi e o simplifica com o `mapshaper`. Roda à mão, com
   `npm run mapa-mundi`: não edite o SVG gerado.
 - `scripts/gerar-paginas.ts`: pós-build que insere a CSP e cria `<slug>/index.html` e `404.html`.

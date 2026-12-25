@@ -81,7 +81,7 @@ describe('MapaMundi', () => {
     expect(elemento.querySelector('path.ponto')).not.toBeNull();
   });
 
-  it('só vai para o país que já tem mapa, com o código na URL', async () => {
+  it('vai para o país escolhido, com o código na URL', async () => {
     const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const fixture = TestBed.createComponent(MapaMundi);
     await fixture.whenStable();
@@ -89,10 +89,6 @@ describe('MapaMundi', () => {
     const botao = [...elemento.querySelectorAll('button')].find(({ textContent }) =>
       textContent?.includes('Ir para o país'),
     )!;
-    expect(botao.disabled).toBe(true);
-
-    elemento.querySelector('[data-code=AD]')!.dispatchEvent(new MouseEvent('click'));
-    await fixture.whenStable();
     expect(botao.disabled).toBe(true);
 
     elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));

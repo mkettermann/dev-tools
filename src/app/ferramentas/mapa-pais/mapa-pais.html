@@ -38,7 +38,7 @@
       (limpar)="navegar()"
     />
     <p class="fonte">
-      @if (aberto.pais === 'MC') {
+      @if (doOpenStreetMap()) {
         Contorno: © colaboradores do OpenStreetMap, licença ODbL.
       } @else {
         Mapa: Natural Earth, simplificado. Os nomes e as fronteiras servem para localizar.
@@ -90,34 +90,38 @@
 
     @if (uf()) {
       <section class="nivel">
-        <h2 [id]="links().estado" tabindex="-1">
+        <h2 [id]="idDoEstado()" tabindex="-1">
           {{ nomeDoEstado() }}
           @if (cidades().length; as total) {
             <small>{{ total }} {{ total === 1 ? 'cidade' : 'cidades' }}</small>
           }
         </h2>
-        <div class="controles">
-          <ui-select
-            #seletorDeCidade
-            ariaLabel="Cidade"
-            textEmpty="Escolha uma cidade"
-            [options]="cidades()"
-            [value]="codigoDaCidade()"
-            (valueChange)="escolherCidade($event)"
-          />
-          <ui-button
-            tipo="outlined"
-            iconeNome="x-lg"
-            ariaLabel="Limpar cidade"
-            [disabled]="!codigoDaCidade()"
-            (click)="limparCidade($event)"
-          >
-            Limpar
-          </ui-button>
-        </div>
+        @if (!cidadeUnica()) {
+          <div class="controles">
+            <ui-select
+              #seletorDeCidade
+              ariaLabel="Cidade"
+              textEmpty="Escolha uma cidade"
+              [options]="cidades()"
+              [value]="codigoDaCidade()"
+              (valueChange)="escolherCidade($event)"
+            />
+            <ui-button
+              tipo="outlined"
+              iconeNome="x-lg"
+              ariaLabel="Limpar cidade"
+              [disabled]="!codigoDaCidade()"
+              (click)="limparCidade($event)"
+            >
+              Limpar
+            </ui-button>
+          </div>
+        }
         <div class="colunas">
           <div class="fixo">
-            @if (mapaDoEstado(); as mapa) {
+            @if (cidadeUnica()) {
+              <ng-container [ngTemplateOutlet]="ruasDaCidade" />
+            } @else if (mapaDoEstado(); as mapa) {
               <app-mapa
                 [rotulo]="'Mapa: ' + nomeDoEstado() + '. Pelo teclado, use a lista de cidades.'"
                 [viewBox]="mapa.viewBox"
@@ -144,40 +148,23 @@
               [erro]="estado.error()"
               (tentarDeNovo)="estado.reload()"
             />
+            @if (cidadeUnica()) {
+              <ng-container [ngTemplateOutlet]="fichaDaCidade" />
+            }
           </div>
         </div>
       </section>
     }
 
-    @if (nomeDaCidade()) {
+    @if (nomeDaCidade() && !cidadeUnica()) {
       <section class="nivel">
         <h2 [id]="links().cidade" tabindex="-1">{{ nomeDaCidade() }}</h2>
         <div class="colunas">
           <div class="fixo">
-            @if (areaDaCidade(); as areas) {
-              <app-ruas
-                [rotulo]="'Mapa de ruas: ' + nomeDaCidade()"
-                [areas]="areas"
-                [sede]="sede()"
-              />
-            } @else if (contornos.error(); as erro) {
-              <p role="alert">{{ erro.message }}</p>
-              <ui-button iconeNome="arrow-clockwise" (click)="contornos.reload()">
-                Tentar de novo
-              </ui-button>
-            } @else {
-              <ui-skeleton formato="retangulo" altura="70vh" />
-            }
+            <ng-container [ngTemplateOutlet]="ruasDaCidade" />
           </div>
           <div class="dados">
-            <app-ficha
-              [nome]="nomeDaCidade()"
-              [rotulos]="rotulosDaCidade"
-              [valores]="valoresDaCidade()"
-              [carregando]="cidade.isLoading()"
-              [erro]="cidade.error()"
-              (tentarDeNovo)="cidade.reload()"
-            />
+            <ng-container [ngTemplateOutlet]="fichaDaCidade" />
           </div>
         </div>
       </section>
@@ -187,8 +174,30 @@
       As imagens das ruas vêm do OpenStreetMap, que recebe a área vista.
     </p>
   } @else if (pedido()) {
-    <p role="alert">Este país ainda não tem mapa. Escolha um da lista.</p>
+    <p role="alert">Nenhum país tem este código. Escolha um da lista.</p>
   } @else {
-    <p>Escolha um país da lista. Os menores, como Andorra e Malta, chegam na próxima versão.</p>
+    <p>Escolha um país da lista.</p>
   }
 </app-pagina-ferramenta>
+
+<ng-template #ruasDaCidade>
+  @if (areaDaCidade(); as areas) {
+    <app-ruas [rotulo]="'Mapa de ruas: ' + nomeDaCidade()" [areas]="areas" [sede]="sede()" />
+  } @else if (contornos.error(); as erro) {
+    <p role="alert">{{ erro.message }}</p>
+    <ui-button iconeNome="arrow-clockwise" (click)="contornos.reload()"> Tentar de novo </ui-button>
+  } @else {
+    <ui-skeleton formato="retangulo" altura="70vh" />
+  }
+</ng-template>
+
+<ng-template #fichaDaCidade>
+  <app-ficha
+    [nome]="nomeDaCidade()"
+    [rotulos]="rotulosDaCidade"
+    [valores]="valoresDaCidade()"
+    [carregando]="cidade.isLoading()"
+    [erro]="cidade.error()"
+    (tentarDeNovo)="cidade.reload()"
+  />
+</ng-template>

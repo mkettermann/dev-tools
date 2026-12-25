@@ -3,7 +3,7 @@ import brasil from './mapas/br.svg' with { loader: 'text' };
 /** O único país com o nível das cidades. Os outros vêm de `public/mapas/`, em `abrirPais`. */
 export const MAPA_DO_BRASIL = brasil;
 
-/** Um arquivo por estado, baixado só quando o estado é escolhido. O empacotador exige o caminho escrito por extenso. */
+/** Um arquivo por estado com mais de uma cidade, baixado só quando o estado é escolhido. O empacotador exige o caminho escrito por extenso. */
 const MAPAS_DE_ESTADOS: Readonly<Record<string, () => Promise<{ default: string }>>> = {
   'BR-AC': () => import('./mapas/br-ac.svg', { with: { loader: 'text' } }),
   'BR-AL': () => import('./mapas/br-al.svg', { with: { loader: 'text' } }),
@@ -11,7 +11,6 @@ const MAPAS_DE_ESTADOS: Readonly<Record<string, () => Promise<{ default: string 
   'BR-AP': () => import('./mapas/br-ap.svg', { with: { loader: 'text' } }),
   'BR-BA': () => import('./mapas/br-ba.svg', { with: { loader: 'text' } }),
   'BR-CE': () => import('./mapas/br-ce.svg', { with: { loader: 'text' } }),
-  'BR-DF': () => import('./mapas/br-df.svg', { with: { loader: 'text' } }),
   'BR-ES': () => import('./mapas/br-es.svg', { with: { loader: 'text' } }),
   'BR-GO': () => import('./mapas/br-go.svg', { with: { loader: 'text' } }),
   'BR-MA': () => import('./mapas/br-ma.svg', { with: { loader: 'text' } }),

@@ -1,4 +1,4 @@
-/** Grava os arquivos de `public/mapas/`. Quem lê é `lerDivisoes`, em `divisoes.ts`, da ferramenta Mapa do país. */
+/** Grava os arquivos de `public/mapas/`. Quem lê é `lerPais`, em `contornos.ts`, da ferramenta Mapa do país. */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { type Area, compactarAnel } from './desenho.ts';

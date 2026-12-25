@@ -177,16 +177,19 @@ for (const estado of estados) {
   if (malha.length !== nomes.size || malha.some(({ codigo }) => !nomes.has(codigo))) {
     throw new Error(`A malha e a lista de municípios não batem: ${estado['UF-sigla']}`);
   }
-  const mapa: ReturnType<typeof enquadrar> & { quadro?: string } =
-    estado['UF-sigla'] === 'PE' ? comQuadroDeNoronha(malha) : enquadrar(malha);
-  await salvar(
-    `br-${estado['UF-sigla'].toLowerCase()}`,
-    `viewBox="0 0 ${mapa.largura} ${mapa.altura}"${mapa.quadro ? ` data-quadro="${mapa.quadro}"` : ''}`,
-    mapa.areas.map(
-      ({ codigo, aneis }) =>
-        `<path data-code="${codigo}" data-nome="${nomes.get(codigo)}" d="${desenhar(codigo, aneis)}"/>`,
-    ),
-  );
+  // A tela pula o mapa do Distrito Federal, que só tem Brasília, e vai direto às ruas.
+  if (malha.length > 1) {
+    const mapa: ReturnType<typeof enquadrar> & { quadro?: string } =
+      estado['UF-sigla'] === 'PE' ? comQuadroDeNoronha(malha) : enquadrar(malha);
+    await salvar(
+      `br-${estado['UF-sigla'].toLowerCase()}`,
+      `viewBox="0 0 ${mapa.largura} ${mapa.altura}"${mapa.quadro ? ` data-quadro="${mapa.quadro}"` : ''}`,
+      mapa.areas.map(
+        ({ codigo, aneis }) =>
+          `<path data-code="${codigo}" data-nome="${nomes.get(codigo)}" d="${desenhar(codigo, aneis)}"/>`,
+      ),
+    );
+  }
 
   const contornos = await baixarContornos(estado['UF-id']);
   if (contornos.length !== nomes.size || contornos.some(({ codigo }) => !nomes.has(codigo))) {

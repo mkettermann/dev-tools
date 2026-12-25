@@ -15,7 +15,6 @@ import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { caminhoDoPais, descreverPais, Pais, ROTULOS_DO_PAIS } from '../../compartilhado/pais';
-import { PAISES_COM_MAPA } from '../../compartilhado/paises';
 import { Globo } from './globo';
 import {
   agruparPorContinente,
@@ -55,7 +54,6 @@ export class MapaMundi {
   protected readonly escolhida = computed(() =>
     LUGARES.find(({ codigo }) => codigo === this.codigo()),
   );
-  protected readonly temMapa = computed(() => PAISES_COM_MAPA.includes(this.codigo() ?? ''));
 
   protected readonly consulta = resource({
     params: () => this.codigo(),
@@ -91,7 +89,7 @@ export class MapaMundi {
   }
 
   protected irParaPais(): void {
-    if (this.temMapa()) {
+    if (this.codigo()) {
       this.router.navigate(['/mapa-pais'], { queryParams: { pais: this.codigo() } });
     }
   }

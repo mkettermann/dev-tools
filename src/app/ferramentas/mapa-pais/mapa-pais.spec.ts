@@ -19,6 +19,7 @@ describe('MapaPais', () => {
     vi.stubGlobal('fetch', async (url: URL) => {
       const respostas: Readonly<Record<string, string>> = {
         '/contornos/br-pr.txt': `100000\n4106902 ${anel}\n`,
+        '/contornos/br-df.txt': `100000\n5300108 ${anel}\n`,
         '/mapas/mc.txt': `100000\nMC\t\t\t\t${anel}\n`,
         '/mapas/ar.txt': [
           '100000',
@@ -63,10 +64,12 @@ describe('MapaPais', () => {
     expect(pagina.querySelector('[role=alert]')).toBeNull();
   });
 
-  it('com país sem mapa, avisa e mostra o seletor', async () => {
+  it('com um código que não é de país, avisa e mostra o seletor', async () => {
     const pagina = await abrir('/mapa-pais?pais=XX');
     expect(mapas(pagina)).toHaveLength(0);
-    expect(pagina.querySelector('[role=alert]')?.textContent).toContain('ainda não tem mapa');
+    expect(pagina.querySelector('[role=alert]')?.textContent).toContain(
+      'Nenhum país tem este código',
+    );
   });
 
   it('mostra país, região, estado e cidade, e limpa', async () => {
@@ -140,6 +143,20 @@ describe('MapaPais', () => {
     await TestBed.inject(Router).navigateByUrl('/mapa-pais?pais=BR#estado-XX');
     await harness.fixture.whenStable();
     expect(mapas(pagina)).toHaveLength(1);
+  });
+
+  it('no Distrito Federal, pula o mapa de uma cidade só e mostra as ruas de Brasília', async () => {
+    const pagina = await abrir('/mapa-pais?pais=BR#estado-DF');
+    await vi.waitFor(() => expect(pagina.querySelectorAll('app-ruas')).toHaveLength(1));
+    expect(mapas(pagina)).toHaveLength(2);
+    expect(titulos(pagina)).toEqual(['Distrito Federal', 'Brasília']);
+    expect(pagina.querySelectorAll('ui-select')).toHaveLength(2);
+
+    // O link antigo da cidade leva ao mesmo título.
+    await TestBed.inject(Router).navigateByUrl('/mapa-pais?pais=BR#cidade-DF-5300108');
+    await harness.fixture.whenStable();
+    expect(movidos).toEqual(['#estado-DF Distrito Federal', '#cidade-DF-5300108 Distrito Federal']);
+    expect(titulos(pagina)).toEqual(['Distrito Federal', 'Brasília']);
   });
 
   it('mostra Mônaco sem divisões, e o clique em qualquer parte do mapa leva às ruas', async () => {

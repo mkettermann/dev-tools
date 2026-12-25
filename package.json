@@ -1,13 +1,13 @@
 {
   "name": "dev-tools",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "scripts": {
     "ng": "ng",
     "start": "node scripts/ng.ts serve",
     "build": "node scripts/ng.ts build && node scripts/gerar-paginas.ts",
     "mapas": "node scripts/gerar-mapas.ts",
     "mapas-do-mundo": "node scripts/gerar-mapas-do-mundo.ts",
-    "mapa-monaco": "node scripts/gerar-mapa-monaco.ts",
+    "mapas-do-osm": "node scripts/gerar-mapas-do-osm.ts",
     "conferir-coordenadas": "node scripts/conferir-coordenadas.ts",
     "mapa-mundi": "node scripts/gerar-mapa-mundi.ts",
     "test": "ng test --watch=false && node --test \"scripts/*.test.ts\"",

@@ -12,7 +12,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
-| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com 178 países |
+| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com os 250 lugares do Mapa-múndi |
 
 ## Dados e rede
 
@@ -93,11 +93,13 @@ Cada clique, no mapa ou na lista, leva a tela ao título do nível seguinte e mu
 | Paraná, no mapa da Região Sul | Paraná | `?pais=BR#estado-PR` |
 | Curitiba, no mapa do Paraná | Ruas de Curitiba, com o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
 | Buenos Aires, no mapa da Argentina | Ruas da província, com os dados do país | `?pais=AR#divisao-B` |
+| Distrito Federal, no mapa da Região Centro-Oeste | Ruas de Brasília, com os dados dos dois | `?pais=BR#estado-DF` |
 | Qualquer parte do mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
 
 O último nível é a cidade ou a metrópole: bairros, vilas e outras regiões pequenas não têm mapa. Um país ou uma divisão com
 menos de 500 km² não é subdividido, e o clique leva direto às ruas, como em Mônaco e Singapura. O nível das cidades existe só no
-Brasil: nos outros países, o clique em uma divisão já abre as ruas.
+Brasil: nos outros países, o clique em uma divisão já abre as ruas. Um nível com um item só é pulado, como o do Distrito Federal,
+que só tem Brasília.
 
 ## Mapas do Brasil
 
@@ -106,7 +108,7 @@ da API de localidades. Eles ficam no repositório: nem o build nem o site consul
 malha nova, rode:
 
 ```bash
-npm run mapas  # baixa do IBGE, confere os municípios e regrava os 28 mapas e os 27 contornos
+npm run mapas  # baixa do IBGE, confere os municípios e regrava os 27 mapas e os 27 contornos
 npm run conferir-coordenadas  # confere, na API, se a sede de cada município fica dentro do contorno
 ```
 
@@ -144,18 +146,24 @@ npm run mapas-do-mundo -- AR PT  # só alguns
   do Congo, Serra Leoa, Tanzânia, Tunísia e Vietnã. Elas só serão corrigidas se a fonte publicar as novas.
 - Ilhas muito distantes, como a de Páscoa, ficam fora do desenho, mas continuam no mapa de ruas. As desabitadas da Nova Zelândia
   não estão no arquivo.
-- Para adicionar um país, inclua-o nas tabelas e em `PAISES_COM_MAPA`, em
-  [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts).
+- São 176 países com divisões, com o Brasil, e 74 só com o contorno: os menores que 500 km², os que só têm divisões menores que
+  isso, os que têm uma divisão só, os que não têm divisões na fonte e a Antártida, onde as divisões são reivindicações.
+- Nos arquipélagos espalhados, como Kiribati e Tuvalu, as ilhas pequenas demais para se ver aparecem como círculos.
 
-## Mapa de Mônaco
+## Mapas do OpenStreetMap
 
-O contorno é a união dos bairros do [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do
-OpenStreetMap, porque o limite do país inclui o mar territorial. O arquivo `public/mapas/mc.txt` segue a licença
-[ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT. O contorno inclui a água dos portos.
+O Natural Earth desenha alguns lugares muito pequenos com poucos pontos. O contorno destes 15 vem do
+[OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do OpenStreetMap: Aruba, Curaçao, Gibraltar, Guernsey,
+Ilha Norfolk, Ilhas Pitcairn, Jersey, Mônaco, Montserrat, Niue, São Bartolomeu, São Martinho, Sint Maarten, Tokelau e Vaticano.
 
 ```bash
-npm run mapa-monaco  # baixa do OpenStreetMap e regrava o arquivo
+npm run mapas-do-osm  # baixa do OpenStreetMap e regrava os 15 arquivos
 ```
+
+- Os arquivos `public/mapas/` aw, bl, cw, gg, gi, je, mc, mf, ms, nf, nu, pn, sx, tk e va seguem a licença
+  [ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT.
+- O limite do país no OpenStreetMap inclui o mar territorial. O contorno é a parte dele que fica em terra, pela linha da costa.
+  O de Mônaco é a união dos bairros e inclui a água dos portos.
 
 ## Aplicativo instalável e cache
 
@@ -216,4 +224,4 @@ GitHub Pages. Se um teste falhar, nada é publicado.
 
 ## Licença
 
-[MIT](LICENSE), exceto o mapa de Mônaco, que segue a ODbL.
+[MIT](LICENSE), exceto os [mapas do OpenStreetMap](#mapas-do-openstreetmap), que seguem a ODbL.

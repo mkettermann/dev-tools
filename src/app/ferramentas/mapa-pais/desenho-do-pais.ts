@@ -26,6 +26,9 @@ const MARGEM = 150;
 const DISTANCIA = 400;
 /** Abaixo disso, a área escolhida ganha um ponto. */
 const LADO_PEQUENO = 100;
+/** Se nenhuma ilha chega a este tamanho, o país é um arquipélago espalhado, e as menores viram um círculo com este diâmetro. */
+const LADO_DA_MAIOR_ILHA = LADO / 10;
+const DIAMETRO_DA_ILHA = 120;
 
 /** Retângulo que contém os pontos: menor e maior valor de cada eixo. */
 function medir(aneis: readonly (readonly Ponto[])[]) {
@@ -75,16 +78,19 @@ function projetar(mapa: MapaDoPais, areas: readonly AreaDoPais[]): Projetada[] {
   return visiveis.map(({ area, aneis }) => ({
     area,
     aneis: aneis.map((anel) =>
-      anel.map(([latitude, longitude]): Ponto => {
-        const phi = latitude * radianos;
-        const lambda = longitude * radianos - lambda0;
-        const [seno, cosseno] = [Math.sin(phi), Math.cos(phi)];
-        const k = Math.sqrt(2 / (1 + seno0 * seno + cosseno0 * cosseno * Math.cos(lambda)));
-        return [
-          k * cosseno * Math.sin(lambda),
-          -k * (cosseno0 * seno - seno0 * cosseno * Math.cos(lambda)),
-        ];
-      }),
+      // O contorno da Antártida passa pelo polo só para fechar a área no mapa de ruas.
+      (noPolo ? anel.filter(([latitude]) => Math.abs(latitude) < 90) : anel).map(
+        ([latitude, longitude]): Ponto => {
+          const phi = latitude * radianos;
+          const lambda = longitude * radianos - lambda0;
+          const [seno, cosseno] = [Math.sin(phi), Math.cos(phi)];
+          const k = Math.sqrt(2 / (1 + seno0 * seno + cosseno0 * cosseno * Math.cos(lambda)));
+          return [
+            k * cosseno * Math.sin(lambda),
+            -k * (cosseno0 * seno - seno0 * cosseno * Math.cos(lambda)),
+          ];
+        },
+      ),
     ),
   }));
 }
@@ -150,6 +156,34 @@ export function desenharPais(mapa: MapaDoPais, nomeDoPais: string): DesenhoDoPai
   });
   const projetadas = [...principal.areas((largura - principal.largura) / 2, 0), ...nosQuadros];
 
+  const medirLado = (anel: readonly Ponto[]) => {
+    const { a0, b0, a1, b1 } = medir([anel]);
+    return Math.max(a1 - a0, b1 - b0);
+  };
+  const espalhado = projetadas.every(({ aneis }) =>
+    aneis.every((anel) => medirLado(anel) < LADO_DA_MAIOR_ILHA),
+  );
+  const desenharAneis = (aneis: readonly (readonly Ponto[])[]) => {
+    const raio = DIAMETRO_DA_ILHA / 2;
+    const centros: Ponto[] = [];
+    return aneis
+      .map((anel) => {
+        if (!espalhado || medirLado(anel) >= DIAMETRO_DA_ILHA) {
+          return `M${anel.map((ponto) => ponto.map(numero)).join('L')}Z`;
+        }
+        const { a0, b0, a1, b1 } = medir([anel]);
+        const [x, y] = [(a0 + a1) / 2, (b0 + b1) / 2];
+        // Um círculo serve para as ilhas vizinhas: um sobre o outro viraria um furo.
+        if (centros.some(([a, b]) => Math.hypot(a - x, b - y) < DIAMETRO_DA_ILHA)) {
+          return '';
+        }
+        centros.push([x, y]);
+        const arco = `a${raio},${raio} 0 1 0 `;
+        return `M${numero(x - raio)},${numero(y)}${arco}${2 * raio},0${arco}${-2 * raio},0Z`;
+      })
+      .join('');
+  };
+
   const pontos = new Map<string, { x: number; y: number }>();
   for (const { area, aneis } of projetadas) {
     const { a0, b0, a1, b1 } = medir(aneis);
@@ -157,15 +191,17 @@ export function desenharPais(mapa: MapaDoPais, nomeDoPais: string): DesenhoDoPai
       pontos.set(area.codigo, { x: (a0 + a1) / 2, y: (b0 + b1) / 2 });
     }
   }
+  // Os círculos passam da borda das ilhas.
+  const folga = espalhado ? DIAMETRO_DA_ILHA : 0;
   return {
-    viewBox: `0 0 ${Math.ceil(largura)} ${Math.ceil(altura)}`,
+    viewBox: [-folga, -folga, Math.ceil(largura) + 2 * folga, Math.ceil(altura) + 2 * folga].join(
+      ' ',
+    ),
     quadro: molduras.join('') || null,
     formas: projetadas.map(({ area, aneis }) => ({
       codigo: area.codigo,
       nome: area.nome || nomeDoPais,
-      desenho: aneis
-        .map((anel) => `M${anel.map((ponto) => ponto.map(numero)).join('L')}Z`)
-        .join(''),
+      desenho: desenharAneis(aneis),
     })),
     pontos,
   };
