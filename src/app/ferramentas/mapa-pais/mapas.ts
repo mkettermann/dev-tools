@@ -1,11 +1,7 @@
 import brasil from './mapas/br.svg' with { loader: 'text' };
-import monaco from './mapas/mc.svg' with { loader: 'text' };
 
-/** Mapa de cada país: com os estados ou, nos de `PAISES_PEQUENOS`, só o contorno. As chaves são as de `PAISES_COM_MAPA`. */
-export const MAPAS_DE_PAISES: Readonly<Record<string, string>> = { BR: brasil, MC: monaco };
-
-/** Países com menos de 500 km². Eles não têm divisões: o clique no mapa leva direto às ruas do país inteiro. */
-export const PAISES_PEQUENOS: readonly string[] = ['MC'];
+/** O único país com o nível das cidades. Os outros vêm de `public/mapas/`, em `abrirPais`. */
+export const MAPA_DO_BRASIL = brasil;
 
 /** Um arquivo por estado, baixado só quando o estado é escolhido. O empacotador exige o caminho escrito por extenso. */
 const MAPAS_DE_ESTADOS: Readonly<Record<string, () => Promise<{ default: string }>>> = {

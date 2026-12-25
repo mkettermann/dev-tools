@@ -7,7 +7,7 @@
       [value]="pais()"
       (valueChange)="escolherPais($event)"
     />
-    @if (pais() && !pequeno()) {
+    @if (brasil()) {
       <ui-select
         #seletorDeEstado
         ariaLabel="Estado"
@@ -28,12 +28,30 @@
     }
   </div>
 
-  @if (pequeno()) {
-    <app-pais-pequeno [pais]="pais()!" (ir)="ir($event)" />
+  @if (outroPais.hasValue()) {
+    @let aberto = outroPais.value();
+    <app-outro-pais
+      [pais]="aberto.pais"
+      [mapa]="aberto.mapa"
+      [passo]="passo()"
+      (ir)="ir($event)"
+      (limpar)="navegar()"
+    />
     <p class="fonte">
-      Contorno: © colaboradores do OpenStreetMap, licença ODbL. As imagens das ruas vêm do
-      OpenStreetMap, que recebe a área vista.
+      @if (aberto.pais === 'MC') {
+        Contorno: © colaboradores do OpenStreetMap, licença ODbL.
+      } @else {
+        Mapa: Natural Earth, simplificado. Os nomes e as fronteiras servem para localizar.
+      }
+      As imagens das ruas vêm do OpenStreetMap, que recebe a área vista.
     </p>
+  } @else if (outroPais.error(); as erro) {
+    <p role="alert">{{ erro.message }}</p>
+    <div>
+      <ui-button iconeNome="arrow-clockwise" (click)="outroPais.reload()">Tentar de novo</ui-button>
+    </div>
+  } @else if (outroPais.isLoading()) {
+    <ui-skeleton formato="retangulo" altura="60vh" />
   } @else if (mapa(); as mapa) {
     <!-- Pelo teclado, as listas fazem o mesmo que o clique nos mapas. -->
     <div class="territorios">
@@ -171,6 +189,6 @@
   } @else if (pedido()) {
     <p role="alert">Este país ainda não tem mapa. Escolha um da lista.</p>
   } @else {
-    <p>Por enquanto, estão disponíveis o Brasil e Mônaco.</p>
+    <p>Escolha um país da lista. Outros países chegam nas próximas versões.</p>
   }
 </app-pagina-ferramenta>

@@ -8,8 +8,9 @@
  *
  * Política de cache:
  * - Só entram no cache os arquivos do próprio site listados no build. Nenhuma outra resposta é guardada.
- * - Cada versão tem o seu cache, baixado por inteiro na instalação. Se um arquivo falhar ou não bater com o hash,
- *   a instalação é descartada e a versão atual continua valendo.
+ * - Cada versão tem o seu cache, completo desde a instalação. O arquivo que não mudou é copiado do cache anterior, depois
+ *   de conferir o hash, e os outros são baixados. Se um falhar ou não bater com o hash, a instalação é descartada e a versão
+ *   atual continua valendo.
  * - Os arquivos listados vêm do cache. O que não está na lista segue para a rede, sem ser guardado.
  * - A versão nova assume quando a página pede, logo após o download, e a página recarrega sozinha em seguida.
  */
@@ -22,11 +23,38 @@ const RAIZ = new URL(self.registration.scope);
 
 const enderecoDe = (caminho) => new URL(caminho, RAIZ).href;
 
+async function calcularHash(resposta) {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', await resposta.arrayBuffer()));
+  return `sha256-${btoa(String.fromCharCode(...bytes))}`;
+}
+
+/** O mesmo arquivo em uma versão anterior, se o conteúdo ainda for o desta. */
+async function reaproveitar(anteriores, caminho, integrity) {
+  for (const cache of anteriores) {
+    const guardada = await cache.match(enderecoDe(caminho), { ignoreVary: true });
+    if (guardada && (await calcularHash(guardada.clone())) === integrity) {
+      return guardada;
+    }
+  }
+  return undefined;
+}
+
 async function instalar() {
+  const nomes = await caches.keys();
+  const anteriores = await Promise.all(
+    nomes
+      .filter((nome) => nome.startsWith(PREFIXO) && nome !== CACHE)
+      .map((nome) => caches.open(nome)),
+  );
   const cache = await caches.open(CACHE);
   try {
     await Promise.all(
       Object.entries(CONFIG.arquivos).map(async ([caminho, integrity]) => {
+        const guardada = await reaproveitar(anteriores, caminho, integrity);
+        if (guardada) {
+          await cache.put(enderecoDe(caminho), guardada);
+          return;
+        }
         // `no-cache` confere com o servidor: o GitHub Pages deixa o navegador reutilizar arquivos por 10 minutos.
         const resposta = await fetch(enderecoDe(caminho), {
           integrity,

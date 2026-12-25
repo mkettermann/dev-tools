@@ -1,10 +1,10 @@
-import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
 import {
   caminhoDaCidade,
   caminhoDoEstado,
   Cidade,
   criarLink,
   descreverCidade,
+  descreverDivisao,
   descreverEstado,
   Estado,
   lerLink,
@@ -13,7 +13,7 @@ import {
   ROTULOS_DA_CIDADE,
   ROTULOS_DO_ESTADO,
 } from './mapa-pais.logica';
-import { abrirMapaDoEstado, MAPAS_DE_PAISES, PAISES_PEQUENOS } from './mapas';
+import { abrirMapaDoEstado, MAPA_DO_BRASIL } from './mapas';
 
 const ESTADO: Estado = {
   uf: 'PR',
@@ -50,18 +50,16 @@ const CIDADE: Cidade = {
 };
 
 describe('lógica do Mapa do país', () => {
-  it('tem o desenho de todos os países oferecidos', () => {
-    expect(Object.keys(MAPAS_DE_PAISES).sort()).toEqual([...PAISES_COM_MAPA].sort());
-  });
-
-  it('tem só o contorno dos países pequenos', () => {
-    for (const pais of PAISES_PEQUENOS) {
-      expect(listar(lerMapa(MAPAS_DE_PAISES[pais]))).toEqual([{ k: pais, v: nomeDoPais(pais) }]);
-    }
-  });
-
   it('cria e lê o link de cada passo, e recusa os outros', () => {
-    for (const link of ['regiao-PR', 'estado-PR', 'pais-MC', 'cidade-PR-4106902']) {
+    for (const link of [
+      'regiao-PR',
+      'estado-PR',
+      'pais-MC',
+      'cidade-PR-4106902',
+      'divisao-B',
+      'divisao-09',
+      'divisao-ARG-1309',
+    ]) {
       expect(criarLink(lerLink(link)!)).toBe(link);
     }
     for (const link of [
@@ -72,13 +70,16 @@ describe('lógica do Mapa do país', () => {
       'estado-PR-1',
       'cidade-PR',
       'xestado-PR',
+      'divisao-',
+      'divisao-b',
+      'divisao-B-',
     ]) {
       expect(lerLink(link)).toBeNull();
     }
   });
 
   it('lê os 27 estados nas cinco regiões', () => {
-    const mapa = lerMapa(MAPAS_DE_PAISES['BR']);
+    const mapa = lerMapa(MAPA_DO_BRASIL);
     expect(Object.fromEntries(mapa.grupos.map((g) => [g.nome, g.formas.length]))).toEqual({
       Norte: 7,
       Nordeste: 9,
@@ -93,7 +94,7 @@ describe('lógica do Mapa do país', () => {
   it('abre o mapa de cada estado, com os 5571 municípios no estado certo', async () => {
     const codigos = new Set<string>();
     const prefixos = new Set<string>();
-    for (const { k } of listar(lerMapa(MAPAS_DE_PAISES['BR']))) {
+    for (const { k } of listar(lerMapa(MAPA_DO_BRASIL))) {
       const cidades = listar(lerMapa(await abrirMapaDoEstado('BR', k)));
       expect(new Set(cidades.map((cidade) => cidade.k.slice(0, 2))).size).toBe(1);
       prefixos.add(cidades[0].k.slice(0, 2));
@@ -117,6 +118,17 @@ describe('lógica do Mapa do país', () => {
   it('pede à API só o que a tela mostra', () => {
     expect(caminhoDoEstado('PR')).toMatch(/^estado\/codigo\/PR\?incluir=capital&campos=num,/);
     expect(caminhoDaCidade('4106902')).toMatch(/^cidade\/codigo\/4106902\?campos=num,/);
+  });
+
+  it('descreve a divisão de outro país, com ou sem código oficial', () => {
+    expect(descreverDivisao({ codigo: 'B', tipo: 'Província' }, 'AR', 'Argentina')).toEqual({
+      Tipo: 'Província',
+      País: 'Argentina',
+      'ISO 3166-2': 'AR-B',
+    });
+    const semCodigo = descreverDivisao({ codigo: 'ARG-1309', tipo: '' }, 'AR', 'Argentina');
+    expect(semCodigo['ISO 3166-2']).toBe('Sem código');
+    expect(semCodigo['Tipo']).toBe('Não informado');
   });
 
   it('descreve o estado', () => {

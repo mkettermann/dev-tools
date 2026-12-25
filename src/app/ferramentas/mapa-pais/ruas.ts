@@ -14,7 +14,7 @@ import type { FeatureGroup, Map as MapaLeaflet } from 'leaflet';
 import estilo from 'leaflet/dist/leaflet.css' with { loader: 'text' };
 import { RUAS_OSM } from '../../catalogo';
 import type { Coordenada } from './contornos';
-import { type AreaNasRuas, enquadrar } from './ruas.logica';
+import { type AreaNasRuas, enquadrar, type Limites } from './ruas.logica';
 
 type Leaflet = typeof import('leaflet/dist/leaflet-src.esm.js');
 
@@ -46,6 +46,8 @@ export class Ruas {
   readonly rotulo = input.required<string>();
   readonly areas = input.required<readonly AreaNasRuas[]>();
   readonly sede = input<Coordenada | null>(null);
+  /** O que mostrar ao abrir. Sem isto, é a maior parte de cada área. */
+  readonly limites = input<Limites | null>(null);
 
   protected readonly falha = signal('');
   private readonly caixa = viewChild.required<ElementRef<HTMLElement>>('caixa');
@@ -88,7 +90,7 @@ export class Ruas {
           .bindTooltip(nome, { sticky: true })
           .addTo(contornos);
       }
-      const limites = enquadrar(areas);
+      const limites = this.limites() ?? enquadrar(areas);
       if (limites) {
         mapa.fitBounds(limites, { animate: false, padding: [16, 16] });
       }

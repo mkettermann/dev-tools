@@ -12,7 +12,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
-| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com o Brasil e Mônaco |
+| Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com 8 países |
 
 ## Dados e rede
 
@@ -44,9 +44,16 @@ A CSP, as páginas por ferramenta, o manifesto e o service worker são criados p
 
 ## Chave da API MasterKey
 
-Os mapas precisam de uma chave, lida da variável `MASTERKEY` no momento do build:
+Os mapas precisam de uma chave, que entra no código no momento do build. Cada uso tem a sua:
 
-- **No computador:** crie um arquivo `.env`, que o Git ignora, com `MASTERKEY=mk_...`.
+| Variável | Tipo na API | Quem usa | Onde fica |
+| --- | --- | --- | --- |
+| `MASTERKEY` | Navegador, com o endereço do site | `npm run build` | Secret do GitHub Actions |
+| `MK-DEV-TOOLS-TEST` | Navegador, com `http://localhost:4200` | `npm start` | `.env` |
+| `MK-DEV-TOOLS-TEST-DEV` | Servidor | `npm run conferir-coordenadas` | `.env` |
+
+- **No computador:** crie um arquivo `.env`, que o Git ignora, com uma linha `MK-DEV-TOOLS-TEST=mk_...` para cada chave de
+  teste. `MASTERKEY` não precisa estar nele: sem ela, o build local funciona, mas não consulta os dados.
 - **No site publicado:** cadastre o Secret `MASTERKEY` em Settings > Secrets and variables > Actions. Para trocar a chave,
   altere o Secret e execute o workflow de publicação em Actions > Publicar no GitHub Pages > Run workflow.
 
@@ -55,10 +62,10 @@ consegue lê-la no JavaScript do site**, e a restrição de endereço não imped
 chave só para este site, com:
 
 - somente o escopo `geografico.ler`;
-- o endereço `https://mkettermann.github.io/dev-tools` liberado, e `http://localhost:4200` só na chave de desenvolvimento;
+- o endereço `https://mkettermann.github.io/dev-tools` liberado, e `http://localhost:4200` só na chave de teste;
 - data de expiração.
 
-Sem a chave, o build funciona, e os mapas avisam que ela não foi configurada.
+Sem a chave, o build funciona, e os mapas avisam que ela não foi configurada. A chave de servidor nunca entra no build.
 
 ## Mapa do mundo
 
@@ -85,11 +92,12 @@ Cada clique, no mapa ou na lista, leva a tela ao título do nível seguinte e mu
 | Paraná, no mapa do Brasil | Região Sul | `?pais=BR#regiao-PR` |
 | Paraná, no mapa da Região Sul | Paraná | `?pais=BR#estado-PR` |
 | Curitiba, no mapa do Paraná | Ruas de Curitiba, com o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
+| Buenos Aires, no mapa da Argentina | Ruas da província, com os dados do país | `?pais=AR#divisao-B` |
 | Qualquer parte do mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
 
 O último nível é a cidade ou a metrópole: bairros, vilas e outras regiões pequenas não têm mapa. Um país ou uma divisão com
-menos de 500 km² não é subdividido, e o clique leva direto às ruas. Hoje, só Mônaco está nesse caso: a menor divisão do Brasil
-com mapa próprio é o Distrito Federal, com 5.761 km².
+menos de 500 km² não é subdividido, e o clique leva direto às ruas, como em Mônaco e Singapura. O nível das cidades existe só no
+Brasil: nos outros países, o clique em uma divisão já abre as ruas.
 
 ## Mapas do Brasil
 
@@ -108,18 +116,35 @@ npm run conferir-coordenadas  # confere, na API, se a sede de cada município fi
 - Na conferência de dezembro de 2026, 5.569 das 5.571 sedes ficaram dentro do contorno. As outras estão a 34 metros
   (Catuji, MG) e 10 metros (Flor da Serra do Sul, PR) da divisa, também na malha completa: é o arredondamento da coordenada.
 - As ilhas oceânicas ficam fora do mapa do país. Em Pernambuco, Fernando de Noronha aparece ampliado em um quadro.
-- Para adicionar um país, inclua o mapa em `mapas.ts`, da ferramenta Mapa do país, e o código ISO 3166-1 alfa-2 em
-  `PAISES_COM_MAPA`, em [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts). O botão do Mapa-múndi passa a
-  valer para ele. Se o país for pequeno, inclua o código também em `PAISES_PEQUENOS`, em `mapas.ts`.
+
+## Mapas dos outros países
+
+Cada país tem um arquivo em [public/mapas/](public/mapas/), com as coordenadas, o nome, o tipo e o código de cada divisão. O
+navegador projeta e desenha o mapa a partir dele, e o Leaflet usa os mesmos pontos sobre as ruas. Os arquivos ficam no cache do
+aplicativo e abrem sem internet.
+
+```bash
+npm run mapas-do-mundo           # baixa o Natural Earth e regrava todos
+npm run mapas-do-mundo -- AR PT  # só alguns
+```
+
+- A fonte é o Natural Earth 1:10m, no mesmo commit do Mapa-múndi. O erro do contorno é de até 500 metros, e menor nos países
+  pequenos.
+- As correções de nomes, códigos e fronteiras, os quadros das divisões distantes e a lista de países ficam em
+  [scripts/mapas-do-mundo.tabelas.ts](scripts/mapas-do-mundo.tabelas.ts). O script falha se houver código repetido, nome ou
+  tipo vazio e divisão sem desenho.
+- O código faz parte do link: depois de publicado, não muda.
+- Para adicionar um país, inclua-o nas tabelas e em `PAISES_COM_MAPA`, em
+  [src/app/compartilhado/paises.ts](src/app/compartilhado/paises.ts).
 
 ## Mapa de Mônaco
 
 O contorno é a união dos bairros do [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores do
-OpenStreetMap, porque o limite do país inclui o mar territorial. Os arquivos `mc.svg` e `mc.txt` seguem a licença
+OpenStreetMap, porque o limite do país inclui o mar territorial. O arquivo `public/mapas/mc.txt` segue a licença
 [ODbL](https://opendatacommons.org/licenses/odbl/), e não a MIT. O contorno inclui a água dos portos.
 
 ```bash
-npm run mapa-monaco  # baixa do OpenStreetMap e regrava os dois arquivos
+npm run mapa-monaco  # baixa do OpenStreetMap e regrava o arquivo
 ```
 
 ## Aplicativo instalável e cache
@@ -132,8 +157,8 @@ O site é um PWA. O [service worker](src/service-worker/sw.js) segue esta polít
 | Endereço desconhecido | Rede primeiro; sem internet, mostra a página não encontrada |
 | Outros sites, outros métodos e arquivos fora da lista | O service worker não interfere nem guarda |
 
-- Cada versão tem o próprio cache (`dev-tools:app:<versão>-<hash>`), baixado por inteiro e conferido por SHA-256. Se um
-  arquivo falhar, a versão nova é descartada, e a atual continua valendo.
+- Cada versão tem o próprio cache (`dev-tools:app:<versão>-<hash>`), completo e conferido por SHA-256. O arquivo que
+  não mudou vem do cache anterior, e só os outros são baixados. Se um falhar, a versão nova é descartada, e a atual continua valendo.
 - A versão nova entra em uso assim que é baixada: todas as abas do site recarregam sozinhas, e um aviso curto mostra
   "Sistema Atualizado". Os caches antigos são apagados nessa hora. O que estiver digitado e não salvo se perde.
 - O navegador busca versão nova ao abrir o site e ao voltar para uma aba aberta, no máximo uma vez por hora.

@@ -1,5 +1,6 @@
 /** Testa a política de cache do service worker com `caches` e `fetch` simulados. */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, test } from 'node:test';
@@ -29,6 +30,9 @@ beforeEach(() => {
     CONFIG,
     URL,
     Response,
+    Uint8Array,
+    btoa,
+    crypto,
     fetch: async (alvo: string | { url: string }, opcoes?: RequestInit) => {
       const url = typeof alvo === 'string' ? alvo : alvo.url;
       pedidos.push({ url, opcoes });
@@ -90,6 +94,32 @@ test('a instalação guarda só os arquivos listados e confere o hash de cada um
     Object.values(CONFIG.arquivos).map((hash) => [hash, 'no-cache']),
   );
   assert.equal(ativacoes, 0, 'a versão nova espera a página pedir');
+});
+
+test('a instalação copia do cache anterior só o arquivo com o mesmo hash', async () => {
+  const hashDe = (texto: string) => `sha256-${createHash('sha256').update(texto).digest('base64')}`;
+  const original = CONFIG.arquivos['index.html'];
+  CONFIG.arquivos['index.html'] = hashDe('igual');
+  try {
+    caches.set(
+      'dev-tools:app:1',
+      new Map([
+        [`${RAIZ}index.html`, new Response('igual')],
+        [`${RAIZ}404.html`, new Response('mudou')],
+      ]),
+    );
+    caches.set('outro-site', new Map([[`${RAIZ}jwt/index.html`, new Response('de outro site')]]));
+    await disparar('install');
+  } finally {
+    CONFIG.arquivos['index.html'] = original;
+  }
+  assert.deepEqual(
+    pedidos.map(({ url }) => url),
+    [`${RAIZ}jwt/index.html`, `${RAIZ}404.html`],
+  );
+  assert.equal(await (await pedir(''))?.text(), 'igual');
+  assert.equal(caches.get('dev-tools:app:2')!.size, 3);
+  assert.equal(caches.get('dev-tools:app:1')!.size, 2, 'a versão atual continua inteira');
 });
 
 test('uma instalação incompleta é descartada sem afetar a versão atual', async () => {

@@ -19,9 +19,10 @@ em português do Brasil, com acentuação correta.
 3. **O repositório é público.** Nunca inclua tokens, credenciais, nomes de empresas, URLs internas ou dados pessoais,
    nem em testes, exemplos ou commits. Use dados fictícios (`example.com`, `Fulano de Tal`).
 4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
-5. **A chave da API vem da variável `MASTERKEY`** (`.env` local ou Secret do GitHub Actions) e entra no build por
-   `scripts/ng.ts`. Ela fica legível no site publicado: só pode ter o escopo `geografico.ler`. Nunca a exiba em saída de
-   comando.
+5. **As chaves da API vêm de variáveis, uma por uso:** `MASTERKEY` é a de produção, no Secret do GitHub Actions;
+   `MK-DEV-TOOLS-TEST`, no `.env`, é a do `npm start`; `MK-DEV-TOOLS-TEST-DEV`, no `.env`, é de servidor, só para scripts, e
+   nunca entra no build. As de navegador ficam legíveis no JavaScript: só podem ter o escopo `geografico.ler`. Nunca exiba
+   uma chave em saída de comando, nem o conteúdo do `.env`.
 6. **URL publicada não muda.** Se um slug precisar mudar, o antigo continua redirecionando.
 
 ## Arquitetura
@@ -36,8 +37,8 @@ em português do Brasil, com acentuação correta.
   usados pelas ferramentas de mapa.
 - `src/app/compartilhado/pais.ts`: dados de um país na API, usados pelas duas ferramentas de mapa.
 - `src/app/ferramentas/mapa-pais/`: a parte da URL depois do `#` é a única fonte do lugar escolhido e o `id` do título para
-  onde a tela vai. `ruas.ts` é o Leaflet, `pais-pequeno.ts` atende os países com menos de 500 km² e `contornos.ts` lê os arquivos
-  de `public/contornos/`.
+  onde a tela vai. `ruas.ts` é o Leaflet, `outro-pais.ts` atende todos os países menos o Brasil, `contornos.ts` lê os arquivos
+  de `public/contornos/` e `public/mapas/`, e `desenho-do-pais.ts` projeta e desenha os de `public/mapas/`.
 - Limite das divisões no Mapa do país: o último nível é a cidade ou a metrópole. Não crie mapa de bairro, vila, território
   tribal nem de outra região menor. País ou divisão com menos de 500 km² não é subdividido: o clique leva direto às ruas.
 - Expansão do Mapa do país para o mundo: siga as regras e as fases do [PLANO-MAPAS.md](PLANO-MAPAS.md).
@@ -47,9 +48,11 @@ em português do Brasil, com acentuação correta.
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
   ferramenta não importa outra.
-- `scripts/ng.ts`: executa o Angular CLI com a chave da API. É o que `npm start` e `npm run build` usam.
+- `scripts/ng.ts`: executa o Angular CLI com a chave da API, lida por `scripts/chave.ts`. É o que `npm start` e `npm run build` usam.
 - `scripts/gerar-mapas.ts`: baixa do IBGE os mapas e os contornos do Brasil. Roda à mão, com `npm run mapas`: não edite os
   arquivos gerados. Depois, rode `npm run conferir-coordenadas`.
+- `scripts/gerar-mapas-do-mundo.ts`: gera os arquivos de `public/mapas/` com o Natural Earth. Roda à mão, com
+  `npm run mapas-do-mundo`: não edite os arquivos gerados. As correções vão em `mapas-do-mundo.tabelas.ts`.
 - `scripts/gerar-mapa-monaco.ts`: baixa do OpenStreetMap o contorno de Mônaco. Roda à mão, com `npm run mapa-monaco`.
 - `scripts/gerar-mapa-mundi.ts`: baixa do Natural Earth o Mapa-múndi e o simplifica com o `mapshaper`. Roda à mão, com
   `npm run mapa-mundi`: não edite o SVG gerado.

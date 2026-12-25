@@ -15,10 +15,21 @@ describe('MapaPais', () => {
     Element.prototype.scrollIntoView = function (this: Element) {
       movidos.push(`#${this.id} ${this.textContent!.trim().split(/\s{2,}|\n/)[0]}`);
     };
-    vi.stubGlobal(
-      'fetch',
-      async () => new Response('100000\n4106902 _p~iF~ps|U_ulLnnqC_mqNvxq`@\n'),
-    );
+    const anel = '_p~iF~ps|U_ulLnnqC_mqNvxq`@';
+    vi.stubGlobal('fetch', async (url: URL) => {
+      const respostas: Readonly<Record<string, string>> = {
+        '/contornos/br-pr.txt': `100000\n4106902 ${anel}\n`,
+        '/mapas/mc.txt': `100000\nMC\t\t\t\t${anel}\n`,
+        '/mapas/ar.txt': [
+          '100000',
+          `B\tBuenos Aires\tProvíncia\t\t${anel}`,
+          `V\tTerra do Fogo\tProvíncia\t1\t${anel}`,
+        ].join('\n'),
+      };
+      return new Response(respostas[url.pathname] ?? '', {
+        status: url.pathname in respostas ? 200 : 404,
+      });
+    });
   });
 
   afterEach(() => {
@@ -53,7 +64,7 @@ describe('MapaPais', () => {
   });
 
   it('com país sem mapa, avisa e mostra o seletor', async () => {
-    const pagina = await abrir('/mapa-pais?pais=AR');
+    const pagina = await abrir('/mapa-pais?pais=XX');
     expect(mapas(pagina)).toHaveLength(0);
     expect(pagina.querySelector('[role=alert]')?.textContent).toContain('ainda não tem mapa');
   });
@@ -146,6 +157,44 @@ describe('MapaPais', () => {
       [...pagina.querySelectorAll('button')].find((b) => b.textContent?.includes('Ver as ruas')),
     );
     expect(movidos).toEqual(Array(3).fill('#pais-MC Ruas de Mônaco'));
+  });
+
+  it('mostra as divisões de outro país, com o mesmo efeito no clique, na lista e no link', async () => {
+    const pagina = await abrir('/mapa-pais?pais=ar');
+    expect(mapas(pagina)).toHaveLength(1);
+    expect(pagina.querySelectorAll('app-ruas')).toHaveLength(0);
+    expect(pagina.textContent).toContain('2 divisões');
+    expect(pagina.textContent).toContain(
+      'Em quadros, fora do lugar e da escala reais: Terra do Fogo.',
+    );
+
+    await clicar(pagina.querySelector('[data-code=B]'));
+    expect(endereco()).toBe('/mapa-pais?pais=ar#divisao-B');
+    expect(titulos(pagina)).toEqual(['Buenos Aires', 'Argentina']);
+    expect(pagina.querySelector('dl')?.textContent).toContain('AR-B');
+    expect(movidos).toEqual(['#divisao-B Buenos Aires']);
+
+    const limpar = [...pagina.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Limpar'),
+    );
+    await clicar(limpar);
+    expect(endereco()).toBe('/mapa-pais?pais=ar');
+    expect(titulos(pagina)).toEqual([]);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Divisão');
+  });
+
+  it('abre direto pelo link da divisão e ignora a que não existe', async () => {
+    const pagina = await abrir('/mapa-pais?pais=AR#divisao-V');
+    await vi.waitFor(() => expect(movidos).toEqual(['#divisao-V Terra do Fogo']));
+    await TestBed.inject(Router).navigateByUrl('/mapa-pais?pais=AR#divisao-Z');
+    await harness.fixture.whenStable();
+    expect(mapas(pagina)).toHaveLength(1);
+    expect(titulos(pagina)).toEqual([]);
+  });
+
+  it('avisa quando o mapa do país não abre', async () => {
+    const pagina = await abrir('/mapa-pais?pais=PT');
+    expect(pagina.querySelector('[role=alert]')?.textContent).toContain('não abriu');
   });
 
   it('volta ao seletor quando o país sai da URL', async () => {

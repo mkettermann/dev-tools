@@ -105,31 +105,32 @@ function compactar(numero: number): string {
   return texto + String.fromCharCode(resto + 63);
 }
 
+/** Escreve um anel em latitude e longitude. O último ponto repete o primeiro e fica de fora: quem desenha já fecha. */
+export function compactarAnel(anel: Anel, escala: number): string {
+  let anterior: Ponto = [0, 0];
+  return anel
+    .slice(0, -1)
+    .map(([longitude, latitude]) => {
+      const ponto: Ponto = [Math.round(longitude * escala), Math.round(latitude * escala)];
+      const passo = compactar(ponto[1] - anterior[1]) + compactar(ponto[0] - anterior[0]);
+      anterior = ponto;
+      return passo;
+    })
+    .join('');
+}
+
 /**
  * Grava os contornos reais, em latitude e longitude, que o Leaflet desenha sobre as ruas. A primeira linha traz a escala
- * e as outras, o código e os anéis de cada área. Quem lê é `lerContornos`, em `mapa-pais.logica.ts`.
+ * e as outras, o código e os anéis de cada área. Quem lê é `lerContornos`, em `contornos.ts`.
  */
 export async function salvarContornos(
   nome: string,
   escala: number,
   areas: readonly Area[],
 ): Promise<void> {
-  const linhas = areas.map(({ codigo, aneis }) => {
-    const textos = aneis.map((anel) => {
-      let anterior: Ponto = [0, 0];
-      // O último ponto repete o primeiro: o Leaflet já fecha.
-      return anel
-        .slice(0, -1)
-        .map(([longitude, latitude]) => {
-          const ponto: Ponto = [Math.round(longitude * escala), Math.round(latitude * escala)];
-          const passo = compactar(ponto[1] - anterior[1]) + compactar(ponto[0] - anterior[0]);
-          anterior = ponto;
-          return passo;
-        })
-        .join('');
-    });
-    return [codigo, ...textos].join(' ');
-  });
+  const linhas = areas.map(({ codigo, aneis }) =>
+    [codigo, ...aneis.map((anel) => compactarAnel(anel, escala))].join(' '),
+  );
   const texto = [escala, ...linhas].join('\n') + '\n';
   await writeFile(join(PASTA_DOS_CONTORNOS, `${nome}.txt`), texto);
   console.log(`Gerado: contornos/${nome}.txt (${Math.round(texto.length / 1024)} kB)`);

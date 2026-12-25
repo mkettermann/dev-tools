@@ -61,15 +61,14 @@ do mundo somam 3,9 MB, ou 1,6 MB compactadas. Hoje, o site guarda cerca de 3 MB 
 
 ## Fases
 
-### Fase 1, versão 1.14.0: base e piloto
+### Fase 1, versão 1.14.0: base e piloto (concluída)
 
 - `scripts/gerar-mapas-do-mundo.ts`, com as tabelas de correção em um arquivo à parte, e o comando `npm run mapas-do-mundo`.
   Ele falha se houver código repetido, nome vazio ou área sem desenho.
 - Leitura, projeção e desenho no navegador, em `mapa-pais.logica.ts`, com testes.
 - Tela do país com divisões: mapa, lista com o mesmo efeito do clique, ruas e dados. O Brasil continua como está.
 - Service worker com reaproveitamento por hash, com testes.
-- `npm run conferir-coordenadas` usa a API fora do navegador, e a chave nova só aceita navegador. Precisa de uma chave própria,
-  só no `.env`, ou deixa de consultar a API.
+- `npm run conferir-coordenadas` usa uma chave de servidor própria, `MK-DEV-TOOLS-TEST-DEV`, só no `.env`.
 - Seis países, um por dificuldade: Argentina (simples), Estados Unidos (180° e Alasca), Reino Unido (agrupamento), Portugal
   (ilhas), Ucrânia (Crimeia) e Singapura (sem divisões).
 

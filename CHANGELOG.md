@@ -9,6 +9,50 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.14.0 (2026-12-25)
+
+O Mapa do país começa a chegar ao mundo inteiro: Argentina, Estados Unidos, Portugal, Reino Unido, Singapura e Ucrânia.
+
+### Adicionado
+
+- Mapa das divisões de cinco países novos. Clicar em uma, ou escolher na lista, abre as ruas dela, com o tipo, o código
+  ISO 3166-2 e os dados do país ao lado. O link `?pais=AR#divisao-B` pode ser salvo ou compartilhado.
+- Singapura, só com o contorno: o clique leva às ruas do país inteiro, como em Mônaco.
+- Alasca, Havaí, Açores e Madeira aparecem em quadros abaixo do mapa. Uma divisão pequena demais para se ver, como o Distrito
+  de Colúmbia, ganha um ponto quando é escolhida.
+- Os mapas novos abrem sem internet. Só as ruas e os dados do país precisam dela.
+
+### Alterado
+
+- Ao atualizar o site, o aplicativo baixa só os arquivos que mudaram. Os outros vêm da versão anterior, depois de conferidos.
+- Mônaco usa o mesmo formato de arquivo dos países novos e também abre sem internet.
+- Para quem desenvolve: `npm start` usa a chave `MK-DEV-TOOLS-TEST`, e `npm run conferir-coordenadas`, a chave de servidor
+  `MK-DEV-TOOLS-TEST-DEV`. `MASTERKEY` é só a do site publicado.
+
+### Corrigido
+
+- No `npm start`, o Mapa do país não abria, porque o servidor de desenvolvimento não carregava o estilo do Leaflet. O site
+  publicado não tinha esse problema.
+
+### Validação da versão anterior (1.13.0)
+
+No site publicado, com o Chrome, passaram: clique em Mônaco fora do contorno, botão Ver as ruas pelo teclado, link direto para
+Curitiba e dados da API no Paraná e em Curitiba. O restante continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.13.0 aberta, a publicação da 1.14.0 recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
+      por 3 segundos.
+- [ ] Argentina, Estados Unidos, Portugal, Reino Unido e Ucrânia abrem pelo clique, pela lista e pelo link da divisão.
+- [ ] Singapura e Mônaco levam às ruas do país inteiro.
+- [ ] Os dados do país aparecem ao lado das ruas, com a chave de produção.
+- [ ] Sem internet, depois da primeira visita, os mapas dos países abrem.
+- [ ] No Brasil, a sequência país, região, estado e cidade continua igual.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.13.0 (2026-12-25)
 
 O Mapa do país para no nível da cidade: bairros e outras regiões pequenas não têm mais mapa.

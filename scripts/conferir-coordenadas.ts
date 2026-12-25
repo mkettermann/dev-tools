@@ -1,16 +1,23 @@
 /**
  * Confere se a sede de cada município, na API MasterKey, fica dentro do contorno que o Mapa do país mostra. Rode com
  * `npm run conferir-coordenadas` depois de `npm run mapas` ou de uma mudança nas coordenadas da API.
+ * Precisa da chave `MK-DEV-TOOLS-TEST-DEV`, de servidor: as outras só funcionam no navegador.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { API_MASTERKEY } from '../src/app/catalogo.ts';
 import { type Coordenada, lerContornos } from '../src/app/ferramentas/mapa-pais/contornos.ts';
-import { chave } from './chave.ts';
+import { lerChave, temFormatoDeChave } from './chave.ts';
 import { PASTA_DOS_CONTORNOS } from './desenho.ts';
 
 /** Em metros. A API arredonda a coordenada, e o contorno é simplificado: perto da divisa, isso não é erro. */
 const MARGEM = 100;
+
+const chave = lerChave('MK-DEV-TOOLS-TEST-DEV');
+if (!temFormatoDeChave(chave)) {
+  console.error('Cadastre no .env a chave MK-DEV-TOOLS-TEST-DEV, de servidor (mk_...).');
+  process.exit(1);
+}
 
 interface Cidade {
   readonly num: string;

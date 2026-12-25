@@ -17,7 +17,7 @@ import { devolverFoco } from '../../compartilhado/foco';
 import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { nomeDoPais, PAISES_COM_MAPA } from '../../compartilhado/paises';
-import { abrirContornos } from './contornos';
+import { abrirContornos, abrirPais } from './contornos';
 import {
   caminhoDaCidade,
   caminhoDoEstado,
@@ -34,9 +34,9 @@ import {
   ROTULOS_DA_CIDADE,
   ROTULOS_DO_ESTADO,
 } from './mapa-pais.logica';
-import { abrirMapaDoEstado, MAPAS_DE_PAISES, PAISES_PEQUENOS } from './mapas';
+import { abrirMapaDoEstado, MAPA_DO_BRASIL } from './mapas';
 import { moverPara } from './mover';
-import { PaisPequeno } from './pais-pequeno';
+import { OutroPais } from './outro-pais';
 import { Ruas } from './ruas';
 
 @Component({
@@ -44,8 +44,8 @@ import { Ruas } from './ruas';
   imports: [
     Ficha,
     Mapa,
+    OutroPais,
     PaginaFerramenta,
-    PaisPequeno,
     Ruas,
     UiButton,
     UiCard,
@@ -60,33 +60,38 @@ export class MapaPais {
   private readonly router = inject(Router);
   private readonly rota = inject(ActivatedRoute);
   private readonly parametros = toSignal(this.rota.queryParamMap, { requireSync: true });
-  /** O que vem depois do `#`. É a única fonte do estado e da cidade: recarregar, voltar e compartilhar funcionam. */
+  /** O que vem depois do `#`. É a única fonte do lugar escolhido no país: recarregar, voltar e compartilhar funcionam. */
   private readonly link = toSignal(this.rota.fragment, { requireSync: true });
-  private readonly passo = computed(() => lerLink(this.link()));
+  protected readonly passo = computed(() => lerLink(this.link()));
 
   protected readonly paises = PAISES_COM_MAPA.map((codigo) => ({
     k: codigo,
     v: nomeDoPais(codigo),
-  }));
+  })).sort((a, b) => a.v.localeCompare(b.v, 'pt-BR'));
   protected readonly pedido = computed(() => this.parametros().get('pais')?.toUpperCase());
   /** Só existe para país com mapa. */
   protected readonly pais = computed(() =>
     PAISES_COM_MAPA.find((codigo) => codigo === this.pedido()),
   );
-  protected readonly pequeno = computed(() => PAISES_PEQUENOS.includes(this.pais() ?? ''));
+  protected readonly brasil = computed(() => this.pais() === 'BR');
   protected readonly nomeDoPais = computed(() => {
     const pais = this.pais();
     return pais ? nomeDoPais(pais) : '';
   });
 
-  protected readonly mapa = computed(() => {
-    const pais = this.pais();
-    return pais ? lerMapa(MAPAS_DE_PAISES[pais]) : null;
+  /** O mapa dos outros países. Fica aqui, e não no componente deles, para a tela só ir ao título depois que ele abre. */
+  protected readonly outroPais = resource({
+    params: () => (this.brasil() ? undefined : this.pais()),
+    loader: async ({ params, abortSignal }) => ({
+      pais: params,
+      mapa: await abrirPais(params, abortSignal),
+    }),
   });
+
+  protected readonly mapa = computed(() => (this.brasil() ? lerMapa(MAPA_DO_BRASIL) : null));
   protected readonly estados = computed(() => {
     const mapa = this.mapa();
-    // O país pequeno não tem estados: a única área do mapa é ele mesmo.
-    return mapa && !this.pequeno() ? listar(mapa) : [];
+    return mapa ? listar(mapa) : [];
   });
 
   protected readonly uf = computed(() => {
@@ -186,6 +191,7 @@ export class MapaPais {
   constructor() {
     afterRenderEffect(() => {
       this.links();
+      this.outroPais.status();
       const destino = this.destino();
       if (destino && moverPara(destino)) {
         this.destino.set(null);
@@ -207,7 +213,7 @@ export class MapaPais {
     }
   }
 
-  private navegar(fragment?: string): void {
+  protected navegar(fragment?: string): void {
     this.router.navigate([], { queryParamsHandling: 'preserve', fragment });
   }
 

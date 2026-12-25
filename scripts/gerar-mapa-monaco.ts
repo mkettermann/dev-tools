@@ -1,24 +1,13 @@
 /**
- * Baixa do OpenStreetMap o contorno de Mônaco e gera o SVG e o contorno da ferramenta Mapa do país. Rode com
+ * Baixa do OpenStreetMap o contorno de Mônaco e gera o arquivo da ferramenta Mapa do país. Rode com
  * `npm run mapa-monaco` só quando o território mudar: nem o build nem o site consultam o Overpass.
  *
  * O limite do país no OpenStreetMap inclui o mar territorial. Por isso, o contorno é a união dos 7 bairros e dos 2 setores
  * reservados da Ordonnance Souveraine nº 4.481, de 2013, que não aparecem no resultado.
  */
-import { mkdir } from 'node:fs/promises';
 import mapshaper from 'mapshaper';
-import {
-  type Anel,
-  type Area,
-  desenhar,
-  enquadrar,
-  PASTA_DOS_CONTORNOS,
-  PASTA_DOS_MAPAS,
-  type Ponto,
-  projetar,
-  salvar,
-  salvarContornos,
-} from './desenho.ts';
+import type { Anel, Area, Ponto } from './desenho.ts';
+import { salvarMapa } from './mapa-do-pais.ts';
 
 const OVERPASS = 'https://overpass-api.de/api/interpreter';
 
@@ -27,8 +16,8 @@ const PAIS = 'MC';
 /** Partes que o Overpass tem de devolver, em ISO 3166-2. */
 const BAIRROS = 'MC-CO MC-FO MC-JE MC-LA MC-MC MC-MG MC-MO MC-SD MC-VR';
 
-/** Cinco casas decimais, cerca de um metro: o país inteiro tem 3 km. */
-const ESCALA = 100_000;
+/** Em metros. O contorno não é simplificado: o país inteiro tem 3 km. */
+const TOLERANCIA = 1;
 
 interface Relacao {
   readonly tags: Readonly<Record<string, string>>;
@@ -111,16 +100,5 @@ async function unir(partes: readonly Area[]): Promise<Area> {
   };
 }
 
-const areas = [await unir(bairros)];
-await mkdir(PASTA_DOS_MAPAS, { recursive: true });
-await mkdir(PASTA_DOS_CONTORNOS, { recursive: true });
-const mapa = enquadrar(projetar(areas));
-await salvar(
-  'mc',
-  `viewBox="0 0 ${mapa.largura} ${mapa.altura}"`,
-  mapa.areas.map(
-    ({ codigo, aneis }) =>
-      `<path data-code="${codigo}" data-nome="Mônaco" d="${desenhar(codigo, aneis)}"/>`,
-  ),
-);
-await salvarContornos('mc', ESCALA, areas);
+const areas = [{ ...(await unir(bairros)), nome: '', tipo: '', quadro: 0 }];
+await salvarMapa(PAIS, TOLERANCIA, areas);

@@ -1,22 +1,31 @@
 /**
- * Executa o Angular CLI com a chave da API MasterKey, lida da variável de ambiente `MASTERKEY` ou do `.env`.
+ * Executa o Angular CLI com a chave da API MasterKey: `MK-DEV-TOOLS-TEST` no `npm start` e `MASTERKEY` no build.
  * A chave vai para o JavaScript publicado e pode ser lida por qualquer visitante: use só uma chave com o
  * escopo `geografico.ler`.
  */
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { chave } from './chave.ts';
+import { lerChave, temFormatoDeChave } from './chave.ts';
 
 const RAIZ = join(import.meta.dirname, '..');
+const NO_GITHUB = Boolean(process.env['GITHUB_ACTIONS']);
 
-if (chave && !/^mk_[\w-]+$/.test(chave)) {
+const nome = process.argv[2] === 'serve' ? 'MK-DEV-TOOLS-TEST' : 'MASTERKEY';
+let chave = lerChave(nome);
+if (chave && !temFormatoDeChave(chave)) {
   // Não mostra o valor: a saída do build é pública no GitHub Actions.
-  console.error('A variável MASTERKEY não tem o formato de uma chave da API (mk_...).');
-  process.exit(1);
+  const aviso = `A variável ${nome} não tem o formato de uma chave da API (mk_...).`;
+  if (NO_GITHUB) {
+    console.error(aviso);
+    process.exit(1);
+  }
+  // No computador, a chave de produção pode ser só um texto de exemplo.
+  console.warn(aviso);
+  chave = '';
 }
 if (!chave) {
-  const aviso = 'Sem a variável MASTERKEY, os mapas não conseguem consultar os dados.';
-  console.warn(process.env['GITHUB_ACTIONS'] ? `::warning::${aviso}` : aviso);
+  const aviso = `Sem a chave ${nome}, os mapas não conseguem consultar os dados.`;
+  console.warn(NO_GITHUB ? `::warning::${aviso}` : aviso);
 }
 
 const { status } = spawnSync(

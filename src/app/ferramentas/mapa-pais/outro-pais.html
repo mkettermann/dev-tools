@@ -1,0 +1,94 @@
+<section>
+  <h2>
+    {{ nome() }}
+    @if (divisoes().length; as total) {
+      <small>{{ total }} divisões</small>
+    }
+  </h2>
+  <!-- Pelo teclado, a lista ou o botão faz o mesmo que o clique no mapa. -->
+  @if (divisoes().length) {
+    <div class="controles">
+      <ui-select
+        #seletor
+        ariaLabel="Divisão"
+        textEmpty="Escolha uma divisão"
+        [options]="divisoes()"
+        [value]="area()?.codigo"
+        (valueChange)="escolher($event)"
+      />
+      <ui-button
+        tipo="outlined"
+        iconeNome="x-lg"
+        ariaLabel="Limpar divisão"
+        [disabled]="!area()"
+        (click)="limparDivisao($event)"
+      >
+        Limpar
+      </ui-button>
+    </div>
+    <app-mapa
+      [rotulo]="'Mapa: ' + nome() + '. Pelo teclado, use a lista de divisões.'"
+      [viewBox]="desenho().viewBox"
+      [quadro]="desenho().quadro"
+      [grupos]="grupos()"
+      [codigo]="area()?.codigo"
+      [ponto]="ponto()"
+      (clicada)="escolher($event)"
+    />
+    @if (nosQuadros(); as nomes) {
+      <p>Em quadros, fora do lugar e da escala reais: {{ nomes }}.</p>
+    }
+  } @else {
+    <div class="controles">
+      <ui-button tipo="outlined" iconeNome="arrow-down" (click)="ir.emit(link())"
+        >Ver as ruas</ui-button
+      >
+    </div>
+    <app-mapa
+      class="atalho"
+      [rotulo]="'Mapa: ' + nome() + '. Pelo teclado, use o botão Ver as ruas.'"
+      [viewBox]="desenho().viewBox"
+      [grupos]="grupos()"
+      [codigo]="pais()"
+      (click)="ir.emit(link())"
+    />
+  }
+  @if (mapa().limites.length) {
+    <p>Este mapa não mostra as ilhas distantes, que aparecem no mapa de ruas.</p>
+  }
+</section>
+
+@if (area()) {
+  <section class="nivel">
+    <h2 [id]="link()" tabindex="-1">
+      {{ divisoes().length ? nomeDaArea() : 'Ruas de ' + nome() }}
+    </h2>
+    <div class="colunas">
+      <div class="fixo">
+        <app-ruas
+          [rotulo]="'Mapa de ruas: ' + nomeDaArea()"
+          [areas]="nasRuas()"
+          [limites]="limites()"
+        />
+      </div>
+      <div class="dados">
+        @if (divisoes().length) {
+          <app-ficha
+            [nome]="nomeDaArea()"
+            [rotulos]="rotulosDaDivisao"
+            [valores]="valoresDaDivisao()"
+            [carregando]="false"
+          />
+        }
+        <app-ficha
+          [nome]="nome()"
+          [rotulos]="rotulosDoPais"
+          [valores]="valoresDoPais()"
+          [carregando]="consulta.isLoading()"
+          [erro]="consulta.error()"
+          (tentarDeNovo)="consulta.reload()"
+        />
+      </div>
+    </div>
+  </section>
+}

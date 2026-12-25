@@ -5,10 +5,11 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import mapshaper from 'mapshaper';
+import type { Anel, Ponto } from './desenho.ts';
+import { lerAneis, type Poligonos, reunirPaises } from './natural-earth.ts';
 
-/** Commit fixo, para o resultado ser sempre o mesmo. */
-const NATURAL_EARTH =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson';
+type AreaDoPais = Poligonos<{ readonly codigo: string }>;
+
 const DESTINO = join(import.meta.dirname, '../src/app/ferramentas/mapa-mundi/mapa-mundi.svg');
 
 /** Parte dos pontos originais que fica. Com mais, a esfera gira com menos fluidez. */
@@ -33,57 +34,6 @@ const LUGARES: Readonly<Record<string, string>> = {
   Oceania: 'AS AU CC CK CX FJ FM GU HM KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS',
 };
 const CODIGOS = Object.values(LUGARES).flatMap((codigos) => codigos.split(' '));
-
-/** Países que seguem a camada com a visão da Ucrânia, que coincide com a da API: Crimeia, Saara Ocidental, Somália e Chipre. */
-const DA_VISAO_UCRANIANA = ['CY', 'EH', 'IN', 'MA', 'RU', 'SO', 'UA'];
-
-/** Áreas que o Natural Earth separa, sem código ISO, e o país que fica com elas. */
-const AREAS_SEM_CODIGO: Readonly<Record<string, string>> = {
-  KNX: 'KR',
-  KNZ: 'KP',
-  SYU: 'SY',
-  USG: 'CU',
-};
-
-type Ponto = readonly [number, number];
-type Anel = readonly Ponto[];
-
-interface Area<Propriedades> {
-  readonly type: 'Feature';
-  readonly properties: Propriedades;
-  readonly geometry:
-    | { readonly type: 'Polygon'; readonly coordinates: readonly Anel[] }
-    | { readonly type: 'MultiPolygon'; readonly coordinates: readonly (readonly Anel[])[] };
-}
-
-type AreaOriginal = Area<{ readonly ISO_A2_EH: string; readonly GU_A3: string }>;
-type AreaDoPais = Area<{ readonly codigo: string }>;
-
-async function baixar(camada: string): Promise<AreaOriginal[]> {
-  const resposta = await fetch(`${NATURAL_EARTH}/ne_10m_admin_0_${camada}.geojson`);
-  if (!resposta.ok) {
-    throw new Error(`O Natural Earth respondeu ${resposta.status} na camada ${camada}`);
-  }
-  return ((await resposta.json()) as { features: AreaOriginal[] }).features;
-}
-
-/** Cada lugar da API com a sua área. O mesmo código pode vir em várias partes, unidas depois. */
-async function reunir(): Promise<AreaDoPais[]> {
-  // As "map units" separam os territórios que têm código próprio, como a Guiana Francesa.
-  const [unidades, visaoUcraniana, paises] = await Promise.all(
-    ['map_units', 'countries_ukr', 'countries'].map(baixar),
-  );
-  const codigoDe = ({ properties }: AreaOriginal) =>
-    AREAS_SEM_CODIGO[properties.GU_A3] ?? properties.ISO_A2_EH;
-  return [
-    ...unidades.filter((area) => !DA_VISAO_UCRANIANA.includes(codigoDe(area))),
-    ...visaoUcraniana.filter((area) => DA_VISAO_UCRANIANA.includes(codigoDe(area))),
-    // As ilhas menores dos Estados Unidos só existem nesta camada.
-    ...paises.filter((area) => codigoDe(area) === 'UM'),
-  ]
-    .filter((area) => CODIGOS.includes(codigoDe(area)))
-    .map((area) => ({ ...area, properties: { codigo: codigoDe(area) } }));
-}
 
 async function simplificar(areas: readonly AreaDoPais[]): Promise<AreaDoPais[]> {
   const comandos = [
@@ -121,14 +71,14 @@ function desenharAnel(anel: Anel, casas: number): string {
   return `M${passos.join('l')}Z`;
 }
 
-function desenhar({ geometry }: AreaDoPais): string {
-  const aneis = geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat();
+function desenhar(area: AreaDoPais): string {
+  const aneis = lerAneis(area);
   const comCasas = (casas: number) => aneis.map((anel) => desenharAnel(anel, casas)).join('');
   // Com números inteiros, o Vaticano some.
   return comCasas(0) || comCasas(2);
 }
 
-const areas = await simplificar(await reunir());
+const areas = await simplificar(await reunirPaises(CODIGOS));
 const desenhos = new Map(areas.map((area) => [area.properties.codigo, desenhar(area)]));
 const semDesenho = CODIGOS.filter((codigo) => !desenhos.get(codigo));
 if (semDesenho.length) {

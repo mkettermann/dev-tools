@@ -65,6 +65,11 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "prebundle": {
+              "exclude": ["leaflet"]
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "dev-tools:build:production"

@@ -6,7 +6,7 @@ import {
   formatar,
   preencher,
 } from '../../compartilhado/valores';
-import type { Contornos } from './contornos';
+import type { AreaDoPais, Contornos } from './contornos';
 import type { AreaNasRuas } from './ruas.logica';
 
 /**
@@ -14,7 +14,7 @@ import type { AreaNasRuas } from './ruas.logica';
  * O nível diz o que mostrar: em `regiao`, o estado escolhido aparece no mapa da região dele.
  */
 export type Passo =
-  | { readonly nivel: 'regiao' | 'estado' | 'pais'; readonly codigo: string }
+  | { readonly nivel: 'regiao' | 'estado' | 'pais' | 'divisao'; readonly codigo: string }
   | { readonly nivel: 'cidade'; readonly codigo: string; readonly cidade: string };
 
 export function criarLink(passo: Passo): string {
@@ -26,6 +26,11 @@ export function lerLink(link: string | null): Passo | null {
   const cidade = /^cidade-([A-Z]{2})-(\d+)$/.exec(link ?? '');
   if (cidade) {
     return { nivel: 'cidade', codigo: cidade[1], cidade: cidade[2] };
+  }
+  // O final do ISO 3166-2, como `B`, ou o código da fonte, como `ARG-1309`.
+  const divisao = /^divisao-([A-Z0-9]+(?:-[A-Z0-9]+)*)$/.exec(link ?? '');
+  if (divisao) {
+    return { nivel: 'divisao', codigo: divisao[1] };
   }
   const outro = /^(regiao|estado|pais)-([A-Z]{2})$/.exec(link ?? '');
   return outro && { nivel: outro[1] as 'regiao' | 'estado' | 'pais', codigo: outro[2] };
@@ -71,6 +76,21 @@ export function listar(mapa: MapaLido): { k: string; v: string }[] {
     .flatMap(({ formas }) => formas)
     .map(({ codigo, nome }) => ({ k: codigo, v: nome }))
     .sort((a, b) => a.v.localeCompare(b.v, 'pt-BR'));
+}
+
+/** Os dados da divisão vêm do arquivo do mapa, porque a API só tem os do Brasil. */
+export const ROTULOS_DA_DIVISAO = ['Tipo', 'País', 'ISO 3166-2'] as const;
+
+export function descreverDivisao(
+  { codigo, tipo }: Pick<AreaDoPais, 'codigo' | 'tipo'>,
+  pais: string,
+  nomeDoPais: string,
+): Record<string, string> {
+  return preencher(ROTULOS_DA_DIVISAO, {
+    Tipo: tipo,
+    País: nomeDoPais,
+    'ISO 3166-2': /^[A-Z0-9]{1,3}$/.test(codigo) ? `${pais}-${codigo}` : 'Sem código',
+  });
 }
 
 interface Territorio {
