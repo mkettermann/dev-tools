@@ -81,7 +81,9 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
   [SUGESTOES-UI.md](SUGESTOES-UI.md), com a explicação completa: problema, onde fez falta, entradas, saídas, aparência,
   acessibilidade, exemplo e critério de pronto.
 - Em `ui-button`, use `(click)`, e não `(clicked)`: na versão 5.5.0 o output não dispara com a tecla Espaço.
-- O X e as `acoes` do `UiModalService` têm o mesmo defeito: ponha os botões no conteúdo do modal.
+- O `(click)` dispara também com o `ui-button` desabilitado: repita a condição dentro do método.
+- Não use `ui-copiar` nem `LibUtil.copy`: tratam o texto como HTML e o alteram. Use `navigator.clipboard.writeText`.
+- O X e as `acoes` do `UiModalService` não respondem a Espaço: ponha os botões no conteúdo do modal.
 - Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.
 - Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
 - Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar e erro em
