@@ -40,6 +40,7 @@ em português do Brasil, com acentuação correta.
   de `public/contornos/`.
 - Limite das divisões no Mapa do país: o último nível é a cidade ou a metrópole. Não crie mapa de bairro, vila, território
   tribal nem de outra região menor. País ou divisão com menos de 500 km² não é subdividido: o clique leva direto às ruas.
+- Expansão do Mapa do país para o mundo: siga as regras e as fases do [PLANO-MAPAS.md](PLANO-MAPAS.md).
 - `src/app/ferramentas/mapa-mundi/globo*`: a esfera. Recupera latitude e longitude do SVG plano e projeta a cada quadro no
   mesmo `mapa.ts`, sem biblioteca 3D.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
