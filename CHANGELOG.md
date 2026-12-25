@@ -32,22 +32,18 @@ O Mapa do país está completo: os 250 lugares do Mapa-múndi abrem o próprio m
 
 ### Validação da versão anterior (1.15.0)
 
-A 1.14.0 e a 1.15.0 ainda não foram publicadas. Os itens delas continuam na lista abaixo.
+No site publicado, com o Chrome, passaram: Argentina, Estados Unidos, Portugal, Reino Unido e Ucrânia, pelo clique e pelo link da
+divisão; Singapura e Mônaco; Alemanha, Japão, Nigéria, Rússia e Fiji, a partir do Mapa-múndi; dados do país ao lado das ruas;
+mapas sem internet; e a sequência do Brasil até a cidade. O restante continua na lista abaixo.
 
 ### A validar
 
-- [ ] Com a 1.13.0 aberta, a publicação da versão nova recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
+- [ ] Com uma versão anterior aberta, a publicação da 1.16.0 recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado"
       por 3 segundos.
-- [ ] Argentina, Estados Unidos, Portugal, Reino Unido e Ucrânia abrem pelo clique, pela lista e pelo link da divisão.
-- [ ] Singapura e Mônaco levam às ruas do país inteiro.
-- [ ] Os dados do país aparecem ao lado das ruas, com a chave de produção.
-- [ ] Sem internet, depois da primeira visita, os mapas dos países abrem.
-- [ ] No Brasil, a sequência país, região, estado e cidade continua igual.
 - [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
 - [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
       toque.
 - [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
-- [ ] Alemanha, Japão, Nigéria, Rússia e Fiji abrem pelo clique no Mapa-múndi, com o mapa inteiro visível.
 - [ ] Em um celular real, um mapa com muitas divisões, como o da Turquia, abre sem demora.
 - [ ] Andorra, Porto Rico, Maldivas, Vaticano e Antártida abrem pelo clique no Mapa-múndi e pela lista, com as ruas abaixo.
 - [ ] Distrito Federal, pelo clique na Região Centro-Oeste e pelos dois links, mostra as ruas de Brasília e os dados dos dois.
