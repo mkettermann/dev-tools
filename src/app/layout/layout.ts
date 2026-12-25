@@ -27,7 +27,7 @@ export class Layout {
   protected readonly site = SITE;
   protected readonly versao = version;
   protected readonly tema = inject(Tema);
-  protected readonly atualizacao = inject(Atualizacao);
+  private readonly atualizacao = inject(Atualizacao);
   protected readonly menuAberto = signal(false);
 
   private readonly injector = inject(Injector);
@@ -40,12 +40,6 @@ export class Layout {
     if (!isDevMode()) {
       afterNextRender(() => void this.atualizacao.iniciar());
     }
-  }
-
-  protected adiarAtualizacao(): void {
-    this.atualizacao.adiar();
-    // O botão clicado some da tela: sem isso, o teclado voltaria ao começo da página.
-    this.conteudo().nativeElement.focus();
   }
 
   protected irParaConteudo(evento: Event): void {

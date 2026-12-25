@@ -1,8 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { UiToastService } from '@masterkeymaterial/ui';
 import type { Mock } from 'vitest';
 import { Atualizacao } from './atualizacao';
-import { Layout } from './layout';
 
 class WorkerFalso extends EventTarget {
   state = 'installing';
@@ -41,57 +40,79 @@ describe('Atualizacao', () => {
   const iniciar = () => atualizacao.iniciar(container as unknown as ServiceWorkerContainer);
   const trocarControle = () => container.dispatchEvent(new Event('controllerchange'));
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+  const avisos = () =>
+    TestBed.inject(UiToastService)
+      .toasts()
+      .map(({ mensagem, tipo, duracao }) => ({ mensagem, tipo, duracao }));
+
+  /** Simula o carregamento da página: serviços novos, com o mesmo histórico do navegador. */
+  function abrirPagina(): void {
+    TestBed.resetTestingModule();
     container = new ContainerFalso();
     atualizacao = TestBed.inject(Atualizacao);
     recarregar = vi.fn<() => void>();
     (atualizacao as unknown as { recarregar: () => void }).recarregar = recarregar;
-  });
+  }
 
-  afterEach(() => vi.useRealTimers());
+  beforeEach(() => abrirPagina());
+
+  afterEach(() => {
+    vi.useRealTimers();
+    history.replaceState(null, '');
+  });
 
   function jaInstalado(): void {
     container.controller = container.registro.active = new WorkerFalso();
   }
 
-  it('não avisa nem recarrega na primeira visita', async () => {
+  it('não recarrega na primeira visita', async () => {
     await iniciar();
     container.registro.baixarVersaoNova();
     trocarControle();
-    expect(atualizacao.situacao()).toBe('nenhuma');
     expect(recarregar).not.toHaveBeenCalled();
   });
 
-  it('avisa sobre a versão nova e só recarrega depois de aceita e ativada', async () => {
+  it('ativa a versão nova assim que ela é baixada e recarrega quando ela assume', async () => {
     jaInstalado();
     await iniciar();
     const novo = container.registro.baixarVersaoNova();
-    expect(atualizacao.situacao()).toBe('disponivel');
-    expect(novo.postMessage).not.toHaveBeenCalled();
-
-    atualizacao.aplicar();
     expect(novo.postMessage).toHaveBeenCalledWith('ativar');
     expect(recarregar).not.toHaveBeenCalled();
     trocarControle();
     expect(recarregar).toHaveBeenCalledOnce();
   });
 
-  it('avisa sobre a versão que já estava esperando', async () => {
-    jaInstalado();
-    container.registro.waiting = new WorkerFalso();
+  it('ativa a versão que já estava esperando, mesmo em página aberta sem o cache', async () => {
+    container.registro.active = new WorkerFalso();
+    const novo = (container.registro.waiting = new WorkerFalso());
     await iniciar();
-    expect(atualizacao.situacao()).toBe('disponivel');
+    expect(novo.postMessage).toHaveBeenCalledWith('ativar');
+    trocarControle();
+    expect(recarregar).toHaveBeenCalledOnce();
   });
 
-  it('não recarrega sozinho quando outra aba atualiza', async () => {
+  it('recarrega também quando outra aba ativa a versão nova', async () => {
     jaInstalado();
     await iniciar();
     trocarControle();
-    expect(atualizacao.situacao()).toBe('aplicada');
-    expect(recarregar).not.toHaveBeenCalled();
-    atualizacao.aplicar();
     expect(recarregar).toHaveBeenCalledOnce();
+  });
+
+  it('avisa uma única vez depois de recarregar e preserva o estado do histórico', async () => {
+    history.replaceState({ navigationId: 7 }, '');
+    jaInstalado();
+    await iniciar();
+    trocarControle();
+    expect(avisos()).toEqual([]);
+
+    abrirPagina();
+    await iniciar();
+    expect(avisos()).toEqual([{ mensagem: 'Sistema Atualizado', tipo: 'info', duracao: 3000 }]);
+    expect(history.state).toEqual({ navigationId: 7 });
+
+    abrirPagina();
+    await iniciar();
+    expect(avisos()).toEqual([]);
   });
 
   it('continua funcionando se o navegador recusar o registro', async () => {
@@ -109,19 +130,5 @@ describe('Atualizacao', () => {
     voltar();
     voltar();
     expect(container.registro.update).toHaveBeenCalledOnce();
-  });
-
-  it('mostra o aviso no layout, que some ao adiar', async () => {
-    jaInstalado();
-    const fixture = TestBed.createComponent(Layout);
-    await iniciar();
-    container.registro.baixarVersaoNova();
-    await fixture.whenStable();
-    const aviso = (fixture.nativeElement as HTMLElement).querySelector('.atualizacao')!;
-    expect(aviso.textContent).toContain('versão nova');
-
-    aviso.querySelectorAll('button')[1].click();
-    await fixture.whenStable();
-    expect(aviso.textContent?.trim()).toBe('');
   });
 });

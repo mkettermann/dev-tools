@@ -89,7 +89,7 @@ test('a instalação guarda só os arquivos listados e confere o hash de cada um
     pedidos.map(({ opcoes }) => [opcoes?.integrity, opcoes?.cache]),
     Object.values(CONFIG.arquivos).map((hash) => [hash, 'no-cache']),
   );
-  assert.equal(ativacoes, 0, 'a versão nova espera a pessoa aceitar');
+  assert.equal(ativacoes, 0, 'a versão nova espera a página pedir');
 });
 
 test('uma instalação incompleta é descartada sem afetar a versão atual', async () => {

@@ -1,91 +1,84 @@
-import { DOCUMENT, inject, Service, signal } from '@angular/core';
-
-/**
- * - `disponivel`: a versão nova já foi baixada e espera a pessoa aceitar.
- * - `aplicada`: outra aba aceitou a versão nova, e esta ainda mostra a antiga.
- */
-export type SituacaoDaAtualizacao = 'nenhuma' | 'disponivel' | 'aplicada';
+import { DOCUMENT, inject, Service } from '@angular/core';
+import { UiToastService } from '@masterkeymaterial/ui';
 
 const INTERVALO_ENTRE_BUSCAS = 60 * 60 * 1000;
+const DURACAO_DO_AVISO = 3000;
+/** Marca no `history.state`, que sobrevive ao recarregamento sem ocupar o armazenamento do navegador. */
+const MARCA = 'atualizado';
 
-/** Registra o service worker (`src/service-worker/sw.js`) e controla quando a versão nova entra em uso. */
+/** Registra o service worker (`src/service-worker/sw.js`) e recarrega a página assim que há uma versão nova. */
 @Service()
 export class Atualizacao {
   private readonly documento = inject(DOCUMENT);
-  private readonly _situacao = signal<SituacaoDaAtualizacao>('nenhuma');
-  readonly situacao = this._situacao.asReadonly();
-
-  private registro?: ServiceWorkerRegistration;
-  private pedidaAqui = false;
+  private readonly toast = inject(UiToastService);
+  private readonly historico = this.documento.defaultView?.history;
+  /** Lida ao criar o serviço, porque a primeira navegação do roteador substitui o `history.state`. */
+  private readonly acabouDeAtualizar = this.retirarMarca();
+  /** Falso só na primeira visita, quando não há versão anterior para trocar. */
+  private tinhaVersao = false;
 
   async iniciar(
     container: ServiceWorkerContainer | undefined = this.documento.defaultView?.navigator
       .serviceWorker,
   ): Promise<void> {
+    if (this.acabouDeAtualizar) {
+      this.toast.info('Sistema Atualizado', undefined, DURACAO_DO_AVISO);
+    }
     if (!container) {
       return;
     }
 
-    let controlada = container.controller !== null;
+    this.tinhaVersao = container.controller !== null;
+    // Dispara em todas as abas do site: nenhuma fica na versão antiga, cujos arquivos saem do cache.
     container.addEventListener('controllerchange', () => {
-      if (this.pedidaAqui) {
+      if (this.tinhaVersao) {
+        this.historico?.replaceState({ ...this.historico.state, [MARCA]: true }, '');
         this.recarregar();
-      } else if (controlada) {
-        // Recarregar sozinho apagaria o que a pessoa digitou nesta aba.
-        this._situacao.set('aplicada');
       }
-      controlada = true;
+      this.tinhaVersao = true;
     });
 
+    let registro: ServiceWorkerRegistration;
     try {
       // Endereço relativo ao `<base href>`. `none` faz a busca por versão nova ignorar o cache HTTP.
-      this.registro = await container.register('sw.js', { updateViaCache: 'none' });
+      registro = await container.register('sw.js', { updateViaCache: 'none' });
     } catch {
       return; // Navegação privada ou bloqueio do navegador: o site funciona normalmente com internet.
     }
 
-    const registro = this.registro;
-    if (registro.waiting) {
-      this.avisar(registro);
-    }
+    this.ativar(registro);
     this.acompanhar(registro);
     registro.addEventListener('updatefound', () => this.acompanhar(registro));
     this.buscarAoVoltar(registro);
-  }
-
-  /** Recarrega a página na versão nova. */
-  aplicar(): void {
-    const novo = this.registro?.waiting;
-    if (novo) {
-      this.pedidaAqui = true;
-      novo.postMessage('ativar');
-    } else {
-      this.recarregar();
-    }
-  }
-
-  /** A versão nova entra sozinha depois que todas as abas do site forem fechadas. */
-  adiar(): void {
-    this._situacao.set('nenhuma');
   }
 
   protected recarregar(): void {
     this.documento.defaultView?.location.reload();
   }
 
+  private retirarMarca(): boolean {
+    const { [MARCA]: marca, ...estado } = this.historico?.state ?? {};
+    if (marca) {
+      this.historico?.replaceState(estado, '');
+    }
+    return marca === true;
+  }
+
   private acompanhar(registro: ServiceWorkerRegistration): void {
     const novo = registro.installing;
     novo?.addEventListener('statechange', () => {
       if (novo.state === 'installed') {
-        this.avisar(registro);
+        this.ativar(registro);
       }
     });
   }
 
-  private avisar(registro: ServiceWorkerRegistration): void {
-    // Sem versão ativa, é a primeira visita: não há o que atualizar.
-    if (registro.active) {
-      this._situacao.set('disponivel');
+  /** Põe em uso a versão já baixada. A troca dispara o `controllerchange`, que recarrega a página. */
+  private ativar(registro: ServiceWorkerRegistration): void {
+    // Sem versão ativa, é a primeira visita: o navegador ativa sozinho.
+    if (registro.active && registro.waiting) {
+      this.tinhaVersao = true;
+      registro.waiting.postMessage('ativar');
     }
   }
 

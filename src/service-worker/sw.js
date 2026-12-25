@@ -11,7 +11,7 @@
  * - Cada versão tem o seu cache, baixado por inteiro na instalação. Se um arquivo falhar ou não bater com o hash,
  *   a instalação é descartada e a versão atual continua valendo.
  * - Os arquivos listados vêm do cache. O que não está na lista segue para a rede, sem ser guardado.
- * - A versão nova espera a pessoa aceitar ou fechar todas as abas, para não recarregar a página durante o uso.
+ * - A versão nova assume quando a página pede, logo após o download, e a página recarrega sozinha em seguida.
  */
 /* global CONFIG */
 

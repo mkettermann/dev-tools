@@ -9,6 +9,36 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.12.0 (2026-12-25)
+
+O site passa a se atualizar sozinho.
+
+### Alterado
+
+- Quando há uma versão nova, a página recarrega sozinha assim que o download termina, em todas as abas abertas. Antes, um
+  aviso pedia para clicar em Atualizar. O que estiver digitado e não salvo se perde.
+- Depois de recarregar, um aviso de 3 segundos mostra "Sistema Atualizado".
+
+Quem está na 1.11.0 ainda vê o aviso antigo uma última vez, porque ele faz parte daquela versão. O aviso novo aparece a
+partir da atualização seguinte.
+
+### Validação da versão anterior (1.11.0)
+
+No site publicado, com o Chrome, passaram: cliques do Brasil até as ruas de Curitiba, escolha pelas listas, ruas com
+contorno, sede e dados, link direto para a cidade, botão Voltar e Mônaco a partir do Mapa-múndi. Os testes em um celular
+real e a instalação pelo menu do navegador dependem de teste manual e continuam na lista abaixo.
+
+### A validar
+
+- [ ] Na 1.11.0, o aviso antigo aparece uma última vez, e Atualizar leva à 1.12.0.
+- [ ] Na publicação seguinte à 1.12.0, a página recarrega sozinha, uma única vez, e mostra "Sistema Atualizado" por 3
+      segundos.
+- [ ] Recarregar de novo não repete o aviso, e a primeira visita não o mostra.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido com o mapa novo e nenhum clareamento fica preso após o
+      toque.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.11.0 (2026-12-25)
 
 O Mapa do país agora vai do país até as ruas da cidade, e Mônaco entrou na lista.

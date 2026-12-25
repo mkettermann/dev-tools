@@ -27,21 +27,6 @@
     </ui-toolbar>
   </header>
 
-  <div class="atualizacao" role="status">
-    @if (atualizacao.situacao() !== 'nenhuma') {
-      <p>
-        <strong>{{
-          atualizacao.situacao() === 'disponivel'
-            ? 'Há uma versão nova do site.'
-            : 'O site foi atualizado em outra aba.'
-        }}</strong>
-        Atualizar recarrega a página e apaga o que estiver digitado nela.
-      </p>
-      <ui-button iconeNome="arrow-clockwise" (click)="atualizacao.aplicar()">Atualizar</ui-button>
-      <ui-button tipo="nofill" (click)="adiarAtualizacao()">Agora não</ui-button>
-    }
-  </div>
-
   <div class="corpo">
     <aside><app-menu /></aside>
     <main #conteudo id="conteudo" tabindex="-1"><router-outlet /></main>
