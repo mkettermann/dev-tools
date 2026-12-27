@@ -91,7 +91,7 @@ Cada clique, no mapa ou na lista, leva a tela ao título do nível seguinte e mu
 | --- | --- | --- |
 | Paraná, no mapa do Brasil | Região Sul | `?pais=BR#regiao-PR` |
 | Paraná, no mapa da Região Sul | Paraná | `?pais=BR#estado-PR` |
-| Curitiba, no mapa do Paraná | Ruas de Curitiba, com o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
+| Curitiba, no mapa do Paraná | Ruas de Curitiba, com o `ui-mapa-ruas`, que usa o [Leaflet](https://leafletjs.com/) | `?pais=BR#cidade-PR-4106902` |
 | Buenos Aires, no mapa da Argentina | Ruas da província, com os dados do país | `?pais=AR#divisao-B` |
 | Distrito Federal, no mapa da Região Centro-Oeste | Ruas de Brasília, com os dados dos dois | `?pais=BR#estado-DF` |
 | Qualquer parte do mapa de Mônaco | Ruas de Mônaco inteiro | `?pais=MC#pais-MC` |
@@ -194,8 +194,10 @@ O site é um PWA. O [service worker](src/service-worker/sw.js) segue esta polít
    Para salvar e carregar os campos, use `<app-salvos>`, como no Decodificador de JWT.
 2. Adicione um item em [src/app/catalogo.ts](src/app/catalogo.ts). Menu, página inicial, título e HTML do GitHub
    Pages saem dele.
-3. Adicione uma linha em `rotasDeFerramentas`, em [src/app/app.routes.ts](src/app/app.routes.ts).
-4. Rode `npm test` e `npm run build`. Um teste falha se o catálogo e as rotas não baterem.
+3. Se usar um ícone novo, registre-o em [src/app/icones.ts](src/app/icones.ts).
+4. Adicione uma linha em `rotasDeFerramentas`, em [src/app/app.routes.ts](src/app/app.routes.ts).
+5. Rode `npm test` e `npm run build`. Um teste falha se o catálogo e as rotas, ou os ícones registrados e os usados, não
+   baterem.
 
 O slug faz parte da URL pública e não muda depois de publicado. Se for inevitável, o antigo precisa continuar
 redirecionando.

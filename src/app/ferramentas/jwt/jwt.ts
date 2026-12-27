@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -10,7 +9,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { UiButton, UiCheckBox, UiIcon } from '@masterkeymaterial/ui';
+import {
+  IAvisoTipo,
+  IListaDescricaoItem,
+  UiAviso,
+  UiButton,
+  UiCampo,
+  UiCheckBox,
+  UiCodigo,
+  UiControle,
+  UiListaDescricao,
+} from '@masterkeymaterial/ui';
 import { DadosSalvos } from '../../compartilhado/banco';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { Salvos } from '../../compartilhado/salvos';
@@ -24,16 +33,26 @@ import {
   Tom,
 } from './jwt.logica';
 
-const ICONES: Readonly<Record<Tom, string>> = {
-  sucesso: 'check-circle',
-  alerta: 'exclamation-triangle',
-  erro: 'x-circle',
-  neutro: 'info-circle',
+const TIPOS: Readonly<Record<Tom, IAvisoTipo>> = {
+  sucesso: 'success',
+  alerta: 'warning',
+  erro: 'error',
+  neutro: 'info',
 };
 
 @Component({
   selector: 'app-jwt',
-  imports: [NgTemplateOutlet, PaginaFerramenta, Salvos, UiButton, UiCheckBox, UiIcon],
+  imports: [
+    PaginaFerramenta,
+    Salvos,
+    UiAviso,
+    UiButton,
+    UiCampo,
+    UiCheckBox,
+    UiCodigo,
+    UiControle,
+    UiListaDescricao,
+  ],
   templateUrl: './jwt.html',
   styleUrl: './jwt.css',
 })
@@ -41,9 +60,7 @@ export class Jwt {
   protected readonly token = signal('');
   protected readonly chave = signal('');
   protected readonly segredoEmBase64 = signal(false);
-  /** Título da parte copiada há pouco. */
-  protected readonly copiado = signal('');
-  protected readonly avisoDeCopia = signal('');
+  protected readonly tipos = TIPOS;
 
   /** O que o botão Salvar guarda: só os campos de entrada. */
   protected readonly dados = computed<DadosSalvos | null>(() =>
@@ -84,9 +101,14 @@ export class Jwt {
     return leitura.tipo === 'jws' ? avaliarValidade(leitura.conteudo.dados, this.agora()) : null;
   });
 
-  protected readonly campos = computed(() => {
+  protected readonly campos = computed<IListaDescricaoItem[]>(() => {
     const leitura = this.leitura();
-    return leitura.tipo === 'jws' ? explicarCampos(leitura.conteudo.dados) : [];
+    return leitura.tipo === 'jws'
+      ? explicarCampos(leitura.conteudo.dados).map(({ nome, significado, valor }) => ({
+          rotulo: `${significado} (${nome})`,
+          valor,
+        }))
+      : [];
   });
 
   protected readonly partes = computed(() => {
@@ -123,10 +145,6 @@ export class Jwt {
     inject(DestroyRef).onDestroy(() => clearInterval(relogio));
   }
 
-  protected icone(tom: Tom): string {
-    return ICONES[tom];
-  }
-
   protected limpar(): void {
     this.carregar({});
   }
@@ -136,20 +154,6 @@ export class Jwt {
     this.token.set(String(token ?? ''));
     this.chave.set(String(chave ?? ''));
     this.segredoEmBase64.set(segredoEmBase64 === true);
-    this.copiado.set('');
-    this.avisoDeCopia.set('');
     this.campoToken().nativeElement.focus();
-  }
-
-  protected async copiar(titulo: string, json: string): Promise<void> {
-    this.avisoDeCopia.set('');
-    try {
-      await navigator.clipboard.writeText(json);
-      this.copiado.set(titulo);
-      this.avisoDeCopia.set(`${titulo} copiado.`);
-      setTimeout(() => this.copiado.set(''), 2000);
-    } catch {
-      this.avisoDeCopia.set('Não foi possível copiar. Selecione o texto e copie pelo teclado.');
-    }
   }
 }

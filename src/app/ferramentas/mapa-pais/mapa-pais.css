@@ -1,8 +1,3 @@
-:host {
-  /* Os mapas são quase quadrados: sem limite, não caberiam inteiros na tela. */
-  --mapa-altura: 75vh;
-}
-
 h2 {
   margin: 0;
   /* Abaixo do topo fixo, quando um link traz a tela até aqui. */

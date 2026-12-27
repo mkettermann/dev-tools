@@ -2,33 +2,32 @@
   <ui-card [elevacao]="1">
     <h2>{{ nome() }}</h2>
     @if (erro(); as erro) {
-      <div class="aviso" role="alert">
-        <ui-icon name="x-circle" />
-        <p>{{ erro.message }}</p>
-      </div>
-      <ui-button iconeNome="arrow-clockwise" (click)="tentarDeNovo.emit()">
-        Tentar de novo
-      </ui-button>
+      <ui-aviso tipo="error" anunciar="urgente">
+        {{ erro.message }}
+        <ui-button
+          slot="acao"
+          tamanho="sm"
+          iconeNome="arrow-clockwise"
+          (clicked)="tentarDeNovo.emit()"
+        >
+          Tentar de novo
+        </ui-button>
+      </ui-aviso>
     } @else if (carregando() || valores()) {
-      <dl [attr.aria-busy]="carregando()">
-        @for (rotulo of rotulos(); track rotulo) {
-          <div>
-            <dt>{{ rotulo }}</dt>
-            <dd>
-              @if (valores(); as valores) {
-                {{ valores[rotulo] }}
-              } @else {
-                <ui-skeleton [linhas]="1" largura="70%" />
-              }
-            </dd>
-          </div>
-        }
-      </dl>
-      <ui-button tipo="outlined" iconeNome="clipboard" [disabled]="!valores()" (click)="copiar()">
-        Copiar
-      </ui-button>
+      <ui-lista-descricao
+        [itens]="itens()"
+        [carregando]="carregando()"
+        [larguraMinimaColuna]="coluna()"
+      />
+      <ui-copiar
+        rotulo="Copiar"
+        tipo="outlined"
+        [somenteIcone]="false"
+        [texto]="texto"
+        [disabled]="!valores()"
+      />
     } @else {
-      <p role="alert">A API não tem dados deste lugar.</p>
+      <ui-aviso tipo="warning" anunciar="urgente">A API não tem dados deste lugar.</ui-aviso>
     }
   </ui-card>
 } @else if (vazio(); as vazio) {
@@ -40,4 +39,3 @@
     />
   </ui-card>
 }
-<p class="so-leitor" role="status">{{ situacao() }}</p>

@@ -1,16 +1,15 @@
-<div class="pagina" [attr.inert]="menuAberto() ? '' : null">
+<div class="pagina">
   <a class="pular" href="#conteudo" (click)="irParaConteudo($event)">Pular para o conteúdo</a>
 
   <header>
     <ui-toolbar>
       <ui-button
-        #botaoMenu
         slot="inicio"
         class="abrir-menu"
         tipo="icon"
         iconeNome="list"
         ariaLabel="Abrir menu"
-        (click)="abrirMenu()"
+        (clicked)="menuAberto.set(true)"
       />
       <a slot="inicio" class="marca" routerLink="/">
         <img src="favicon.svg" alt="" width="28" height="28" />
@@ -19,10 +18,10 @@
       <ui-button
         slot="fim"
         tipo="icon"
-        [iconeNome]="tema.atual() === 'dark' ? 'sun' : 'moon'"
-        [ariaLabel]="tema.atual() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
-        [title]="tema.atual() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
-        (click)="tema.alternar()"
+        [iconeNome]="tema.atual() === 'escuro' ? 'sun' : 'moon'"
+        [ariaLabel]="tema.atual() === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'"
+        [title]="tema.atual() === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro'"
+        (clicked)="tema.alternar()"
       />
     </ui-toolbar>
   </header>
@@ -41,12 +40,9 @@
 <ui-drawer
   posicao="left"
   largura="min(300px, 85vw)"
-  ariaLabel="Menu"
+  titulo="Menu"
+  focoInicial="nav a"
   [(aberto)]="menuAberto"
-  (fechado)="devolverFoco()"
 >
-  <ui-button tipo="nofill" iconeNome="x-lg" (click)="menuAberto.set(false); devolverFoco()">
-    Fechar menu
-  </ui-button>
-  <app-menu #menuMovel (navegou)="menuAberto.set(false)" />
+  <app-menu (navegou)="menuAberto.set(false)" />
 </ui-drawer>

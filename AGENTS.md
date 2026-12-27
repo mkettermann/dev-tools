@@ -11,7 +11,8 @@ em português do Brasil, com acentuação correta.
    Cada API nova libera na CSP apenas o endereço de que precisa.
 2. **Dados ficam no navegador, de preferência no IndexedDB**, só por `src/app/compartilhado/banco.ts`. O `localStorage` e
    o `sessionStorage` podem guardar estado da interface, como tema, filtro ou aba aberta, com o prefixo `dev-tools:` e só
-   por `src/app/compartilhado/armazenamento.ts` (o tema também é lido por `public/tema-inicial.js`). Nunca guarde neles
+   por `src/app/compartilhado/armazenamento.ts` (o tema também é lido pelo `tema-inicial.js` da biblioteca, copiado
+   no build). Nunca guarde neles
    nada sensível, como token, senha, chave ou dado pessoal, nem o texto digitado nas ferramentas, que pode conter isso: ele
    só vai para o IndexedDB e nunca para URL, título, cookie ou console. A exceção na URL, pedida pelo usuário do projeto, é
    o lugar escolhido no Mapa do país, como em `/mapa-pais?pais=BR#cidade-PR-4106902`. O Cache Storage só guarda os arquivos
@@ -30,14 +31,15 @@ em português do Brasil, com acentuação correta.
 - `src/app/catalogo.ts`: fonte única do menu, da página inicial, dos títulos e das páginas geradas. Só dados, sem
   importar Angular, porque o script de build o lê direto no Node.
 - `src/app/app.routes.ts`: uma rota lazy por ferramenta. Um teste garante que catálogo e rotas batem.
-- `src/app/layout/`: topo, menu, tema e página não encontrada.
+- `src/app/icones.ts`: os únicos ícones publicados. Um teste garante que são exatamente os usados.
+- `src/app/layout/`: topo, menu e página não encontrada. O tema é o `UiTemaService`, configurado em `app.config.ts`.
 - `src/app/inicio/`: busca, cartões e ferramentas fixadas.
 - `src/app/compartilhado/`: moldura das páginas e código com pelo menos dois usos reais.
-- `src/app/compartilhado/mapa.ts`, `ficha.ts` e `api-masterkey.ts`: mapa clicável, cartão de dados e cliente da API,
-  usados pelas ferramentas de mapa.
+- `src/app/compartilhado/ficha.ts` e `api-masterkey.ts`: cartão de dados e cliente da API, usados pelas ferramentas de mapa.
+- Os mapas são `ui-mapa`, `ui-globo` e `ui-mapa-ruas`, da biblioteca. O último usa o Leaflet, que fica em `dependencies` por isso.
 - `src/app/compartilhado/pais.ts`: dados de um país na API, usados pelas duas ferramentas de mapa.
 - `src/app/ferramentas/mapa-pais/`: a parte da URL depois do `#` é a única fonte do lugar escolhido e o `id` do título para
-  onde a tela vai. `ruas.ts` é o Leaflet, `outro-pais.ts` atende todos os países menos o Brasil, `contornos.ts` lê os arquivos
+  onde a tela vai. `servidor-das-ruas.ts` tem o que todo mapa de ruas recebe, `outro-pais.ts` atende todos os países menos o Brasil, `contornos.ts` lê os arquivos
   de `public/contornos/` e `public/mapas/`, e `desenho-do-pais.ts` projeta e desenha os de `public/mapas/`.
 - Limite das divisões no Mapa do país: o último nível é a cidade ou a metrópole. Não crie mapa de bairro, vila, território
   tribal nem de outra região menor. País ou divisão com menos de 500 km² não é subdividido: o clique leva direto às ruas.
@@ -49,8 +51,7 @@ em português do Brasil, com acentuação correta.
   precisam dela.
 - Os 250 lugares do Mapa-múndi estão em `src/app/compartilhado/paises.ts`, e cada um tem o seu mapa. A fonte é o Natural Earth,
   menos no Brasil (IBGE) e nos lugares de `DO_OPENSTREETMAP`, em `contornos.ts`, que seguem a licença ODbL.
-- `src/app/ferramentas/mapa-mundi/globo*`: a esfera. Recupera latitude e longitude do SVG plano e projeta a cada quadro no
-  mesmo `mapa.ts`, sem biblioteca 3D.
+- `src/app/ferramentas/mapa-mundi/mapa-mundi.logica.ts`: lê o SVG plano e recupera dele a latitude e a longitude para o `ui-globo`.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma
@@ -75,16 +76,14 @@ Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-a
 
 ## Interface
 
-- Use `@masterkeymaterial/ui`. O pacote não tem README: confira inputs e outputs em
-  `node_modules/@masterkeymaterial/ui/types/*.d.ts`. Só crie componente próprio se não houver equivalente, e avise.
+- Use `@masterkeymaterial/ui`, com a skill `masterkeymaterial-ui`: a documentação da versão instalada está em
+  `node_modules/@masterkeymaterial/ui/docs/`, a começar por `indice.md` e `defeitos-conhecidos.md`. Só crie componente próprio se não
+  houver equivalente, e avise. Ao atualizar a biblioteca, rode `npx @masterkeymaterial/ui skill`.
 - Sempre que faltar um componente na biblioteca, ou houver uma sugestão para ela, registre em
   [SUGESTOES-UI.md](SUGESTOES-UI.md), com a explicação completa: problema, onde fez falta, entradas, saídas, aparência,
   acessibilidade, exemplo e critério de pronto.
-- Em `ui-button`, use `(click)`, e não `(clicked)`: na versão 5.5.0 o output não dispara com a tecla Espaço.
-- O `(click)` dispara também com o `ui-button` desabilitado: repita a condição dentro do método.
-- Não use `ui-copiar` nem `LibUtil.copy`: tratam o texto como HTML e o alteram. Use `navigator.clipboard.writeText`.
-- O X e as `acoes` do `UiModalService` não respondem a Espaço: ponha os botões no conteúdo do modal.
-- Use só ícones que o `MAPA_ICONES` da biblioteca aponta para `bi`. Os `fa` não funcionam sem internet.
+- Em `ui-button`, use `(clicked)`. Em navegação, use um link com `uiButton`, e não um botão.
+- Ícone novo entra em `src/app/icones.ts`. As fontes de ícones não são publicadas.
 - Use tokens `--sys-*` para cor, espaçamento e raio. Texto em destaque usa `--sys-primary-texto`, que tem contraste AA.
 - Página de ferramenta: entrada com foco automático, resultado imediato, botões Copiar e Limpar e erro em
   linguagem clara junto do campo. Os mapas não usam foco automático, porque a entrada principal é o clique.

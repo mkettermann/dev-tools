@@ -82,18 +82,16 @@ describe('desenho do país', () => {
     expect(Math.min(...lerPontos(formas[1].desenho).map(([, y]) => y))).toBeGreaterThan(10_400);
   });
 
-  it('esconde a ilha fora dos limites e marca a área pequena demais', () => {
-    const cidade = area('C', 0, quadrado(0, 0, 0.01));
+  it('esconde a ilha fora dos limites', () => {
     const costa = area('A', 0, quadrado(0, 0, 10), quadrado(0, -80));
-    const mapa: MapaDoPais = { limites: [[-1, -1, 11, 11]], areas: [costa, cidade] };
+    const mapa: MapaDoPais = { limites: [[-1, -1, 11, 11]], areas: [costa] };
     expect(aneisVisiveis(mapa, costa)).toHaveLength(1);
     expect(enquadrarArea(mapa, costa)).toEqual([
       [0, 0],
       [10, 10],
     ]);
-    const { formas, pontos } = desenharPais(mapa, 'País');
+    const { formas } = desenharPais(mapa, 'País');
     expect(formas[0].desenho.match(/M/g)).toHaveLength(1);
-    expect([...pontos.keys()]).toEqual(['C']);
   });
 
   it('no arquipélago espalhado, a ilha pequena vira um círculo, e as vizinhas dela não o repetem', () => {

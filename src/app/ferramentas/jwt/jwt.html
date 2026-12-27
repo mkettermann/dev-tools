@@ -1,111 +1,62 @@
 <app-pagina-ferramenta slug="jwt">
-  <div class="campo">
-    <label for="jwt-token">Token</label>
+  <ui-campo rotulo="Token" codigo sensivel [erro]="erro()">
     <textarea
       #campoToken
+      uiControle
       id="jwt-token"
       rows="5"
-      autocomplete="off"
-      autocapitalize="off"
       placeholder="Cole o token aqui, com ou sem “Bearer”"
-      aria-describedby="jwt-erro"
-      [attr.aria-invalid]="erro() ? true : null"
       [value]="token()"
       (input)="token.set(campoToken.value)"
     ></textarea>
-    <div id="jwt-erro" aria-live="polite">
-      @if (erro(); as mensagem) {
-        <ng-container
-          [ngTemplateOutlet]="aviso"
-          [ngTemplateOutletContext]="{ $implicit: { tom: 'erro', mensagem } }"
-        />
-      }
-    </div>
-  </div>
+  </ui-campo>
 
-  <div class="campo">
-    <label for="jwt-chave">{{ rotuloDaChave() }} (opcional)</label>
-    <textarea
-      #campoChave
-      id="jwt-chave"
-      rows="3"
-      autocomplete="off"
-      autocapitalize="off"
-      aria-describedby="jwt-dica jwt-assinatura"
-      [value]="chave()"
-      (input)="chave.set(campoChave.value)"
-    ></textarea>
-    <p id="jwt-dica" class="dica">
-      Só é necessário para conferir a assinatura. Algoritmos HS usam o segredo; os demais, a chave
-      pública em PEM, JWK ou JWKS.
-    </p>
+  <div class="grupo">
+    <ui-campo
+      codigo
+      opcional
+      sensivel
+      [rotulo]="rotuloDaChave()"
+      dica="Só é necessário para conferir a assinatura. Algoritmos HS usam o segredo; os demais, a chave pública em PEM, JWK ou JWKS."
+    >
+      <textarea
+        #campoChave
+        uiControle
+        id="jwt-chave"
+        rows="3"
+        [value]="chave()"
+        (input)="chave.set(campoChave.value)"
+      ></textarea>
+    </ui-campo>
     @if (tipoDeChave() === 'segredo') {
       <ui-check-box [(value)]="segredoEmBase64">O segredo está em Base64</ui-check-box>
     }
-    <div id="jwt-assinatura" aria-live="polite">
-      @if (assinatura(); as situacao) {
-        <ng-container
-          [ngTemplateOutlet]="aviso"
-          [ngTemplateOutletContext]="{ $implicit: situacao }"
-        />
-      }
-    </div>
+    @if (assinatura(); as situacao) {
+      <ui-aviso anunciar="educado" [tipo]="tipos[situacao.tom]">{{ situacao.mensagem }}</ui-aviso>
+    }
   </div>
 
   <div class="acoes">
     <app-salvos ferramenta="jwt" [dados]="dados()" (carregar)="carregar($event)" />
-    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!dados()" (click)="limpar()">
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!dados()" (clicked)="limpar()">
       Limpar
     </ui-button>
   </div>
 
-  <div aria-live="polite">
-    @if (validade(); as situacao) {
-      <ng-container
-        [ngTemplateOutlet]="aviso"
-        [ngTemplateOutletContext]="{ $implicit: situacao }"
-      />
-    }
-  </div>
+  @if (validade(); as situacao) {
+    <ui-aviso anunciar="educado" [tipo]="tipos[situacao.tom]">{{ situacao.mensagem }}</ui-aviso>
+  }
 
   @if (campos().length) {
     <section>
       <h2>Resumo</h2>
-      <dl>
-        @for (campo of campos(); track campo.nome) {
-          <div>
-            <dt>
-              {{ campo.significado }} <code>{{ campo.nome }}</code>
-            </dt>
-            <dd>{{ campo.valor }}</dd>
-          </div>
-        }
-      </dl>
+      <ui-lista-descricao disposicao="lado-a-lado" [itens]="campos()" />
     </section>
   }
 
   @for (parte of partes(); track parte.titulo) {
-    <section>
-      <div class="titulo">
-        <h2>{{ parte.titulo }}</h2>
-        <ui-button
-          tipo="nofill"
-          [iconeNome]="copiado() === parte.titulo ? 'clipboard-check' : 'clipboard'"
-          [ariaLabel]="'Copiar ' + parte.titulo.toLowerCase()"
-          (click)="copiar(parte.titulo, parte.json)"
-        >
-          {{ copiado() === parte.titulo ? 'Copiado' : 'Copiar' }}
-        </ui-button>
-      </div>
-      <pre>{{ parte.json }}</pre>
+    <section [attr.aria-label]="parte.titulo">
+      <ui-codigo linguagem="json" [titulo]="parte.titulo" [texto]="parte.json" />
     </section>
   }
-  <p class="so-leitor" role="status">{{ avisoDeCopia() }}</p>
 </app-pagina-ferramenta>
-
-<ng-template #aviso let-situacao>
-  <p class="aviso" [class]="situacao.tom">
-    <ui-icon [name]="icone(situacao.tom)" />
-    <span>{{ situacao.mensagem }}</span>
-  </p>
-</ng-template>

@@ -81,14 +81,17 @@ describe('lógica do Mapa do país', () => {
 
   it('lê os 27 estados nas cinco regiões', () => {
     const mapa = lerMapa(MAPA_DO_BRASIL);
-    expect(Object.fromEntries(mapa.grupos.map((g) => [g.nome, g.formas.length]))).toEqual({
+    const total: Record<string, number> = {};
+    mapa.regioes.forEach(({ grupo }) => (total[grupo!] = (total[grupo!] ?? 0) + 1));
+    expect(total).toEqual({
       Norte: 7,
       Nordeste: 9,
       Sudeste: 4,
       Sul: 3,
       'Centro-Oeste': 4,
     });
-    mapa.grupos.forEach(({ caixa }) => expect(caixa).toMatch(/^\d+ \d+ \d+ \d+$/));
+    expect(mapa.caixas.size).toBe(5);
+    mapa.caixas.forEach((caixa) => expect(caixa).toMatch(/^\d+ \d+ \d+ \d+$/));
     expect(listar(mapa)[0]).toEqual({ k: 'AC', v: 'Acre' });
   });
 

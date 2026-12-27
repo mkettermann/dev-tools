@@ -1,4 +1,3 @@
-import { ICONES_FONTE } from '@masterkeymaterial/ui';
 import { rotasDeFerramentas } from './app.routes';
 import {
   agruparPorCategoria,
@@ -46,10 +45,6 @@ describe('catálogo', () => {
     CATALOGO.forEach(({ atualizadaEm }) =>
       expect(atualizadaEm ?? '2026-01').toMatch(/^\d{4}-(0[1-9]|1[0-2])$/),
     );
-  });
-
-  it('usa ícones que existem na biblioteca', () => {
-    CATALOGO.forEach(({ icone }) => expect(ICONES_FONTE).toContain(icone));
   });
 
   it('agrupa por categoria mantendo a ordem', () => {

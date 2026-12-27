@@ -1,32 +1,49 @@
-import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { UiSelect } from '@masterkeymaterial/ui';
+import { UiGlobo } from '@masterkeymaterial/ui/mapa';
+import { By } from '@angular/platform-browser';
 import { MapaMundi } from './mapa-mundi';
 import { ROTULOS_DO_PAIS } from '../../compartilhado/pais';
 
 /** Nos testes, `MASTERKEY_CHAVE` é vazia: a consulta falha sem chamar a rede. */
 describe('MapaMundi', () => {
+  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
   afterEach(() => vi.restoreAllMocks());
 
-  it('começa sem foco forçado e sem país escolhido', async () => {
+  async function abrir() {
     const fixture = TestBed.createComponent(MapaMundi);
-    document.body.append(fixture.nativeElement);
     await fixture.whenStable();
-    const elemento = fixture.nativeElement as HTMLElement;
+    return { fixture, elemento: fixture.nativeElement as HTMLElement };
+  }
+
+  const globo = (fixture: ComponentFixture<MapaMundi>): UiGlobo =>
+    fixture.debugElement.query(By.directive(UiGlobo)).componentInstance;
+
+  async function irParaOPlano(fixture: ComponentFixture<MapaMundi>): Promise<void> {
+    [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')]
+      .find(({ textContent }) => textContent?.trim() === 'Plano')!
+      .click();
+    await fixture.whenStable();
+  }
+
+  it('começa sem foco forçado e sem país escolhido', async () => {
+    const { fixture, elemento } = await abrir();
+    document.body.append(elemento);
     expect(elemento.contains(document.activeElement)).toBe(false);
-    expect(elemento.querySelectorAll('app-globo [data-code]')).toHaveLength(250);
+    expect(globo(fixture).regioes()).toHaveLength(250);
     expect(elemento.querySelector('header')?.textContent).toMatch(
       /Última atualização:\s*[a-zç]+ de \d{4}/,
     );
     expect(elemento.textContent).toContain('Nenhum país escolhido');
+    expect(elemento.textContent).not.toContain('Ir para o país');
+    elemento.remove();
   });
 
-  it('mostra o placeholder ao clicar, depois o erro, e limpa', async () => {
+  it('mostra o placeholder ao escolher, depois o erro, e limpa', async () => {
     const rede = vi.spyOn(globalThis, 'fetch');
-    const fixture = TestBed.createComponent(MapaMundi);
-    await fixture.whenStable();
-    const elemento = fixture.nativeElement as HTMLElement;
-
-    elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
+    const { fixture, elemento } = await abrir();
+    globo(fixture).value.set('BR');
     fixture.detectChanges();
     expect(elemento.querySelector('h2')?.textContent).toBe('Brasil');
     expect(elemento.querySelectorAll('ui-skeleton')).toHaveLength(ROTULOS_DO_PAIS.length);
@@ -35,68 +52,40 @@ describe('MapaMundi', () => {
     expect(elemento.querySelector('ui-skeleton')).toBeNull();
     expect(elemento.querySelector('[role=alert]')?.textContent).toContain('não foi configurada');
     expect(rede).not.toHaveBeenCalled();
-    expect(elemento.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('BR');
-    expect(elemento.querySelector('g.escolhido')?.getAttribute('data-grupo')).toBe('América');
 
-    [...elemento.querySelectorAll('button')]
-      .find(({ textContent }) => textContent?.includes('Limpar'))!
-      .click();
+    // A lista mostra o país escolhido no mapa e o limpa.
+    const lista: UiSelect = fixture.debugElement.query(By.directive(UiSelect)).componentInstance;
+    expect(lista.value()).toBe('BR');
+    lista.value.set(undefined);
     await fixture.whenStable();
-    expect(elemento.querySelector('path.escolhido')).toBeNull();
+    expect(globo(fixture).value()).toBeUndefined();
     expect(elemento.textContent).toContain('Nenhum país escolhido');
   });
 
   it('troca entre esfera e plano sem perder o país escolhido', async () => {
-    const fixture = TestBed.createComponent(MapaMundi);
-    await fixture.whenStable();
-    const elemento = fixture.nativeElement as HTMLElement;
-    elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
-    await fixture.whenStable();
+    const { fixture, elemento } = await abrir();
+    globo(fixture).value.set('BR');
+    await irParaOPlano(fixture);
+    expect(elemento.querySelector('ui-globo')).toBeNull();
+    expect(elemento.querySelectorAll('ui-mapa [role=option]')).toHaveLength(250);
+    const escolhidos = () =>
+      [...elemento.querySelectorAll('ui-mapa [aria-selected=true]')].map((regiao) =>
+        regiao.getAttribute('data-codigo'),
+      );
+    expect(escolhidos()).toEqual(['BR']);
 
-    [...elemento.querySelectorAll('button')]
-      .find(({ textContent }) => textContent?.trim() === 'Plano')!
-      .click();
+    elemento
+      .querySelector('ui-mapa [data-codigo=SG]')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await fixture.whenStable();
-    expect(elemento.querySelector('app-globo')).toBeNull();
-    expect(elemento.querySelectorAll('app-mapa [data-code]')).toHaveLength(250);
-    expect(elemento.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('BR');
+    expect(escolhidos()).toEqual(['SG']);
+    expect(elemento.querySelector('h2')?.textContent).toBe('Singapura');
   });
 
-  it('marca o lugar pequeno na esfera e no plano, sem esperar a API', async () => {
-    const fixture = TestBed.createComponent(MapaMundi);
+  it('com um país escolhido, mostra o link para ele, com o código na URL', async () => {
+    const { fixture, elemento } = await abrir();
+    globo(fixture).value.set('BR');
     await fixture.whenStable();
-    const elemento = fixture.nativeElement as HTMLElement;
-    elemento.querySelector('[data-code=SG]')!.dispatchEvent(new MouseEvent('click'));
-    await fixture.whenStable();
-    // Aparece quando o giro traz o lugar para a frente.
-    await vi.waitFor(
-      () => expect(elemento.querySelector('app-globo path.ponto')).not.toBeNull(),
-      2000,
-    );
-
-    [...elemento.querySelectorAll('button')]
-      .find(({ textContent }) => textContent?.trim() === 'Plano')!
-      .click();
-    await fixture.whenStable();
-    expect(elemento.querySelector('path.ponto')).not.toBeNull();
-  });
-
-  it('vai para o país escolhido, com o código na URL', async () => {
-    const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    const fixture = TestBed.createComponent(MapaMundi);
-    await fixture.whenStable();
-    const elemento = fixture.nativeElement as HTMLElement;
-    const botao = [...elemento.querySelectorAll('button')].find(({ textContent }) =>
-      textContent?.includes('Ir para o país'),
-    )!;
-    expect(botao.disabled).toBe(true);
-
-    elemento.querySelector('[data-code=BR]')!.dispatchEvent(new MouseEvent('click'));
-    await fixture.whenStable();
-    expect(botao.disabled).toBe(false);
-    botao.click();
-    expect(navegar).toHaveBeenCalledExactlyOnceWith(['/mapa-pais'], {
-      queryParams: { pais: 'BR' },
-    });
+    expect(elemento.querySelector('.controles a')?.getAttribute('href')).toBe('/mapa-pais?pais=BR');
   });
 });

@@ -1,15 +1,15 @@
 /** Projeta e desenha um país a partir das coordenadas. Só importa tipos, porque os testes de `scripts/` leem este arquivo no Node. */
-import type { Forma } from '../../compartilhado/mapa';
+import type { IMapaRegiao } from '@masterkeymaterial/ui/mapa';
 import type { AreaDoPais, Coordenada, MapaDoPais } from './contornos';
-import type { Limites } from './ruas.logica';
+
+/** Cantos sudoeste e nordeste. */
+export type Limites = readonly [Coordenada, Coordenada];
 
 export interface DesenhoDoPais {
   readonly viewBox: string;
   /** Molduras das áreas desenhadas fora do lugar real, em um só atributo `d`. */
   readonly quadro: string | null;
-  readonly formas: readonly Forma[];
-  /** Centro das áreas pequenas demais para se ver, pelo código. */
-  readonly pontos: ReadonlyMap<string, { readonly x: number; readonly y: number }>;
+  readonly formas: readonly IMapaRegiao[];
 }
 
 type Ponto = readonly [x: number, y: number];
@@ -24,8 +24,6 @@ const LADO = 10_000;
 const ALTURA_DO_QUADRO = 2200;
 const MARGEM = 150;
 const DISTANCIA = 400;
-/** Abaixo disso, a área escolhida ganha um ponto. */
-const LADO_PEQUENO = 100;
 /** Se nenhuma ilha chega a este tamanho, o país é um arquipélago espalhado, e as menores viram um círculo com este diâmetro. */
 const LADO_DA_MAIOR_ILHA = LADO / 10;
 const DIAMETRO_DA_ILHA = 120;
@@ -184,13 +182,6 @@ export function desenharPais(mapa: MapaDoPais, nomeDoPais: string): DesenhoDoPai
       .join('');
   };
 
-  const pontos = new Map<string, { x: number; y: number }>();
-  for (const { area, aneis } of projetadas) {
-    const { a0, b0, a1, b1 } = medir(aneis);
-    if (Math.max(a1 - a0, b1 - b0) < LADO_PEQUENO) {
-      pontos.set(area.codigo, { x: (a0 + a1) / 2, y: (b0 + b1) / 2 });
-    }
-  }
   // Os círculos passam da borda das ilhas.
   const folga = espalhado ? DIAMETRO_DA_ILHA : 0;
   return {
@@ -203,7 +194,6 @@ export function desenharPais(mapa: MapaDoPais, nomeDoPais: string): DesenhoDoPai
       nome: area.nome || nomeDoPais,
       desenho: desenharAneis(aneis),
     })),
-    pontos,
   };
 }
 

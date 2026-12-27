@@ -8,7 +8,7 @@ export interface Ferramenta {
   readonly titulo: string;
   /** Uma frase; aparece no cartão, na página e na `description` do HTML. */
   readonly descricao: string;
-  /** Nome de um ícone do `ui-icon`. */
+  /** Nome de um ícone do `ui-icon`, registrado em `icones.ts`. */
   readonly icone: string;
   readonly categoria: string;
   readonly palavrasChave: readonly string[];

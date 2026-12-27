@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { UiEmptyState } from '@masterkeymaterial/ui';
+import { UiButtonNativo, UiEmptyState } from '@masterkeymaterial/ui';
 
 @Component({
   selector: 'app-nao-encontrada',
-  imports: [RouterLink, UiEmptyState],
+  imports: [RouterLink, UiButtonNativo, UiEmptyState],
   template: `
     <h1>Página não encontrada</h1>
     <ui-empty-state
@@ -12,7 +12,7 @@ import { UiEmptyState } from '@masterkeymaterial/ui';
       titulo="Não há nada neste endereço"
       descricao="Confira se o link foi copiado por inteiro ou procure a ferramenta na página inicial."
     >
-      <a slot="acao" routerLink="/">Ir para o início</a>
+      <a slot="acao" uiButton routerLink="/">Ir para o início</a>
     </ui-empty-state>
   `,
   styles: `

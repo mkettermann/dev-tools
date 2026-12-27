@@ -26,8 +26,10 @@ export class Inicio {
   private readonly injector = inject(Injector);
   private readonly elemento: HTMLElement = inject(ElementRef).nativeElement;
 
+  private readonly encontradas = computed(() => buscarFerramentas(CATALOGO, this.busca()));
+  protected readonly total = computed(() => this.encontradas().length);
   protected readonly grupos = computed(() => {
-    const encontradas = buscarFerramentas(CATALOGO, this.busca());
+    const encontradas = this.encontradas();
     const slugs = this.fixadas.slugs();
     const fixadas = encontradas.filter(({ slug }) => slugs.includes(slug));
     const demais = agruparPorCategoria(encontradas.filter(({ slug }) => !slugs.includes(slug)));

@@ -19,13 +19,8 @@ p {
 }
 
 ui-procurar {
-  width: fit-content;
-  max-width: 100%;
+  max-width: 360px;
   margin-top: var(--sys-space-lg);
-  padding: var(--sys-space-2xs) var(--sys-space-sm) var(--sys-space-2xs) var(--sys-space-2xs);
-  border: 1px solid var(--sys-on-surface-variant);
-  border-radius: var(--sys-radius-lg);
-  background: var(--sys-surface);
 }
 
 ul {

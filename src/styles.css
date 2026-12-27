@@ -1,4 +1,4 @@
-@import '@masterkeymaterial/ui/css/masterkey.css';
+@import '@masterkeymaterial/ui/css/masterkey-sem-icones.min.css';
 
 *,
 *::before,
@@ -18,36 +18,23 @@ a {
   color: var(--sys-primary-texto);
 }
 
-/* `!important` porque os componentes da biblioteca definem o próprio `outline`,
-   transparente por padrão, e o foco do teclado ficaria invisível. */
+/* O mesmo contorno dos componentes da biblioteca, nos links e campos escritos aqui. */
 :focus-visible {
-  outline: 2px solid var(--sys-primary-texto) !important;
-  outline-offset: 2px !important;
+  outline: var(--sys-foco-largura) solid var(--sys-foco-cor);
+  outline-offset: var(--sys-foco-distancia);
 }
 
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-}
-
-/* Sem isso, o `ui-modal-box` encolhe até o conteúdo e fica fora do centro. */
-ui-modal-box {
-  width: 100%;
-}
-
-/* Fechado, o painel do `ui-drawer` fica fora da tela, mas a sombra dele aparece na borda. */
-ui-drawer:not(.aberto) .drawer-panel {
-  box-shadow: none;
+/* A borda padrão da caixa tem contraste de 1,14, e o mínimo é 3. */
+ui-check-box {
+  --ui-outline: var(--sys-borda-campo);
 }
 
 /* O mapa precisa de mais largura que o texto: países pequenos são difíceis de clicar. */
-#conteudo:has(app-mapa) {
+#conteudo:has(ui-mapa, ui-globo) {
   max-width: 1600px;
 }
 
-/* Lista e botões no topo das ferramentas de mapa. */
+/* Listas e botões no topo das ferramentas de mapa. */
 .controles {
   display: flex;
   flex-wrap: wrap;
@@ -58,31 +45,4 @@ ui-drawer:not(.aberto) .drawer-panel {
 .controles ui-select {
   flex: 1 1 220px;
   max-width: 360px;
-  --ui-height: 38px;
-  padding: 0 var(--sys-space-xs);
-  border: 1px solid var(--sys-on-surface-variant);
-  border-radius: var(--sys-radius-md);
-  background: var(--sys-surface);
-}
-
-/* O foco contorna o campo inteiro, e não só o texto dentro dele. */
-.controles ui-select:focus-within {
-  outline: 2px solid var(--sys-primary-texto);
-  outline-offset: 2px;
-}
-
-.controles ui-select input:focus-visible,
-.e-select-search:focus-visible {
-  outline: none !important;
-}
-
-/* Na lista aberta, o contorno envolve a busca inteira. Fica por dentro, porque o painel corta o que passa da borda. */
-.e-select-search-area:has(.e-select-search:focus-visible) {
-  outline: 2px solid var(--sys-primary-texto);
-  outline-offset: -2px;
-}
-
-/* Afasta o texto do contorno. */
-.e-select-options-container .e-select-search-area .e-select-search {
-  padding-inline-start: var(--sys-space-sm);
 }

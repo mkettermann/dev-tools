@@ -1,5 +1,0 @@
-:host {
-  --mapa-altura: 80vh;
-  /* Abaixo do mapa, a ficha tem a largura toda. */
-  --ficha-colunas: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-}

@@ -1,4 +1,5 @@
-import type { Forma, GrupoDeFormas } from '../../compartilhado/mapa';
+import type { IMapaRegiao } from '@masterkeymaterial/ui/mapa';
+import type { IMapaRuasArea } from '@masterkeymaterial/ui/mapa-ruas';
 import {
   descreverDensidade,
   descreverFusos,
@@ -7,7 +8,6 @@ import {
   preencher,
 } from '../../compartilhado/valores';
 import type { AreaDoPais, Contornos } from './contornos';
-import type { AreaNasRuas } from './ruas.logica';
 
 /**
  * Um passo da busca, do país até as ruas. Vira a parte da URL depois do `#` e o `id` do título para onde a tela vai.
@@ -45,7 +45,7 @@ export const CIDADE_UNICA: Readonly<
 export function localizar(
   opcoes: readonly { readonly k: string; readonly v: string }[],
   contornos: Contornos,
-): AreaNasRuas[] {
+): IMapaRuasArea[] {
   return opcoes.map(({ k, v }) => ({ codigo: k, nome: v, aneis: contornos.get(k) ?? [] }));
 }
 
@@ -53,32 +53,29 @@ export interface MapaLido {
   readonly viewBox: string;
   /** Moldura da área desenhada fora do lugar real. */
   readonly quadro: string | null;
-  readonly grupos: readonly (GrupoDeFormas & {
-    /** Limites do grupo, para mostrá-lo sozinho. Vazio no mapa sem grupos. */
-    readonly caixa: string;
-  })[];
+  readonly regioes: readonly IMapaRegiao[];
+  /** Limites de cada grupo, para mostrá-lo sozinho. Vazio no mapa sem grupos. */
+  readonly caixas: ReadonlyMap<string, string>;
 }
 
-/** Lê os SVG de `scripts/gerar-mapas.ts`. Sem `<g>`, como no mapa de um estado, tudo forma um grupo só. */
+/** Lê os SVG de `scripts/gerar-mapas.ts`. Sem `<g>`, como no mapa de um estado, as áreas ficam sem grupo. */
 export function lerMapa(svg: string): MapaLido {
-  const formas = (trecho: string): Forma[] =>
+  const ler = (trecho: string, grupo?: string): IMapaRegiao[] =>
     [...trecho.matchAll(/<path data-code="([^"]+)" data-nome="([^"]+)" d="([^"]+)"/g)].map(
-      ([, codigo, nome, desenho]) => ({ codigo, nome, desenho }),
+      ([, codigo, nome, desenho]) => ({ codigo, nome, desenho, ...(grupo && { grupo }) }),
     );
-  const grupos = [...svg.matchAll(/<g data-grupo="([^"]+)" data-caixa="([^"]+)">(.*?)<\/g>/gs)].map(
-    ([, nome, caixa, trecho]) => ({ nome, caixa, formas: formas(trecho) }),
-  );
+  const grupos = [...svg.matchAll(/<g data-grupo="([^"]+)" data-caixa="([^"]+)">(.*?)<\/g>/gs)];
   return {
     viewBox: /viewBox="([^"]+)"/.exec(svg)?.[1] ?? '',
     quadro: /data-quadro="([^"]+)"/.exec(svg)?.[1] ?? null,
-    grupos: grupos.length ? grupos : [{ nome: '', caixa: '', formas: formas(svg) }],
+    regioes: grupos.length ? grupos.flatMap(([, nome, , trecho]) => ler(trecho, nome)) : ler(svg),
+    caixas: new Map(grupos.map(([, nome, caixa]) => [nome, caixa])),
   };
 }
 
 /** Opções do `ui-select`, em ordem alfabética. */
 export function listar(mapa: MapaLido): { k: string; v: string }[] {
-  return mapa.grupos
-    .flatMap(({ formas }) => formas)
+  return mapa.regioes
     .map(({ codigo, nome }) => ({ k: codigo, v: nome }))
     .sort((a, b) => a.v.localeCompare(b.v, 'pt-BR'));
 }

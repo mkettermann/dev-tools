@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { IDBFactory } from 'fake-indexeddb';
+import { confirmarModal } from '@masterkeymaterial/ui/testes';
 import { Banco } from '../../compartilhado/banco';
 import { Jwt } from './jwt';
 
@@ -66,7 +67,7 @@ describe('Jwt', () => {
 
     await digitar('jwt-chave', SEGREDO);
     expect(elemento.textContent).toContain('A assinatura não confere');
-    elemento.querySelector<HTMLElement>('[role=checkbox]')!.click();
+    elemento.querySelector<HTMLElement>('input[type=checkbox]')!.click();
     await fixture.whenStable();
     expect(elemento.textContent).toContain('A assinatura confere');
 
@@ -85,7 +86,7 @@ describe('Jwt', () => {
     expect(botao('Salvar').disabled && botao('Carregar').disabled).toBe(true);
     await digitar('jwt-token', TOKEN);
     await digitar('jwt-chave', SEGREDO);
-    elemento.querySelector<HTMLElement>('[role=checkbox]')!.click();
+    elemento.querySelector<HTMLElement>('input[type=checkbox]')!.click();
     await salvarComo('  exemplo ');
     const [item] = await TestBed.inject(Banco).listar('jwt');
     expect(item.nome).toBe('exemplo');
@@ -120,9 +121,9 @@ describe('Jwt', () => {
     botao('Carregar').click();
     await ate(() => document.querySelector('.item'));
     botao('Excluir tudo o que está salvo nesta ferramenta').click();
-    await ate(() => document.querySelector('[role=alert]'));
+    await ate(() => document.querySelector('[role=alertdialog]'));
     expect(await banco.listar('jwt')).toHaveLength(1);
-    botao('Excluir tudo').click();
+    await confirmarModal('Excluir tudo');
     await ate(() => botao('Carregar').disabled);
     expect(await banco.listar('jwt')).toEqual([]);
     expect(await banco.listar('outra')).toHaveLength(1);
@@ -147,6 +148,6 @@ describe('Jwt', () => {
     const { elemento, digitar } = await criar();
     await digitar('jwt-token', 'abc');
     expect(elemento.querySelector('#jwt-token')?.getAttribute('aria-invalid')).toBe('true');
-    expect(elemento.querySelector('#jwt-erro')?.textContent).toContain('três partes');
+    expect(elemento.querySelector('ui-campo')?.textContent).toContain('três partes');
   });
 });

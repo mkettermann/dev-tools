@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { By } from '@angular/platform-browser';
+import { UiSelect } from '@masterkeymaterial/ui';
 import { MapaPais } from './mapa-pais';
 
 /** Nos testes, `MASTERKEY_CHAVE` é vazia: a consulta falha sem chamar a rede. */
@@ -52,10 +54,24 @@ describe('MapaPais', () => {
     await harness.fixture.whenStable();
   }
 
+  /** O mesmo que o botão de limpar da lista. */
+  async function limpar(rotulo: string): Promise<void> {
+    const lista = harness.fixture.debugElement
+      .queryAll(By.directive(UiSelect))
+      .map(({ componentInstance }) => componentInstance as UiSelect)
+      .find((select) => select.ariaLabel() === rotulo)!;
+    lista.value.set(undefined);
+    await harness.fixture.whenStable();
+  }
+
   const endereco = () => TestBed.inject(Router).url;
   const titulos = (pagina: HTMLElement) =>
     [...pagina.querySelectorAll('app-ficha h2')].map((h2) => h2.textContent);
-  const mapas = (pagina: HTMLElement) => [...pagina.querySelectorAll('app-mapa')];
+  const escolhidas = (parte: Element) =>
+    [...parte.querySelectorAll('[data-codigo][aria-selected=true]')].map((regiao) =>
+      regiao.getAttribute('data-codigo'),
+    );
+  const mapas = (pagina: HTMLElement) => [...pagina.querySelectorAll('ui-mapa')];
 
   it('sem país na URL, mostra só o seletor', async () => {
     const pagina = await abrir('/mapa-pais');
@@ -76,52 +92,45 @@ describe('MapaPais', () => {
     const pagina = await abrir('/mapa-pais?pais=br');
     expect(mapas(pagina)).toHaveLength(1);
 
-    await clicar(pagina.querySelector('[data-code=PR]'));
+    await clicar(pagina.querySelector('[data-codigo=PR]'));
     const [pais, regiao, estado] = mapas(pagina);
-    expect(pais.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('PR');
-    expect(pais.querySelector('g.escolhido')?.getAttribute('data-grupo')).toBe('Sul');
-    expect(regiao.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('PR');
-    expect(regiao.querySelectorAll('g path')).toHaveLength(3);
-    expect(estado.querySelectorAll('g path')).toHaveLength(399);
+    expect(escolhidas(pais)).toEqual(['PR']);
+    expect(escolhidas(regiao)).toEqual(['PR']);
+    expect(regiao.querySelectorAll('[data-codigo]')).toHaveLength(3);
+    expect(estado.querySelectorAll('[data-codigo]')).toHaveLength(399);
     expect(pagina.querySelectorAll('app-ficha h2')).toHaveLength(1);
 
-    await clicar(estado.querySelector('[data-code="4106902"]'));
+    await clicar(estado.querySelector('[data-codigo="4106902"]'));
     expect(titulos(pagina)).toEqual(['Paraná', 'Curitiba']);
 
-    // Limpar a cidade mantém o estado e devolve o foco à lista de cidades.
-    const limparCidade = pagina.querySelector<HTMLButtonElement>('.nivel .controles button')!;
-    expect(limparCidade.disabled).toBe(false);
-    await clicar(limparCidade);
-    expect(estado.querySelector('path.escolhido')).toBeNull();
-    expect(pais.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('PR');
-    expect(limparCidade.disabled).toBe(true);
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Cidade');
-    await clicar(estado.querySelector('[data-code="4106902"]'));
+    // Limpar a cidade mantém o estado.
+    await limpar('Cidade');
+    expect(escolhidas(estado)).toEqual([]);
+    expect(escolhidas(pais)).toEqual(['PR']);
+    await clicar(estado.querySelector('[data-codigo="4106902"]'));
 
     // Trocar o estado pela região atualiza o país e limpa a cidade.
-    await clicar(regiao.querySelector('[data-code=SC]'));
-    expect(pais.querySelector('path.escolhido')?.getAttribute('data-code')).toBe('SC');
+    await clicar(regiao.querySelector('[data-codigo=SC]'));
+    expect(escolhidas(pais)).toEqual(['SC']);
     expect(titulos(pagina)).toEqual(['Santa Catarina']);
 
-    await clicar(
-      [...pagina.querySelectorAll('button')].find((b) => b.textContent?.includes('Limpar')),
-    );
+    await limpar('Estado');
     expect(mapas(pagina)).toHaveLength(1);
-    expect(pagina.querySelector('path.escolhido')).toBeNull();
+    expect(escolhidas(pagina)).toEqual([]);
   });
 
   it('cada clique leva ao título do próximo nível, com o link na URL', async () => {
     const pagina = await abrir('/mapa-pais?pais=BR');
-    await clicar(mapas(pagina)[0].querySelector('[data-code=PR]'));
+    await clicar(mapas(pagina)[0].querySelector('[data-codigo=PR]'));
     expect(endereco()).toBe('/mapa-pais?pais=BR#regiao-PR');
     // O estado já estava escolhido: o clique na região ainda leva adiante.
-    await clicar(mapas(pagina)[1].querySelector('[data-code=PR]'));
+    await clicar(mapas(pagina)[1].querySelector('[data-codigo=PR]'));
     expect(endereco()).toBe('/mapa-pais?pais=BR#estado-PR');
-    await clicar(mapas(pagina)[2].querySelector('[data-code="4106902"]'));
+    await clicar(mapas(pagina)[2].querySelector('[data-codigo="4106902"]'));
     expect(endereco()).toBe('/mapa-pais?pais=BR#cidade-PR-4106902');
-    expect(pagina.querySelectorAll('app-ruas')).toHaveLength(1);
+    expect(pagina.querySelectorAll('ui-mapa-ruas')).toHaveLength(1);
     // Repetir o clique volta a mover a tela, sem mudar o endereço.
-    await clicar(mapas(pagina)[2].querySelector('[data-code="4106902"]'));
+    await clicar(mapas(pagina)[2].querySelector('[data-codigo="4106902"]'));
     expect(movidos).toEqual([
       '#regiao-PR Região Sul',
       '#estado-PR Paraná 399 cidades',
@@ -147,7 +156,7 @@ describe('MapaPais', () => {
 
   it('no Distrito Federal, pula o mapa de uma cidade só e mostra as ruas de Brasília', async () => {
     const pagina = await abrir('/mapa-pais?pais=BR#estado-DF');
-    await vi.waitFor(() => expect(pagina.querySelectorAll('app-ruas')).toHaveLength(1));
+    await vi.waitFor(() => expect(pagina.querySelectorAll('ui-mapa-ruas')).toHaveLength(1));
     expect(mapas(pagina)).toHaveLength(2);
     expect(titulos(pagina)).toEqual(['Distrito Federal', 'Brasília']);
     expect(pagina.querySelectorAll('ui-select')).toHaveLength(2);
@@ -162,14 +171,14 @@ describe('MapaPais', () => {
   it('mostra Mônaco sem divisões, e o clique em qualquer parte do mapa leva às ruas', async () => {
     const pagina = await abrir('/mapa-pais?pais=MC');
     expect(mapas(pagina)).toHaveLength(1);
-    expect(mapas(pagina)[0].querySelectorAll('g path')).toHaveLength(1);
+    expect(mapas(pagina)[0].querySelectorAll('[data-codigo]')).toHaveLength(1);
     expect(pagina.querySelectorAll('ui-select')).toHaveLength(1);
-    expect(pagina.querySelectorAll('app-ruas')).toHaveLength(1);
+    expect(pagina.querySelectorAll('ui-mapa-ruas')).toHaveLength(1);
     expect(titulos(pagina)).toEqual(['Mônaco']);
 
-    await clicar(pagina.querySelector('[data-code=MC]'));
+    await clicar(pagina.querySelector('[data-codigo=MC]'));
     expect(endereco()).toBe('/mapa-pais?pais=MC#pais-MC');
-    await clicar(pagina.querySelector('app-mapa svg'));
+    await clicar(pagina.querySelector('ui-mapa svg'));
     await clicar(
       [...pagina.querySelectorAll('button')].find((b) => b.textContent?.includes('Ver as ruas')),
     );
@@ -179,25 +188,21 @@ describe('MapaPais', () => {
   it('mostra as divisões de outro país, com o mesmo efeito no clique, na lista e no link', async () => {
     const pagina = await abrir('/mapa-pais?pais=ar');
     expect(mapas(pagina)).toHaveLength(1);
-    expect(pagina.querySelectorAll('app-ruas')).toHaveLength(0);
+    expect(pagina.querySelectorAll('ui-mapa-ruas')).toHaveLength(0);
     expect(pagina.textContent).toContain('2 divisões');
     expect(pagina.textContent).toContain(
       'Em quadros, fora do lugar e da escala reais: Terra do Fogo.',
     );
 
-    await clicar(pagina.querySelector('[data-code=B]'));
+    await clicar(pagina.querySelector('[data-codigo=B]'));
     expect(endereco()).toBe('/mapa-pais?pais=ar#divisao-B');
     expect(titulos(pagina)).toEqual(['Buenos Aires', 'Argentina']);
     expect(pagina.querySelector('dl')?.textContent).toContain('AR-B');
     expect(movidos).toEqual(['#divisao-B Buenos Aires']);
 
-    const limpar = [...pagina.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('Limpar'),
-    );
-    await clicar(limpar);
+    await limpar('Divisão');
     expect(endereco()).toBe('/mapa-pais?pais=ar');
     expect(titulos(pagina)).toEqual([]);
-    expect(document.activeElement?.getAttribute('aria-label')).toBe('Divisão');
   });
 
   it('abre direto pelo link da divisão e ignora a que não existe', async () => {

@@ -3,19 +3,24 @@ import {
   afterRenderEffect,
   Component,
   computed,
-  ElementRef,
   inject,
   linkedSignal,
   resource,
-  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UiButton, UiCard, UiEmptyState, UiSelect, UiSkeleton } from '@masterkeymaterial/ui';
+import {
+  UiAviso,
+  UiButton,
+  UiCard,
+  UiEmptyState,
+  UiSelect,
+  UiSkeleton,
+} from '@masterkeymaterial/ui';
+import { UiMapa } from '@masterkeymaterial/ui/mapa';
+import { UiMapaRuas } from '@masterkeymaterial/ui/mapa-ruas';
 import { consultarApi } from '../../compartilhado/api-masterkey';
 import { Ficha } from '../../compartilhado/ficha';
-import { devolverFoco } from '../../compartilhado/foco';
-import { Mapa } from '../../compartilhado/mapa';
 import { PaginaFerramenta } from '../../compartilhado/pagina-ferramenta';
 import { nomeDoPais, PAISES } from '../../compartilhado/paises';
 import { abrirContornos, abrirPais, DO_OPENSTREETMAP } from './contornos';
@@ -39,20 +44,21 @@ import {
 import { abrirMapaDoEstado, MAPA_DO_BRASIL } from './mapas';
 import { moverPara } from './mover';
 import { OutroPais } from './outro-pais';
-import { Ruas } from './ruas';
+import { SERVIDOR_DAS_RUAS } from './servidor-das-ruas';
 
 @Component({
   selector: 'app-mapa-pais',
   imports: [
     Ficha,
-    Mapa,
     NgTemplateOutlet,
     OutroPais,
     PaginaFerramenta,
-    Ruas,
+    UiAviso,
     UiButton,
     UiCard,
     UiEmptyState,
+    UiMapa,
+    UiMapaRuas,
     UiSelect,
     UiSkeleton,
   ],
@@ -103,9 +109,20 @@ export class MapaPais {
   protected readonly nomeDoEstado = computed(
     () => this.estados().find(({ k }) => k === this.uf())?.v ?? '',
   );
-  protected readonly regiao = computed(() =>
-    this.mapa()?.grupos.find(({ formas }) => formas.some(({ codigo }) => codigo === this.uf())),
-  );
+  /** A região do estado escolhido, sozinha. Sem o grupo, que tingiria o mapa todo. */
+  protected readonly regiao = computed(() => {
+    const mapa = this.mapa();
+    const nome = mapa?.regioes.find(({ codigo }) => codigo === this.uf())?.grupo;
+    return mapa && nome
+      ? {
+          nome,
+          caixa: mapa.caixas.get(nome) ?? '',
+          estados: mapa.regioes
+            .filter(({ grupo }) => grupo === nome)
+            .map(({ codigo, nome, desenho }) => ({ codigo, nome, desenho })),
+        }
+      : null;
+  });
 
   protected readonly cidadeUnica = computed(() => CIDADE_UNICA[this.uf() ?? '']);
   protected readonly arquivo = resource({
@@ -187,8 +204,7 @@ export class MapaPais {
       : null;
   });
 
-  private readonly seletorDeEstado = viewChild('seletorDeEstado', { read: ElementRef });
-  private readonly seletorDeCidade = viewChild('seletorDeCidade', { read: ElementRef });
+  protected readonly ruas = SERVIDOR_DAS_RUAS;
 
   /** Link aberto sem mover a tela, como ao limpar a cidade. */
   private parado: string | null = null;
@@ -227,14 +243,14 @@ export class MapaPais {
     this.router.navigate([], { queryParamsHandling: 'preserve', fragment });
   }
 
-  protected escolherPais(valor: unknown): void {
-    if (valor) {
-      this.router.navigate([], { queryParams: { pais: valor } });
+  protected escolherPais(pais: string | undefined): void {
+    if (pais) {
+      this.router.navigate([], { queryParams: { pais } });
     }
   }
 
-  protected escolherEstado(codigo: unknown): void {
-    if (typeof codigo === 'string' && codigo) {
+  protected escolherEstado(codigo: string | undefined): void {
+    if (codigo) {
       this.abrir({ nivel: 'regiao', codigo });
     } else {
       this.navegar();
@@ -245,9 +261,9 @@ export class MapaPais {
     this.abrir({ nivel: 'estado', codigo });
   }
 
-  protected escolherCidade(cidade: unknown): void {
+  protected escolherCidade(cidade: string | undefined): void {
     const codigo = this.uf();
-    if (codigo && typeof cidade === 'string' && cidade) {
+    if (codigo && cidade) {
       this.abrir({ nivel: 'cidade', codigo, cidade });
     } else {
       this.fecharCidade();
@@ -257,15 +273,5 @@ export class MapaPais {
   private fecharCidade(): void {
     this.parado = this.links().estado;
     this.navegar(this.parado);
-  }
-
-  protected limpar(evento: MouseEvent): void {
-    this.navegar();
-    devolverFoco(evento, this.seletorDeEstado());
-  }
-
-  protected limparCidade(evento: MouseEvent): void {
-    this.fecharCidade();
-    devolverFoco(evento, this.seletorDeCidade());
   }
 }

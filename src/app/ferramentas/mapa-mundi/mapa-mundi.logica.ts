@@ -1,24 +1,19 @@
-import type { Forma, GrupoDeFormas } from '../../compartilhado/mapa';
+import type { IGloboRegiao, IMapaRegiao } from '@masterkeymaterial/ui/mapa';
 import { nomeDoPais } from '../../compartilhado/paises';
 
-export interface Lugar {
-  /** ISO 3166-1 alfa-2. */
-  readonly codigo: string;
-  readonly nome: string;
-  /** Igual ao da API. Fica no SVG para destacar o continente sem consultar a rede. */
-  readonly continente: string;
-  /** Atributo `d` do `<path>`, só com `M`, `l` e `Z`. */
-  readonly desenho: string;
+export interface Lugar extends IMapaRegiao {
+  /** O continente, igual ao da API. Fica no SVG para ser destacado sem consultar a rede. */
+  readonly grupo: string;
 }
 
 /** No SVG plano. */
-export interface Ponto {
+interface Ponto {
   readonly x: number;
   readonly y: number;
 }
 
 /** Em graus. */
-export interface Coordenadas {
+interface Coordenadas {
   readonly latitude: number;
   readonly longitude: number;
 }
@@ -26,87 +21,77 @@ export interface Coordenadas {
 /** Lê o SVG do projeto e ordena pelo nome, que vem do navegador e não depende da API. */
 export function lerMapa(svg: string): Lugar[] {
   return [...svg.matchAll(/<g data-continente="([^"]+)">(.*?)<\/g>/gs)]
-    .flatMap(([, continente, grupo]) =>
-      [...grupo.matchAll(/<path data-code="([A-Z]{2})" d="([^"]+)"/g)].map(
-        ([, codigo, desenho]) => ({ codigo, continente, desenho, nome: nomeDoPais(codigo) }),
+    .flatMap(([, grupo, trecho]) =>
+      [...trecho.matchAll(/<path data-code="([A-Z]{2})" d="([^"]+)"/g)].map(
+        ([, codigo, desenho]) => ({ codigo, grupo, desenho, nome: nomeDoPais(codigo) }),
       ),
     )
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
-export function agruparPorContinente(lugares: readonly Lugar[]): GrupoDeFormas[] {
-  const grupos = new Map<string, Forma[]>();
-  for (const { codigo, nome, continente, desenho } of lugares) {
-    grupos.set(continente, [...(grupos.get(continente) ?? []), { codigo, nome, desenho }]);
-  }
-  return [...grupos].map(([nome, formas]) => ({ nome, formas }));
-}
-
-/** Anéis do desenho, do maior para o menor. */
-export function lerAneis(desenho: string): Ponto[][] {
-  return [...desenho.matchAll(/M([^Z]+)Z/g)]
-    .map(([, anel]) => {
-      let x = 0;
-      let y = 0;
-      return anel.split('l').map((par) => {
-        const [dx, dy] = par.split(',').map(Number);
-        x += dx;
-        y += dy;
-        return { x, y };
-      });
-    })
-    .map((anel) => ({ anel, area: medir(anel).area }))
-    .sort((a, b) => b.area - a.area)
-    .map(({ anel }) => anel);
-}
-
-/** Área e centro de massa. O primeiro ponto é a origem, para as ilhas pequenas não perderem precisão. */
-function medir(anel: readonly Ponto[]): { area: number; centro: Ponto } {
-  const [origem] = anel;
-  let [soma, somaX, somaY] = [0, 0, 0];
-  anel.forEach((ponto, i) => {
-    const proximo = anel[(i + 1) % anel.length];
-    const [x, y] = [ponto.x - origem.x, ponto.y - origem.y];
-    const [a, b] = [proximo.x - origem.x, proximo.y - origem.y];
-    const cruzado = x * b - a * y;
-    soma += cruzado;
-    somaX += (x + a) * cruzado;
-    somaY += (y + b) * cruzado;
+/** O desenho só tem `M`, `l` e `Z`. */
+function lerAneis(desenho: string): Ponto[][] {
+  return [...desenho.matchAll(/M([^Z]+)Z/g)].map(([, anel]) => {
+    let x = 0;
+    let y = 0;
+    return anel.split('l').map((par) => {
+      const [dx, dy] = par.split(',').map(Number);
+      x += dx;
+      y += dy;
+      return { x, y };
+    });
   });
-  const centro = soma
-    ? { x: origem.x + somaX / (3 * soma), y: origem.y + somaY / (3 * soma) }
-    : origem;
-  return { area: Math.abs(soma / 2), centro };
-}
-
-/** O centro é o da maior parte do país: o da França fica na Europa, e não no meio do Atlântico. */
-export function centralizar(aneis: readonly (readonly Ponto[])[]): Ponto {
-  return medir(aneis[0]).centro;
-}
-
-/** Cerca de 120 km no equador. Um lugar menor quase não aparece no mapa inteiro. */
-const LADO_PEQUENO = 300;
-
-/** Onde marcar um lugar pequeno demais para se ver, como Singapura. `undefined` nos outros. */
-export function marcar({ desenho }: Lugar): Ponto | undefined {
-  const aneis = lerAneis(desenho);
-  const lado = (eixo: 'x' | 'y') => {
-    const valores = aneis[0].map((ponto) => ponto[eixo]);
-    return Math.max(...valores) - Math.min(...valores);
-  };
-  return Math.max(lado('x'), lado('y')) < LADO_PEQUENO ? centralizar(aneis) : undefined;
 }
 
 /** Área visível do SVG. A Antártida passa da borda de baixo, para não ocupar metade do mapa. */
 export const VIEW_BOX_PLANO = '-45000 -29000 90000 56000';
+const BORDA_DE_BAIXO = 27_000;
+
+/** Corta na borda de baixo o que passa dela: o `ui-mapa` desenha também fora do `viewBox`. */
+export function cortarNaBorda(lugar: Lugar): Lugar {
+  const aneis = lerAneis(lugar.desenho);
+  if (aneis.every((anel) => anel.every(({ y }) => y <= BORDA_DE_BAIXO))) {
+    return lugar;
+  }
+  const desenho = aneis
+    .map((anel) => `M${anel.map(({ x, y }) => `${x},${Math.min(y, BORDA_DE_BAIXO)}`).join('L')}Z`)
+    .join('');
+  return { ...lugar, desenho };
+}
+
+/** Recupera do SVG plano a latitude e a longitude, para o `ui-globo`. */
+export function levarParaEsfera({ codigo, nome, grupo, desenho }: Lugar): IGloboRegiao {
+  return {
+    codigo,
+    nome,
+    grupo,
+    aneis: lerAneis(desenho).map((anel) =>
+      anel
+        // Na esfera, o corte não existe: do trecho sobre ele, ficam só as pontas do litoral.
+        .filter(
+          (ponto, i) =>
+            !(noCorte(ponto) && noCorte(anel.at(i - 1)!) && noCorte(anel[(i + 1) % anel.length])),
+        )
+        .map((ponto): [number, number] => {
+          const { latitude, longitude } = coordenadasDoPonto(ponto);
+          return [longitude, latitude];
+        }),
+    ),
+  };
+}
+
+/** Nas bordas do SVG plano: os lados e o polo sul, que só a Antártida alcança e que nele é uma linha inteira. */
+function noCorte(ponto: Ponto): boolean {
+  return Math.abs(ponto.x) >= LARGURA / 2 - 1 || coordenadasDoPonto(ponto).latitude < -89.9;
+}
 
 /** Largura do SVG, que dá a volta ao mundo com x = 0 no meridiano central. */
-export const LARGURA = 90_000;
+const LARGURA = 90_000;
 /** Em graus. */
 const MERIDIANO = 11.5;
 
 /** Latitude e longitude de um ponto do SVG, que está na projeção de Miller, com o equador em y = 0. */
-export function coordenadasDoPonto({ x, y }: Ponto): Coordenadas {
+function coordenadasDoPonto({ x, y }: Ponto): Coordenadas {
   const graus = 180 / Math.PI;
   const raio = LARGURA / (2 * Math.PI);
   return {

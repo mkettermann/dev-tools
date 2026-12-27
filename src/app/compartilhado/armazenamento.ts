@@ -21,3 +21,15 @@ export function guardarPreferencia(chave: Chave, valor: string): void {
     // Armazenamento bloqueado ou cheio: a preferência vale só até sair da página.
   }
 }
+
+/** Até a 1.16.0, o tema era guardado como `light` ou `dark`, que o `tema-inicial.js` da biblioteca não conhece. */
+const TEMAS_ANTIGOS: Readonly<Record<string, string>> = { light: 'claro', dark: 'escuro' };
+
+export function lerTema(): string | null {
+  const tema = lerPreferencia('tema');
+  const novo = TEMAS_ANTIGOS[tema ?? ''];
+  if (novo) {
+    guardarPreferencia('tema', novo);
+  }
+  return novo ?? tema;
+}

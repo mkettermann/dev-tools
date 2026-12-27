@@ -1,15 +1,15 @@
-import { Component, computed, ElementRef, input, output, resource, viewChild } from '@angular/core';
+import { Component, computed, input, output, resource } from '@angular/core';
 import { UiButton, UiSelect } from '@masterkeymaterial/ui';
+import { UiMapa } from '@masterkeymaterial/ui/mapa';
+import { UiMapaRuas } from '@masterkeymaterial/ui/mapa-ruas';
 import { consultarApi } from '../../compartilhado/api-masterkey';
 import { Ficha } from '../../compartilhado/ficha';
-import { devolverFoco } from '../../compartilhado/foco';
-import { Mapa } from '../../compartilhado/mapa';
 import { caminhoDoPais, descreverPais, Pais, ROTULOS_DO_PAIS } from '../../compartilhado/pais';
 import { nomeDoPais } from '../../compartilhado/paises';
 import type { MapaDoPais } from './contornos';
 import { desenharPais, enquadrarArea } from './desenho-do-pais';
 import { criarLink, descreverDivisao, Passo, ROTULOS_DA_DIVISAO } from './mapa-pais.logica';
-import { Ruas } from './ruas';
+import { SERVIDOR_DAS_RUAS } from './servidor-das-ruas';
 
 /**
  * Qualquer país menos o Brasil: o mapa e, abaixo, as ruas e os dados. Com divisões, as ruas são as da divisão escolhida. Sem
@@ -17,7 +17,7 @@ import { Ruas } from './ruas';
  */
 @Component({
   selector: 'app-outro-pais',
-  imports: [Ficha, Mapa, Ruas, UiButton, UiSelect],
+  imports: [Ficha, UiButton, UiMapa, UiMapaRuas, UiSelect],
   templateUrl: './outro-pais.html',
   styleUrl: './mapa-pais.css',
 })
@@ -33,7 +33,6 @@ export class OutroPais {
 
   protected readonly nome = computed(() => nomeDoPais(this.pais()));
   protected readonly desenho = computed(() => desenharPais(this.mapa(), this.nome()));
-  protected readonly grupos = computed(() => [{ nome: '', formas: this.desenho().formas }]);
   /** Vazio no país sem divisões. */
   protected readonly divisoes = computed(() =>
     this.mapa()
@@ -68,9 +67,7 @@ export class OutroPais {
     const area = this.area();
     return area ? enquadrarArea(this.mapa(), area) : null;
   });
-  protected readonly ponto = computed(() =>
-    this.divisoes().length ? this.desenho().pontos.get(this.area()?.codigo ?? '') : null,
-  );
+  protected readonly ruas = SERVIDOR_DAS_RUAS;
   /** Nomes das áreas que ficam em quadros, como "Alasca e Havaí". */
   protected readonly nosQuadros = computed(() =>
     new Intl.ListFormat('pt-BR').format(
@@ -98,18 +95,11 @@ export class OutroPais {
     return dados ? descreverPais(dados) : null;
   });
 
-  private readonly seletor = viewChild('seletor', { read: ElementRef });
-
-  protected escolher(codigo: unknown): void {
-    if (typeof codigo === 'string' && codigo) {
+  protected escolher(codigo: string | undefined): void {
+    if (codigo) {
       this.ir.emit(criarLink({ nivel: 'divisao', codigo }));
     } else {
       this.limpar.emit();
     }
-  }
-
-  protected limparDivisao(evento: MouseEvent): void {
-    this.limpar.emit();
-    devolverFoco(evento, this.seletor());
   }
 }

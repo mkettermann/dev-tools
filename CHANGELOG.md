@@ -9,6 +9,53 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.17.0 (2026-12-27)
+
+O site passa a usar os mapas e os demais componentes novos da biblioteca, e fica mais leve e mais fácil de usar pelo teclado.
+
+### Adicionado
+
+- Os mapas podem ser usados pelo teclado: as setas vão de um lugar a outro, digitar vai pelo nome, e Enter escolhe.
+- Botões para aproximar, afastar e voltar ao início nos mapas, além da roda do mouse e do gesto de pinça.
+- Os lugares pequenos demais para se ver, como Singapura e Vaticano, já aparecem marcados com um ponto e podem ser clicados.
+- O conteúdo e o cabeçalho do token aparecem coloridos no Decodificador de JWT.
+- Quem nunca escolheu um tema acompanha o do sistema.
+
+### Alterado
+
+- As divisas dos mapas têm mais contraste.
+- A esfera do Mapa-múndi abre na África, e não mais no Brasil. O centro inicial foi pedido à biblioteca.
+- Limpar uma escolha agora é um botão dentro da própria lista.
+- Ir para o país é um link: abre em nova aba e só aparece com um país escolhido.
+- O ponto da sede, no mapa de ruas, é explicado abaixo do mapa.
+- O carregamento inicial caiu de 838 kB para 665 kB, porque só os ícones usados são publicados, sem as fontes deles.
+- O tema escolhido antes continua valendo.
+- Para quem desenvolve: `@masterkeymaterial/ui` 6.2.0, com a skill dela em `.claude/skills/`. Saíram os componentes próprios de mapa,
+  esfera e ruas, o serviço de tema e os contornos de foco. O [SUGESTOES-UI.md](SUGESTOES-UI.md) mostra o que foi atendido e o que
+  continua aberto.
+
+### Corrigido
+
+- Clicar no texto "O segredo está em Base64" marca a opção, e a borda da caixa ficou visível.
+- Os botões respondem a Espaço e a leitores de tela em toda a interface.
+
+### Validação da versão anterior (1.16.0)
+
+No site publicado, com o Chrome, passaram: Andorra, Porto Rico, Maldivas, Vaticano e Antártida, pelo clique no Mapa-múndi e pela lista,
+com as ruas; e o Distrito Federal, pelo clique e pelos dois links. O restante depende de um celular real, da instalação ou de uma
+nova publicação, e continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.16.0 aberta, a publicação da 1.17.0 recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado". O tema
+      escolhido antes é mantido.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum destaque fica preso após o toque.
+- [ ] Em um celular real, a pinça aproxima os mapas, e os com muitas divisões, como os da Turquia e de Minas Gerais, abrem sem demora.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+- [ ] Os dados do país, do estado e da cidade aparecem nas fichas dos dois mapas.
+- [ ] Sem internet, os mapas e todos os ícones aparecem.
+
 ## 1.16.0 (2026-12-25)
 
 O Mapa do país está completo: os 250 lugares do Mapa-múndi abrem o próprio mapa.

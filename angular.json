@@ -23,11 +23,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "tema-inicial.js",
+                "input": "node_modules/@masterkeymaterial/ui"
               }
             ],
             "styles": ["src/styles.css"],
             "define": {
-              "MASTERKEY_CHAVE": "''"
+              "MASTERKEY_CHAVE": "''",
+              "UI_ICONES_SOB_DEMANDA": "true"
             }
           },
           "configurations": {
