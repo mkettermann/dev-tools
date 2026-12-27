@@ -177,8 +177,11 @@ O site é um PWA. O [service worker](src/service-worker/sw.js) segue esta polít
 
 - Cada versão tem o próprio cache (`dev-tools:app:<versão>-<hash>`), completo e conferido por SHA-256. O arquivo que
   não mudou vem do cache anterior, e só os outros são baixados. Se um falhar, a versão nova é descartada, e a atual continua valendo.
-- A versão nova entra em uso assim que é baixada: todas as abas do site recarregam sozinhas, e um aviso curto mostra
-  "Sistema Atualizado". Os caches antigos são apagados nessa hora. O que estiver digitado e não salvo se perde.
+- Baixada a versão nova, um aviso mostra "Há uma versão nova", com os botões Atualizar e Depois, e fica na tela até a escolha.
+  - **Atualizar** põe a versão nova em uso: todas as abas do site recarregam, um aviso curto mostra "Sistema Atualizado" e os
+    caches antigos são apagados. O que estiver digitado e não salvo se perde, também nas outras abas.
+  - **Depois** mantém a versão atual. O aviso volta ao abrir ou recarregar o site e ao voltar para a aba depois de uma hora.
+    Se todas as abas do site forem fechadas, o navegador troca a versão sozinho.
 - O navegador busca versão nova ao abrir o site e ao voltar para uma aba aberta, no máximo uma vez por hora.
 - A lista de arquivos é gerada por [scripts/gerar-pwa.ts](scripts/gerar-pwa.ts): uma ferramenta nova entra no cache
   sem configuração.

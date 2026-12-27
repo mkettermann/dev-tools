@@ -6,7 +6,7 @@ const DURACAO_DO_AVISO = 3000;
 /** Marca no `history.state`, que sobrevive ao recarregamento sem ocupar o armazenamento do navegador. */
 const MARCA = 'atualizado';
 
-/** Registra o service worker (`src/service-worker/sw.js`) e recarrega a página assim que há uma versão nova. */
+/** Registra o service worker (`src/service-worker/sw.js`) e oferece a versão nova assim que ela é baixada. */
 @Service()
 export class Atualizacao {
   private readonly documento = inject(DOCUMENT);
@@ -46,7 +46,7 @@ export class Atualizacao {
       return; // Navegação privada ou bloqueio do navegador: o site funciona normalmente com internet.
     }
 
-    this.ativar(registro);
+    this.oferecer(registro);
     this.acompanhar(registro);
     registro.addEventListener('updatefound', () => this.acompanhar(registro));
     this.buscarAoVoltar(registro);
@@ -68,18 +68,31 @@ export class Atualizacao {
     const novo = registro.installing;
     novo?.addEventListener('statechange', () => {
       if (novo.state === 'installed') {
-        this.ativar(registro);
+        this.oferecer(registro);
       }
     });
   }
 
-  /** Põe em uso a versão já baixada. A troca dispara o `controllerchange`, que recarrega a página. */
-  private ativar(registro: ServiceWorkerRegistration): void {
+  /** Pergunta se a versão já baixada pode entrar em uso, porque recarregar apaga o que não foi salvo. */
+  private oferecer(registro: ServiceWorkerRegistration): void {
     // Sem versão ativa, é a primeira visita: o navegador ativa sozinho.
-    if (registro.active && registro.waiting) {
-      this.tinhaVersao = true;
-      registro.waiting.postMessage('ativar');
+    if (!registro.active || !registro.waiting) {
+      return;
     }
+    this.tinhaVersao = true;
+    this.toast.show({
+      tipo: 'info',
+      mensagem: 'Há uma versão nova',
+      chave: 'versao-nova',
+      duracao: 0,
+      acoes: [
+        // A troca dispara o `controllerchange`, que recarrega a página. O `waiting` é lido no clique, porque uma
+        // versão ainda mais nova pode ter tomado o lugar da que estava esperando.
+        { label: 'Atualizar', callback: () => registro.waiting?.postMessage('ativar') },
+        // A versão continua esperando, e é oferecida de novo ao abrir o site ou na próxima busca.
+        { label: 'Depois', callback: () => undefined },
+      ],
+    });
   }
 
   /** O navegador só busca versão nova ao abrir a página, e uma aba ou o app instalado podem ficar dias abertos. */
@@ -91,6 +104,7 @@ export class Atualizacao {
         Date.now() - ultimaBusca >= INTERVALO_ENTRE_BUSCAS
       ) {
         ultimaBusca = Date.now();
+        this.oferecer(registro); // A que ficou para depois não dispara outro `updatefound`.
         registro.update().catch(() => undefined); // Sem internet: tenta na próxima vez.
       }
     });

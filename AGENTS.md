@@ -69,8 +69,8 @@ em português do Brasil, com acentuação correta.
 - `scripts/gerar-pwa.ts`: chamado pelo anterior, cria o manifesto e o `sw.js` com a lista de arquivos do cache.
 - `src/service-worker/sw.js`: política de cache, descrita no [README](README.md#aplicativo-instalável-e-cache). Os
   testes estão em `scripts/service-worker.test.ts`.
-- `src/app/layout/atualizacao.ts`: registra o service worker, recarrega a página sozinho quando há versão nova e, depois,
-  mostra o toast "Sistema Atualizado".
+- `src/app/layout/atualizacao.ts`: registra o service worker, oferece a versão nova em um toast com Atualizar e Depois e,
+  após recarregar, mostra "Sistema Atualizado". Nunca recarregue sem a escolha da pessoa.
 
 Para adicionar uma ferramenta, siga o passo a passo do [README](README.md#como-adicionar-uma-ferramenta).
 

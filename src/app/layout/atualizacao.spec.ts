@@ -45,6 +45,18 @@ describe('Atualizacao', () => {
       .toasts()
       .map(({ mensagem, tipo, duracao }) => ({ mensagem, tipo, duracao }));
 
+  const oferta = () =>
+    TestBed.inject(UiToastService)
+      .toasts()
+      .find(({ chave }) => chave === 'versao-nova');
+
+  /** Como no container da biblioteca: o toast fecha antes de a ação ser chamada. */
+  function acionar(label: string): void {
+    const { id, acoes } = oferta()!;
+    TestBed.inject(UiToastService).remove(id);
+    acoes!.find((acao) => acao.label === label)!.callback();
+  }
+
   /** Simula o carregamento da página: serviços novos, com o mesmo histórico do navegador. */
   function abrirPagina(): void {
     TestBed.resetTestingModule();
@@ -68,24 +80,56 @@ describe('Atualizacao', () => {
   it('não recarrega na primeira visita', async () => {
     await iniciar();
     container.registro.baixarVersaoNova();
+    expect(avisos()).toEqual([]);
     trocarControle();
     expect(recarregar).not.toHaveBeenCalled();
   });
 
-  it('ativa a versão nova assim que ela é baixada e recarrega quando ela assume', async () => {
+  it('oferece a versão nova, só a ativa em Atualizar e recarrega quando ela assume', async () => {
     jaInstalado();
     await iniciar();
     const novo = container.registro.baixarVersaoNova();
+    expect(avisos()).toEqual([{ mensagem: 'Há uma versão nova', tipo: 'info', duracao: 0 }]);
+    expect(oferta()?.acoes?.map(({ label }) => label)).toEqual(['Atualizar', 'Depois']);
+    expect(novo.postMessage).not.toHaveBeenCalled();
+    acionar('Atualizar');
     expect(novo.postMessage).toHaveBeenCalledWith('ativar');
     expect(recarregar).not.toHaveBeenCalled();
     trocarControle();
     expect(recarregar).toHaveBeenCalledOnce();
   });
 
-  it('ativa a versão que já estava esperando, mesmo em página aberta sem o cache', async () => {
+  it('mantém a versão atual em Depois e oferece a nova na próxima busca', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    jaInstalado();
+    await iniciar();
+    const novo = container.registro.baixarVersaoNova();
+    acionar('Depois');
+    expect(avisos()).toEqual([]);
+    expect(novo.postMessage).not.toHaveBeenCalled();
+    expect(recarregar).not.toHaveBeenCalled();
+
+    vi.setSystemTime(Date.now() + 60 * 60 * 1000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(oferta()).toBeDefined();
+  });
+
+  it('não empilha avisos e ativa a versão mais nova', async () => {
+    jaInstalado();
+    await iniciar();
+    const primeira = container.registro.baixarVersaoNova();
+    const segunda = container.registro.baixarVersaoNova();
+    expect(avisos()).toHaveLength(1);
+    acionar('Atualizar');
+    expect(primeira.postMessage).not.toHaveBeenCalled();
+    expect(segunda.postMessage).toHaveBeenCalledWith('ativar');
+  });
+
+  it('oferece a versão que já estava esperando, mesmo em página aberta sem o cache', async () => {
     container.registro.active = new WorkerFalso();
     const novo = (container.registro.waiting = new WorkerFalso());
     await iniciar();
+    acionar('Atualizar');
     expect(novo.postMessage).toHaveBeenCalledWith('ativar');
     trocarControle();
     expect(recarregar).toHaveBeenCalledOnce();

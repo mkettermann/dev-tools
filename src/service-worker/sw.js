@@ -12,7 +12,7 @@
  *   de conferir o hash, e os outros são baixados. Se um falhar ou não bater com o hash, a instalação é descartada e a versão
  *   atual continua valendo.
  * - Os arquivos listados vêm do cache. O que não está na lista segue para a rede, sem ser guardado.
- * - A versão nova assume quando a página pede, logo após o download, e a página recarrega sozinha em seguida.
+ * - A versão nova assume quando a página pede, depois de a pessoa escolher Atualizar, e as abas recarregam em seguida.
  */
 /* global CONFIG */
 

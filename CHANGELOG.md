@@ -9,6 +9,34 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.18.0 (2026-12-27)
+
+A versão nova só entra em uso quando você escolher.
+
+### Alterado
+
+- Quando há uma versão nova, o site não recarrega mais sozinho: um aviso mostra "Há uma versão nova", com os botões Atualizar e
+  Depois, e fica na tela até a escolha.
+- Atualizar recarrega todas as abas do site e mostra "Sistema Atualizado". O que estiver digitado e não salvo se perde.
+- Depois mantém a versão atual. O aviso volta ao abrir ou recarregar o site e ao voltar para a aba depois de uma hora.
+
+### Validação da versão anterior (1.17.0)
+
+No site publicado, com o Chrome, passaram: as fichas do país, do estado e da cidade; e, sem internet, a página inicial, o Mapa-múndi
+e o mapa da Turquia, com os ícones. A atualização da 1.16.0 para a 1.17.0 não foi acompanhada e já não pode ser repetida. O restante
+depende de um celular real ou da instalação e continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.17.0 aberta, a publicação da 1.18.0 ainda recarrega a página sozinha, uma única vez, e mostra "Sistema Atualizado": quem
+      decide é a versão antiga. O tema escolhido antes é mantido.
+- [ ] Com a 1.18.0 aberta, a publicação seguinte mostra "Há uma versão nova". Depois não recarrega, e Atualizar recarrega e mostra
+      "Sistema Atualizado".
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum destaque fica preso após o toque.
+- [ ] Em um celular real, a pinça aproxima os mapas, e os com muitas divisões, como os da Turquia e de Minas Gerais, abrem sem demora.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.17.0 (2026-12-27)
 
 O site passa a usar os mapas e os demais componentes novos da biblioteca, e fica mais leve e mais fácil de usar pelo teclado.

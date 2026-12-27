@@ -119,7 +119,7 @@ Os textos completos estão no [histórico deste arquivo](https://github.com/mket
 | `ui-drawer`: foco e sombra | 5.15.0 | Esc e volta do foco. Falta o [foco inicial](#ui-drawer-foco-inicial-em-um-uibutton) |
 | `ui-skeleton`: anúncios repetidos | 5.16.0 | Pela `ui-lista-descricao`, nas fichas |
 | `ui-procurar`: borda, largura e rótulo | 5.16.0 | Página inicial: "2 resultados" e Esc |
-| Toast: ação, permanência e urgência | 5.17.0 | Só o toast de atualização. Ação e `chave`, segundo a documentação |
+| Toast: ação, permanência e urgência | 5.17.0 | O toast de atualização, com ações, `chave` e sem tempo para sumir |
 | Serviço de tema | 5.18.0 | Conversão da preferência antiga e troca do tema do sistema com a página aberta |
 | Ícones: peso e nome errado | 5.19.0 | CSS de 179 kB para 23 kB, sem fontes de ícones |
 | `ui-campo` | 5.20.0 | Decodificador de JWT e modal Salvar |
