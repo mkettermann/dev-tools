@@ -1,0 +1,20 @@
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font: var(--sys-text-title);
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sys-space-sm);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sys-space-xs);
+}

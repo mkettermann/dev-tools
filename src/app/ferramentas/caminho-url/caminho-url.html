@@ -1,0 +1,75 @@
+<app-pagina-ferramenta slug="caminho-url">
+  <ui-campo rotulo="URL" codigo sensivel [erro]="erroUrl()">
+    <input
+      #campoUrl
+      uiControle
+      id="caminho-url"
+      type="text"
+      inputmode="url"
+      placeholder="https://www.example.com/pagina"
+      [value]="url()"
+      (input)="url.set(campoUrl.value)"
+    />
+  </ui-campo>
+
+  @if (comando(); as comando) {
+    <section>
+      <h2>1. Execute no seu terminal</h2>
+      <p>
+        O navegador não mostra o DNS nem os cabeçalhos de outro site. Estes comandos mostram, a
+        partir da sua rede, e funcionam também com endereços internos e de VPN.
+      </p>
+      <ui-button-toggle ariaLabel="Terminal" [options]="terminais" [(value)]="terminal" />
+      <ui-check-box
+        [(value)]="comCorpo"
+        dica="Ajuda a descobrir quem criou um erro. O conteúdo pode ter dados pessoais."
+      >
+        Incluir o conteúdo da resposta
+      </ui-check-box>
+      <ui-codigo titulo="Comandos" [texto]="comando" />
+    </section>
+  }
+
+  <section>
+    <h2>{{ comando() ? '2. Cole a saída' : 'Já tem a saída?' }}</h2>
+    <ui-campo
+      rotulo="Saída do nslookup e do curl"
+      dica="É analisada aqui no navegador e não é enviada. Retire tokens e cookies antes de salvar."
+      codigo
+      sensivel
+      [erro]="erroSaida()"
+    >
+      <textarea
+        #campoSaida
+        uiControle
+        id="caminho-saida"
+        rows="8"
+        [value]="saida()"
+        (input)="saida.set(campoSaida.value)"
+      ></textarea>
+    </ui-campo>
+  </section>
+
+  <div class="acoes">
+    <app-salvos ferramenta="caminho-url" [dados]="dados()" (carregar)="carregar($event)" />
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!dados()" (clicked)="limpar()">
+      Limpar
+    </ui-button>
+  </div>
+
+  @if (analise(); as analise) {
+    <ui-aviso anunciar="educado" [tipo]="analise.diagnostico.tom">
+      {{ analise.diagnostico.texto }}
+    </ui-aviso>
+    <section>
+      <h2>Caminho</h2>
+      <ui-timeline [itens]="etapas()" />
+    </section>
+    @if (analise.detalhes.length) {
+      <section>
+        <h2>Detalhes</h2>
+        <ui-lista-descricao disposicao="lado-a-lado" [itens]="analise.detalhes" />
+      </section>
+    }
+  }
+</app-pagina-ferramenta>

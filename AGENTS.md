@@ -52,6 +52,8 @@ em português do Brasil, com acentuação correta.
 - Os 250 lugares do Mapa-múndi estão em `src/app/compartilhado/paises.ts`, e cada um tem o seu mapa. A fonte é o Natural Earth,
   menos no Brasil (IBGE) e nos lugares de `DO_OPENSTREETMAP`, em `contornos.ts`, que seguem a licença ODbL.
 - `src/app/ferramentas/mapa-mundi/mapa-mundi.logica.ts`: lê o SVG plano e recupera dele a latitude e a longitude para o `ui-globo`.
+- `src/app/ferramentas/caminho-url/`: não usa a rede. `lerSaida` transforma o texto colado em uma `Coleta`, e `analisar` só conhece a `Coleta`, para
+  que uma API possa preenchê-la no futuro. Só marque como confirmado o que tem uma assinatura documentada ou vista em uma resposta real.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma

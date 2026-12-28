@@ -9,6 +9,38 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.20.0 (2026-12-28)
+
+Ferramenta nova: Caminho da URL.
+
+### Adicionado
+
+- O [Caminho da URL](https://mkettermann.github.io/dev-tools/caminho-url) mostra para onde o DNS de uma URL aponta e o que há no caminho
+  até o servidor: Akamai, Sensedia e a aplicação.
+- Um site não consegue ler o DNS nem os cabeçalhos de outro. Por isso, a ferramenta monta os comandos `nslookup` e `curl`, para
+  PowerShell, Linux ou macOS, e analisa a saída colada, sem enviá-la. Assim, também funciona com endereços internos e de VPN.
+- Cada ponto aparece como confirmado, provável ou sem evidência, com a pista encontrada. Não haver evidência não prova que a requisição
+  não passou por ali.
+- Quando há um erro, a ferramenta diz se ele veio da Akamai, da Sensedia ou da aplicação, ou avisa que não dá para afirmar.
+
+### Validação da versão anterior (1.19.0)
+
+No site publicado, com o Chrome, o Conversor de Base64 aparece na página inicial, converte nos dois sentidos, copia o resultado e abre
+sem internet. A atualização da 1.18.0 para a 1.19.0 não foi acompanhada e já não pode ser repetida. O restante depende de um celular
+real ou da instalação e continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.19.0 aberta, a publicação da 1.20.0 mostra "Há uma versão nova". Depois não recarrega, e Atualizar recarrega e mostra
+      "Sistema Atualizado".
+- [ ] O Caminho da URL aparece no menu e na página inicial, gera os comandos, analisa a saída colada e abre sem internet.
+- [ ] Em um Linux ou macOS real, os comandos gerados funcionam, e a saída é reconhecida.
+- [ ] Com um erro real da Sensedia, a ferramenta a mostra como confirmada.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum destaque fica preso após o toque.
+- [ ] Em um celular real, a pinça aproxima os mapas, e os com muitas divisões, como os da Turquia e de Minas Gerais, abrem sem demora.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.19.0 (2026-12-28)
 
 Ferramenta nova: Conversor de Base64.

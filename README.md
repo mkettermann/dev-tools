@@ -11,6 +11,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | Ferramenta | Endereço | Situação |
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
+| Caminho da URL | `/dev-tools/caminho-url` | Disponível, com a saída do `nslookup` e do `curl` colada na página |
 | Conversor de Base64 | `/dev-tools/base64` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
 | Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com os 250 lugares do Mapa-múndi |
