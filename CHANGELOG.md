@@ -9,6 +9,35 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.19.0 (2026-12-28)
+
+Ferramenta nova: Conversor de Base64.
+
+### Adicionado
+
+- O [Conversor de Base64](https://mkettermann.github.io/dev-tools/base64) codifica um texto em Base64 e decodifica de volta, enquanto
+  você digita. Acentos e emojis são mantidos, em UTF-8.
+- Ao codificar, dá para escolher a variante para URL (Base64URL). Ao decodificar, as duas são aceitas, com ou sem "=", com quebras de
+  linha e com o prefixo `data:...;base64,`.
+- O erro diz o que há de errado: um caractere que não faz parte do Base64, um texto incompleto ou um conteúdo que não é texto.
+  Arquivos ainda não são convertidos.
+
+### Validação da versão anterior (1.18.0)
+
+No site publicado, com o Chrome, a 1.18.0 abre com os ícones e, sem internet, o Decodificador de JWT também abre. A atualização da
+1.17.0 para a 1.18.0 não foi acompanhada e já não pode ser repetida. O aviso de versão nova só pode ser visto com a publicação da
+1.19.0, e o restante depende de um celular real ou da instalação: tudo isso continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.18.0 aberta, a publicação da 1.19.0 mostra "Há uma versão nova". Depois não recarrega, e Atualizar recarrega e mostra
+      "Sistema Atualizado".
+- [ ] O Conversor de Base64 aparece no menu e na página inicial, converte nos dois sentidos, copia o resultado e abre sem internet.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum destaque fica preso após o toque.
+- [ ] Em um celular real, a pinça aproxima os mapas, e os com muitas divisões, como os da Turquia e de Minas Gerais, abrem sem demora.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.18.0 (2026-12-27)
 
 A versão nova só entra em uso quando você escolher.

@@ -11,6 +11,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | Ferramenta | Endereço | Situação |
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
+| Conversor de Base64 | `/dev-tools/base64` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
 | Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com os 250 lugares do Mapa-múndi |
 

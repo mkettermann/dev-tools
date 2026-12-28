@@ -1,0 +1,45 @@
+<app-pagina-ferramenta slug="base64">
+  <ui-button-toggle ariaLabel="O que fazer" [options]="modos" [(value)]="modo" />
+
+  <ui-campo
+    codigo
+    sensivel
+    [rotulo]="modo() === 'codificar' ? 'Texto' : 'Base64'"
+    [dica]="
+      modo() === 'codificar'
+        ? 'Base64 não é criptografia: qualquer pessoa consegue decodificar.'
+        : 'Aceita também a variante para URL, com ou sem “=” no final.'
+    "
+    [erro]="erro()"
+  >
+    <textarea
+      #campoTexto
+      uiControle
+      id="base64-texto"
+      rows="6"
+      [value]="texto()"
+      (input)="texto.set(campoTexto.value)"
+    ></textarea>
+  </ui-campo>
+
+  @if (modo() === 'codificar') {
+    <ui-check-box [(value)]="paraUrl">
+      Usar a variante para URL (Base64URL), sem “+”, “/” e “=”
+    </ui-check-box>
+  }
+
+  <div class="acoes">
+    <app-salvos ferramenta="base64" [dados]="dados()" (carregar)="carregar($event)" />
+    <ui-button tipo="outlined" iconeNome="x-lg" [disabled]="!dados()" (clicked)="limpar()">
+      Limpar
+    </ui-button>
+  </div>
+
+  @if (resultado(); as resultado) {
+    @if (resultado.tipo === 'texto') {
+      <section aria-label="Resultado">
+        <ui-codigo titulo="Resultado" alturaMaxima="480px" [texto]="resultado.texto" />
+      </section>
+    }
+  }
+</app-pagina-ferramenta>

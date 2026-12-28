@@ -49,6 +49,26 @@ export const CATALOGO: readonly Ferramenta[] = [
     ],
   },
   {
+    slug: 'base64',
+    titulo: 'Conversor de Base64',
+    descricao: 'Codifica um texto em Base64 e decodifica de volta, também na variante para URL.',
+    icone: 'file-binary',
+    categoria: 'Conversores',
+    palavrasChave: [
+      'base 64',
+      'base64url',
+      'codificar',
+      'decodificar',
+      'converter',
+      'desconverter',
+      'encode',
+      'decode',
+      'utf-8',
+      'texto',
+    ],
+    atualizadaEm: '2026-12',
+  },
+  {
     slug: 'mapa-mundi',
     titulo: 'Mapa-múndi',
     descricao:
