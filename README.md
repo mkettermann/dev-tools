@@ -11,7 +11,7 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
 | Ferramenta | Endereço | Situação |
 | --- | --- | --- |
 | Decodificador de JWT | `/dev-tools/jwt` | Disponível |
-| Caminho da URL | `/dev-tools/caminho-url` | Disponível, com a saída do `nslookup` e do `curl` colada na página |
+| Caminho da URL | `/dev-tools/caminho-url` | Disponível, pela API ou com a saída do `nslookup` e do `curl` colada na página |
 | Conversor de Base64 | `/dev-tools/base64` | Disponível |
 | Mapa-múndi | `/dev-tools/mapa-mundi` | Disponível |
 | Mapa do país | `/dev-tools/mapa-pais?pais=BR` | Disponível, com os 250 lugares do Mapa-múndi |
@@ -22,7 +22,10 @@ O que mudou em cada versão: [CHANGELOG.md](CHANGELOG.md)
   criptografia. Eles só aparecem no mesmo navegador e somem se os dados do site forem apagados.
 - O site é estático: não há backend, analytics, CDN nem fontes externas.
 - O Mapa-múndi e o Mapa do país enviam à API MasterKey (`https://www.mk.app.br`) o código do país, do estado ou da cidade
-  escolhida e o endereço do site. Nenhuma outra ferramenta envia dados.
+  escolhida e o endereço do site.
+- O Caminho da URL, ao clicar em Consultar, envia à mesma API a URL digitada, sem o que vem depois de `?` ou `#`, e o endereço
+  do site. O servidor da API então acessa essa URL. No modo Meu terminal, nada é enviado.
+- Nenhuma outra ferramenta envia dados.
 - O último nível do Mapa do país carrega as imagens das ruas de `https://tile.openstreetmap.org`. O OpenStreetMap recebe a
   área vista e o domínio do site, que ele exige.
 - O lugar escolhido no Mapa do país fica na URL, depois do `#`, para o link poder ser salvo ou compartilhado.
@@ -46,7 +49,7 @@ A CSP, as páginas por ferramenta, o manifesto e o service worker são criados p
 
 ## Chave da API MasterKey
 
-Os mapas precisam de uma chave, que entra no código no momento do build. Cada uso tem a sua:
+Os mapas e o Caminho da URL precisam de uma chave, que entra no código no momento do build. Cada uso tem a sua:
 
 | Variável | Tipo na API | Quem usa | Onde fica |
 | --- | --- | --- | --- |
@@ -63,11 +66,11 @@ O GitHub Pages só serve arquivos estáticos. O Secret protege a chave no reposi
 consegue lê-la no JavaScript do site**, e a restrição de endereço não impede o uso fora do navegador. Por isso, use uma
 chave só para este site, com:
 
-- somente o escopo `geografico.ler`;
+- somente os escopos `geografico.ler`, dos mapas, e `diagnostico.ler`, do Caminho da URL;
 - o endereço `https://mkettermann.github.io/dev-tools` liberado, e `http://localhost:4200` só na chave de teste;
 - data de expiração.
 
-Sem a chave, o build funciona, e os mapas avisam que ela não foi configurada. A chave de servidor nunca entra no build.
+Sem a chave, o build funciona, e essas ferramentas avisam que ela não foi configurada. A chave de servidor nunca entra no build.
 
 ## Mapa do mundo
 

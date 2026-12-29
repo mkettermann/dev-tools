@@ -6,8 +6,9 @@ em português do Brasil, com acentuação correta.
 ## Regras inegociáveis
 
 1. **Chamada de rede só quando o usuário do projeto pedir.** Sem analytics, CDN ou fontes externas. Hoje usam a
-   rede o service worker, para baixar os arquivos do próprio site, o Mapa-múndi e o Mapa do país, que consultam a API
-   MasterKey, e o Mapa do país, que também busca os contornos no próprio site e as imagens das ruas no OpenStreetMap.
+   rede o service worker, para baixar os arquivos do próprio site, o Mapa-múndi, o Mapa do país e o Caminho da URL, que
+   consultam a API MasterKey, e o Mapa do país, que também busca os contornos no próprio site e as imagens das ruas no
+   OpenStreetMap. O Caminho da URL só consulta pelo botão, e a URL vai sem query string nem fragmento.
    Cada API nova libera na CSP apenas o endereço de que precisa.
 2. **Dados ficam no navegador, de preferência no IndexedDB**, só por `src/app/compartilhado/banco.ts`. O `localStorage` e
    o `sessionStorage` podem guardar estado da interface, como tema, filtro ou aba aberta, com o prefixo `dev-tools:` e só
@@ -22,8 +23,8 @@ em português do Brasil, com acentuação correta.
 4. **Poucas dependências.** Prefira APIs do navegador. Pergunte antes de adicionar dependência de runtime.
 5. **As chaves da API vêm de variáveis, uma por uso:** `MASTERKEY` é a de produção, no Secret do GitHub Actions;
    `MK-DEV-TOOLS-TEST`, no `.env`, é a do `npm start`; `MK-DEV-TOOLS-TEST-DEV`, no `.env`, é de servidor, só para scripts, e
-   nunca entra no build. As de navegador ficam legíveis no JavaScript: só podem ter o escopo `geografico.ler`. Nunca exiba
-   uma chave em saída de comando, nem o conteúdo do `.env`.
+   nunca entra no build. As de navegador ficam legíveis no JavaScript: só podem ter os escopos `geografico.ler` e
+   `diagnostico.ler`. Nunca exiba uma chave em saída de comando, nem o conteúdo do `.env`.
 6. **URL publicada não muda.** Se um slug precisar mudar, o antigo continua redirecionando.
 
 ## Arquitetura
@@ -52,8 +53,9 @@ em português do Brasil, com acentuação correta.
 - Os 250 lugares do Mapa-múndi estão em `src/app/compartilhado/paises.ts`, e cada um tem o seu mapa. A fonte é o Natural Earth,
   menos no Brasil (IBGE) e nos lugares de `DO_OPENSTREETMAP`, em `contornos.ts`, que seguem a licença ODbL.
 - `src/app/ferramentas/mapa-mundi/mapa-mundi.logica.ts`: lê o SVG plano e recupera dele a latitude e a longitude para o `ui-globo`.
-- `src/app/ferramentas/caminho-url/`: não usa a rede. `lerSaida` transforma o texto colado em uma `Coleta`, e `analisar` só conhece a `Coleta`, para
-  que uma API possa preenchê-la no futuro. Só marque como confirmado o que tem uma assinatura documentada ou vista em uma resposta real.
+- `src/app/ferramentas/caminho-url/`: `lerSaida` transforma o texto colado em uma `Coleta`, `lerDiagnostico` faz o mesmo com a resposta de
+  `diagnostico-url`, da API, e `analisar` só conhece a `Coleta`. A API não alcança endereço interno: o modo do terminal continua necessário.
+  Só marque como confirmado o que tem uma assinatura documentada ou vista em uma resposta real.
 - `src/app/compartilhado/salvos.ts`: botões Salvar e Carregar de qualquer ferramenta. Ela informa os campos de entrada,
   nunca os resultados, e recebe os mesmos campos de volta.
 - `src/app/ferramentas/<slug>/`: componente (só interface), `*.logica.ts` (funções puras, sem Angular) e testes. Uma

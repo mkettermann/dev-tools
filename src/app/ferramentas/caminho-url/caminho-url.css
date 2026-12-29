@@ -7,6 +7,7 @@ h2 {
   font: var(--sys-text-title);
 }
 
+form,
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

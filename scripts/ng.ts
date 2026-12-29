@@ -1,7 +1,7 @@
 /**
  * Executa o Angular CLI com a chave da API MasterKey: `MK-DEV-TOOLS-TEST` no `npm start` e `MASTERKEY` no build.
- * A chave vai para o JavaScript publicado e pode ser lida por qualquer visitante: use só uma chave com o
- * escopo `geografico.ler`.
+ * A chave vai para o JavaScript publicado e pode ser lida por qualquer visitante: use só uma chave com os
+ * escopos `geografico.ler` e `diagnostico.ler`.
  */
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -24,7 +24,7 @@ if (chave && !temFormatoDeChave(chave)) {
   chave = '';
 }
 if (!chave) {
-  const aviso = `Sem a chave ${nome}, os mapas não conseguem consultar os dados.`;
+  const aviso = `Sem a chave ${nome}, os mapas e o Caminho da URL não conseguem consultar a API.`;
   console.warn(NO_GITHUB ? `::warning::${aviso}` : aviso);
 }
 

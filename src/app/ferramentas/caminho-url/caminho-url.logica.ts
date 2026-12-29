@@ -9,19 +9,55 @@ export interface Resposta {
   readonly status: number;
   /** Nomes em minúsculas, na ordem recebida. Um nome pode se repetir. */
   readonly cabecalhos: readonly (readonly [nome: string, valor: string])[];
-  readonly corpo: string;
+  /** Marcas achadas no corpo de um erro. O corpo não é guardado. */
+  readonly assinaturas: readonly Assinatura[];
 }
+
+export type Assinatura = 'sensedia-chave-invalida' | 'akamai-referencia';
 
 /** O que se sabe de uma consulta, venha de onde vier. */
 export interface Coleta {
+  /** Quem fez a consulta: o terminal da pessoa ou o servidor da API. */
+  readonly origem: 'terminal' | 'api';
   /** Do nome consultado ao último para onde o DNS apontou. */
   readonly nomes: readonly string[];
   readonly ips: readonly string[];
   readonly nomeInexistente: boolean;
   /** Uma por redirecionamento. A última é a definitiva. */
   readonly respostas: readonly Resposta[];
-  readonly tempos: Readonly<Record<string, string>>;
-  readonly erroCurl: { readonly codigo: number; readonly mensagem: string } | null;
+  /** Milissegundos acumulados até cada fase. */
+  readonly tempos: Readonly<Record<string, number | null>>;
+  readonly ipQueRespondeu: string;
+  readonly falha: {
+    readonly motivo: string;
+    /** A conexão não abriu ou caiu, então a falha pode estar antes do primeiro ponto do caminho. */
+    readonly naConexao: boolean;
+  } | null;
+  /** Só a API informa. */
+  readonly consulta?: Pick<DiagnosticoDaApi, 'url' | 'consultadoEm' | 'certificado'>;
+}
+
+/** Resposta de `diagnostico-url` na API MasterKey. */
+export interface DiagnosticoDaApi {
+  /** A URL consultada, sem query string nem fragmento. */
+  readonly url: string;
+  /** Pode ter até 30 segundos: a API guarda o resultado por esse tempo. */
+  readonly consultadoEm: string;
+  readonly nomes: readonly string[];
+  readonly ips: readonly string[];
+  readonly nomeInexistente: boolean;
+  readonly respostas: readonly Resposta[];
+  readonly tempos: Readonly<
+    Record<'dns' | 'tcp' | 'tls' | 'resposta' | 'total', number | null> & { ip: string | null }
+  >;
+  readonly certificado: {
+    readonly emissor: string | null;
+    readonly validoAte: string | null;
+  } | null;
+  readonly erro: {
+    readonly fase: 'dns' | 'tcp' | 'tls' | 'resposta';
+    readonly codigo: string;
+  } | null;
 }
 
 export type Certeza = 'confirmado' | 'provavel' | 'sem-evidencia' | 'falhou';
@@ -75,6 +111,27 @@ function erro(mensagem: string): Endereco {
   return { tipo: 'erro', mensagem };
 }
 
+/** Por que a API não aceita este endereço, ou vazio. Um destino interno só ela reconhece, ao consultar o DNS. */
+export function recusaDaApi(endereco: Endereco): string {
+  if (endereco.tipo !== 'url') {
+    return '';
+  }
+  // O navegador retira da URL a porta que é a padrão do protocolo.
+  if (!['', '80', '443'].includes(new URL(endereco.url).port)) {
+    return 'A API só consulta as portas 80 e 443. Para outra porta, use o seu terminal.';
+  }
+  return semQuery(endereco.url).length > 2048 ? 'O endereço passa de 2048 caracteres.' : '';
+}
+
+/** Caminho da consulta na API. O que vem depois de `?` pode ter um token e nem sai do navegador. */
+export function caminhoDoDiagnostico(url: string): string {
+  return `diagnostico-url?url=${encodeURIComponent(semQuery(url))}`;
+}
+
+function semQuery(url: string): string {
+  return url.replace(/[?#].*$/s, '');
+}
+
 /** Comandos que coletam o DNS e a resposta. A URL vai entre aspas simples, que os dois terminais leem sem interpretar. */
 export function montarComando(endereco: Endereco, terminal: Terminal, comCorpo: boolean): string {
   if (endereco.tipo !== 'url') {
@@ -100,16 +157,90 @@ export function lerSaida(texto: string): Coleta | null {
   const dns = lerDns(inicio < 0 ? linhas : linhas.slice(0, inicio));
   const respostas = inicio < 0 ? [] : lerRespostas(linhas.slice(inicio));
 
-  const tempos: Record<string, string> = {};
+  const tempos: Record<string, number> = {};
+  let ipQueRespondeu = '';
   const linhaTempos = /^TEMPOS (.+)$/m.exec(linhas.join('\n'))?.[1] ?? '';
   for (const [, nome, valor] of linhaTempos.matchAll(/(\w+)=(\S+)/g)) {
-    tempos[nome] = valor;
+    if (nome === 'ip') {
+      ipQueRespondeu = valor;
+    } else {
+      tempos[nome] = Math.round(Number(valor) * 1000);
+    }
   }
   const falha = /^curl(?:\.exe)?: \((\d+)\) *(.*)$/m.exec(linhas.join('\n'));
-  const erroCurl = falha ? { codigo: Number(falha[1]), mensagem: falha[2].trim() } : null;
 
   const vazia = !dns.nomes.length && !dns.ips.length && !dns.nomeInexistente && !respostas.length;
-  return vazia && !erroCurl ? null : { ...dns, respostas, tempos, erroCurl };
+  if (vazia && !falha) {
+    return null;
+  }
+  return {
+    origem: 'terminal',
+    ...dns,
+    respostas,
+    tempos,
+    ipQueRespondeu,
+    falha: falha && {
+      motivo: FALHAS_CURL[Number(falha[1])] ?? `O curl falhou: ${falha[2].trim()}`,
+      naConexao: [7, 28, 35, 52, 56].includes(Number(falha[1])),
+    },
+  };
+}
+
+export function lerDiagnostico(dados: DiagnosticoDaApi): Coleta {
+  const { nomes, ips, nomeInexistente, respostas, erro } = dados;
+  const { ip, ...tempos } = dados.tempos;
+  return {
+    origem: 'api',
+    nomes,
+    ips,
+    nomeInexistente,
+    respostas,
+    tempos,
+    ipQueRespondeu: ip ?? '',
+    falha: erro && {
+      motivo: `${explicarFalha(erro)} Código: ${erro.codigo}.`,
+      naConexao: erro.fase !== 'dns' && !Object.hasOwn(FALHAS_DA_API, erro.codigo),
+    },
+    consulta: dados,
+  };
+}
+
+/** Falhas em que o destino foi alcançado, ou em que a própria API parou. */
+const FALHAS_DA_API: Readonly<Record<string, string>> = {
+  DESTINO_NAO_PERMITIDO:
+    'O redirecionamento leva a um endereço que a API não consulta, como um interno.',
+  REDIRECIONAMENTOS_DEMAIS: 'A URL redireciona mais vezes do que a API acompanha.',
+  LOCATION_INVALIDO: 'O redirecionamento aponta para um endereço inválido.',
+  CERT_HAS_EXPIRED: 'O certificado do site está vencido.',
+  CERT_NOT_YET_VALID: 'O certificado do site ainda não começou a valer.',
+  ERR_TLS_CERT_ALTNAME_INVALID: 'O certificado do site é de outro domínio.',
+  DEPTH_ZERO_SELF_SIGNED_CERT: 'O certificado do site não vem de uma autoridade reconhecida.',
+  SELF_SIGNED_CERT_IN_CHAIN: 'O certificado do site não vem de uma autoridade reconhecida.',
+  UNABLE_TO_GET_ISSUER_CERT_LOCALLY: 'O site não enviou a cadeia completa do certificado.',
+  UNABLE_TO_VERIFY_LEAF_SIGNATURE: 'O site não enviou a cadeia completa do certificado.',
+};
+
+function explicarFalha({ fase, codigo }: NonNullable<DiagnosticoDaApi['erro']>): string {
+  if (Object.hasOwn(FALHAS_DA_API, codigo)) {
+    return FALHAS_DA_API[codigo];
+  }
+  const demorou = codigo === 'ETIMEDOUT';
+  switch (fase) {
+    case 'dns':
+      return demorou
+        ? 'O DNS não respondeu a tempo.'
+        : 'O DNS não encontrou um IP para o domínio. Se ele for interno, use o seu terminal, na rede ou VPN da empresa.';
+    case 'tcp':
+      return codigo === 'ECONNREFUSED'
+        ? 'A conexão foi recusada.'
+        : 'A conexão não chegou ao primeiro ponto do caminho.';
+    case 'tls':
+      return 'A conexão segura (TLS) falhou.';
+    case 'resposta':
+      return demorou
+        ? 'A conexão abriu, mas a resposta não veio a tempo.'
+        : 'A conexão caiu antes do fim da resposta.';
+  }
 }
 
 const INICIO_RESPOSTA = /^HTTP\/[\d.]+ (\d{3})(?: |$)/;
@@ -138,7 +269,17 @@ function lerRespostas(linhas: readonly string[]): Resposta[] {
       atual.corpo += `${linha}\n`;
     }
   }
-  return respostas;
+  return respostas.map(({ corpo, ...resposta }) => ({
+    ...resposta,
+    assinaturas: resposta.status >= 400 ? acharAssinaturas(corpo) : [],
+  }));
+}
+
+function acharAssinaturas(corpo: string): Assinatura[] {
+  return [
+    ...(ERRO_SENSEDIA.test(corpo) ? (['sensedia-chave-invalida'] as const) : []),
+    ...(ERRO_AKAMAI.test(corpo) ? (['akamai-referencia'] as const) : []),
+  ];
 }
 
 function lerDns(linhas: readonly string[]): Pick<Coleta, 'nomes' | 'ips' | 'nomeInexistente'> {
@@ -217,9 +358,10 @@ function valores(resposta: Resposta | undefined, nome: string): string[] {
 const erroDaAkamai = (resposta: Resposta | undefined) =>
   !!resposta &&
   resposta.status >= 400 &&
-  (ERRO_AKAMAI.test(resposta.corpo) || valores(resposta, 'server').some(ehServidorAkamai));
+  (resposta.assinaturas.includes('akamai-referencia') ||
+    valores(resposta, 'server').some(ehServidorAkamai));
 const erroDaSensedia = (resposta: Resposta | undefined) =>
-  !!resposta && resposta.status >= 400 && ERRO_SENSEDIA.test(resposta.corpo);
+  !!resposta?.assinaturas.includes('sensedia-chave-invalida');
 const ehServidorAkamai = (valor: string) => /^Akamai/i.test(valor);
 /** Cabeçalho que o Application Insights acrescenta dentro da própria aplicação. */
 const daAplicacao = (resposta: Resposta | undefined) =>
@@ -259,7 +401,7 @@ function etapaAkamai({ nomes }: Coleta, final: Resposta | undefined): Etapa {
   if (cabecalhos.size) {
     pistas.push(`Cabeçalhos dela na resposta: ${[...cabecalhos].join(', ')}.`);
   }
-  if (final && final.status >= 400 && ERRO_AKAMAI.test(final.corpo)) {
+  if (final?.assinaturas.includes('akamai-referencia')) {
     pistas.push('A página de erro traz o número de referência dela.');
   }
   if (!pistas.length) {
@@ -341,18 +483,21 @@ const FALHAS_CURL: Readonly<Record<number, string>> = {
 };
 
 function diagnosticar(
-  { erroCurl, nomeInexistente }: Coleta,
+  { origem, falha, nomeInexistente }: Coleta,
   final: Resposta | undefined,
   etapas: readonly Etapa[],
 ): Analise['diagnostico'] {
   const akamaiNoCaminho = etapas[1].certeza === 'confirmado';
-  if (erroCurl) {
-    const motivo = FALHAS_CURL[erroCurl.codigo] ?? `O curl falhou: ${erroCurl.mensagem}`;
+  if (falha) {
+    const [rede, conselho] =
+      origem === 'api'
+        ? ['o servidor da API', 'Compare com o seu terminal.']
+        : ['a sua rede', 'Teste de outra rede.'];
     const onde =
-      !final && akamaiNoCaminho && [7, 28, 35, 52, 56].includes(erroCurl.codigo)
-        ? ' O DNS aponta para a Akamai: a falha está entre a sua rede e ela, ou no que ela esperava. Teste de outra rede.'
+      !final && akamaiNoCaminho && falha.naConexao
+        ? ` O DNS aponta para a Akamai: a falha está entre ${rede} e ela, ou no que ela esperava. ${conselho}`
         : '';
-    return { tom: 'error', texto: motivo + onde };
+    return { tom: 'error', texto: falha.motivo + onde };
   }
   if (nomeInexistente) {
     return {
@@ -401,23 +546,34 @@ const TEMPOS: readonly (readonly [chave: string, rotulo: string])[] = [
 ];
 
 function detalhar(coleta: Coleta, final: Resposta | undefined): Analise['detalhes'] {
-  const { respostas, tempos } = coleta;
+  const { respostas, tempos, consulta } = coleta;
+  const certificado = consulta?.certificado;
   const destinos = respostas
     .slice(0, -1)
     .map((resposta) => `${resposta.status} → ${valores(resposta, 'location')[0] ?? '?'}`);
-  const duracoes = TEMPOS.filter(([chave]) => Number(tempos[chave]) > 0).map(
-    ([chave, rotulo]) => `${rotulo} ${Math.round(Number(tempos[chave]) * 1000)} ms`,
+  const duracoes = TEMPOS.filter(([chave]) => tempos[chave]).map(
+    ([chave, rotulo]) => `${rotulo} ${tempos[chave]} ms`,
   );
   const origem = temposDaOrigem(final);
   return [
+    { rotulo: 'URL consultada', valor: consulta?.url ?? '' },
+    { rotulo: 'Consultada em', valor: formatarData(consulta?.consultadoEm, 'medium') },
     { rotulo: 'Status final', valor: final ? String(final.status) : '' },
     { rotulo: 'Redirecionamentos', valor: destinos.join('; ') },
-    { rotulo: 'IP que respondeu', valor: tempos['ip'] ?? '' },
+    { rotulo: 'IP que respondeu', valor: coleta.ipQueRespondeu },
     { rotulo: 'Tempo acumulado até cada fase', valor: duracoes.join(', ') },
     {
       rotulo: 'Tempo da origem em cada passagem pela borda',
       valor: origem.map((tempo) => `${tempo} ms`).join(', '),
     },
     { rotulo: 'Referência da Akamai (Akamai-GRN)', valor: valores(final, 'akamai-grn')[0] ?? '' },
+    { rotulo: 'Emissor do certificado', valor: certificado?.emissor ?? '' },
+    { rotulo: 'Certificado válido até', valor: formatarData(certificado?.validoAte) },
   ].filter(({ valor }) => valor);
+}
+
+function formatarData(iso: string | null | undefined, timeStyle?: 'medium'): string {
+  return iso
+    ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle }).format(new Date(iso))
+    : '';
 }

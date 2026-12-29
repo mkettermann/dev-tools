@@ -3,26 +3,38 @@ import { API_MASTERKEY } from '../catalogo';
 const LIMITE_MS = 15_000;
 
 /** A mensagem é escrita para quem usa a página. */
-export class ErroDaApi extends Error {}
+export class ErroDaApi extends Error {
+  constructor(
+    mensagem: string,
+    /** Código da API, como `API_QUERY_INVALID`, para a ferramenta que tiver uma explicação melhor. */
+    readonly codigo = '',
+  ) {
+    super(mensagem);
+  }
+}
 
 const MENSAGENS: Readonly<Record<string, string>> = {
   API_KEY_MISSING: 'A chave da API não foi configurada nesta publicação do site.',
   API_KEY_INVALID: 'A chave da API não é mais válida. Ela pode ter expirado ou sido revogada.',
   API_ORIGIN_DENIED: 'A chave da API não está liberada para o endereço deste site.',
-  API_SCOPE_DENIED: 'A chave da API não tem permissão para consultar dados geográficos.',
+  API_SCOPE_DENIED: 'A chave da API não tem permissão para esta consulta.',
   SUBSCRIPTION_INACTIVE: 'O acesso à API está suspenso.',
 };
 
-/** Consulta um registro da API pública, como `estado/codigo/PR`. Devolve `null` quando ele não existe. */
+/**
+ * Consulta um registro da API pública, como `estado/codigo/PR`. Devolve `null` quando ele não existe.
+ * Informe `limiteMs` só se a própria API puder demorar mais que o padrão.
+ */
 export async function consultarApi<T>(
   caminho: string,
   chave: string,
   cancelar: AbortSignal,
+  limiteMs = LIMITE_MS,
 ): Promise<T | null> {
   if (!chave) {
     throw new ErroDaApi(MENSAGENS['API_KEY_MISSING']);
   }
-  const sinal = AbortSignal.any([cancelar, AbortSignal.timeout(LIMITE_MS)]);
+  const sinal = AbortSignal.any([cancelar, AbortSignal.timeout(limiteMs)]);
   let resposta: Response;
   let corpo: { dados?: T | null; erros?: string[] };
   try {
@@ -48,6 +60,7 @@ export async function consultarApi<T>(
     const conhecido = corpo.erros?.find((erro) => Object.hasOwn(MENSAGENS, erro));
     throw new ErroDaApi(
       conhecido ? MENSAGENS[conhecido] : 'A API teve um problema. Tente de novo em instantes.',
+      corpo.erros?.[0],
     );
   }
   return corpo.dados;

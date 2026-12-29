@@ -1,4 +1,15 @@
-import { analisar, Analise, Certeza, lerSaida, lerUrl, montarComando } from './caminho-url.logica';
+import {
+  analisar,
+  Analise,
+  caminhoDoDiagnostico,
+  Certeza,
+  DiagnosticoDaApi,
+  lerDiagnostico,
+  lerSaida,
+  lerUrl,
+  montarComando,
+  recusaDaApi,
+} from './caminho-url.logica';
 
 const DNS_WINDOWS = `Servidor:  UnKnown
 Address:  fe80::1
@@ -24,6 +35,20 @@ Akamai-GRN: 0.abc.123.def
 {"result":true}
 TEMPOS dns=0.006 tcp=0.020 tls=0.064 resposta=0.413 total=0.414 ip=192.0.2.10
 `;
+
+const DA_API: DiagnosticoDaApi = {
+  url: 'https://www.example.com/pagina',
+  consultadoEm: '2026-12-28T18:00:00.000Z',
+  nomes: ['www.example.com', 'www.example.com.edgekey.net'],
+  ips: ['192.0.2.10'],
+  nomeInexistente: false,
+  respostas: [],
+  tempos: { dns: 6, tcp: null, tls: null, resposta: null, total: null, ip: null },
+  certificado: null,
+  erro: null,
+};
+const lerApi = (dados: Partial<DiagnosticoDaApi>) =>
+  analisar(lerDiagnostico({ ...DA_API, ...dados }));
 
 function ler(texto: string): Analise {
   return analisar(lerSaida(texto)!);
@@ -165,6 +190,87 @@ server: nginx
 `)!;
     expect(coleta.respostas.map(({ status }) => status)).toEqual([301, 200]);
     expect(analisar(coleta).detalhes[1].valor).toBe('301 → https://www.example.com/');
+  });
+
+  it('envia à API o endereço sem a query e o fragmento', () => {
+    expect(caminhoDoDiagnostico('https://example.com/a b?token=segredo#x')).toBe(
+      'diagnostico-url?url=https%3A%2F%2Fexample.com%2Fa%20b',
+    );
+  });
+
+  it('recusa antes da rede só o que a API nunca aceita', () => {
+    expect(recusaDaApi(lerUrl('https://example.com:8443/'))).toContain('80 e 443');
+    expect(recusaDaApi(lerUrl(`https://example.com/${'a'.repeat(2100)}`))).toContain('2048');
+    expect(recusaDaApi(lerUrl(`https://example.com/?a=${'a'.repeat(2100)}`))).toBe('');
+    expect(recusaDaApi(lerUrl('http://example.com:443/'))).toBe('');
+    expect(recusaDaApi(lerUrl(''))).toBe('');
+  });
+
+  it('analisa a resposta da API com as mesmas regras do terminal', () => {
+    const analise = lerApi({
+      respostas: [
+        {
+          status: 503,
+          cabecalhos: [
+            ['server-timing', 'edge; dur=1'],
+            ['server-timing', 'origin; dur=24'],
+          ],
+          assinaturas: ['akamai-referencia'],
+        },
+      ],
+      tempos: { dns: 6, tcp: 20, tls: 64, resposta: 413, total: 414, ip: '192.0.2.10' },
+      certificado: { emissor: 'Example CA', validoAte: '2027-03-01T12:00:00.000Z' },
+    });
+    expect(certezas(analise)).toEqual([
+      'confirmado',
+      'confirmado',
+      'sem-evidencia',
+      'sem-evidencia',
+    ]);
+    expect(analise.diagnostico.texto).toContain('A Akamai respondeu com um erro dela');
+    const detalhes = Object.fromEntries(
+      analise.detalhes.map(({ rotulo, valor }) => [rotulo, valor]),
+    );
+    expect(detalhes).toMatchObject({
+      'URL consultada': 'https://www.example.com/pagina',
+      'IP que respondeu': '192.0.2.10',
+      'Tempo acumulado até cada fase':
+        'DNS 6 ms, conexão 20 ms, TLS 64 ms, início da resposta 413 ms, total 414 ms',
+      'Emissor do certificado': 'Example CA',
+      'Certificado válido até': '01/03/2027',
+    });
+    const sensedia = lerApi({
+      respostas: [{ status: 401, cabecalhos: [], assinaturas: ['sensedia-chave-invalida'] }],
+    });
+    expect(sensedia.etapas[2].certeza).toBe('confirmado');
+  });
+
+  it('explica as falhas informadas pela API', () => {
+    const texto = (fase: 'dns' | 'tcp' | 'tls' | 'resposta', codigo: string) =>
+      lerApi({ erro: { fase, codigo } }).diagnostico.texto;
+    expect(texto('tcp', 'ETIMEDOUT')).toContain('entre o servidor da API e ela');
+    expect(texto('tcp', 'ECONNREFUSED')).toContain('recusada');
+    expect(texto('tls', 'ECONNRESET')).toContain('(TLS) falhou');
+    expect(texto('resposta', 'ETIMEDOUT')).toContain('não veio a tempo');
+    // O certificado foi lido: a conexão chegou.
+    expect(texto('tls', 'CERT_HAS_EXPIRED')).toBe(
+      'O certificado do site está vencido. Código: CERT_HAS_EXPIRED.',
+    );
+    expect(texto('dns', 'ETIMEDOUT')).toContain('não respondeu a tempo');
+    const semDominio = lerApi({
+      nomes: ['x.example.com'],
+      ips: [],
+      nomeInexistente: true,
+      erro: { fase: 'dns', codigo: 'ENOTFOUND' },
+    });
+    expect(semDominio.etapas[0].certeza).toBe('falhou');
+    expect(semDominio.diagnostico.texto).toContain('use o seu terminal');
+    const bloqueado = lerApi({
+      respostas: [{ status: 302, cabecalhos: [['location', 'http://10.0.0.1/']], assinaturas: [] }],
+      erro: { fase: 'dns', codigo: 'DESTINO_NAO_PERMITIDO' },
+    });
+    expect(bloqueado.diagnostico).toMatchObject({ tom: 'error' });
+    expect(bloqueado.diagnostico.texto).toContain('redirecionamento');
   });
 
   it('não inventa resultado com um texto qualquer', () => {

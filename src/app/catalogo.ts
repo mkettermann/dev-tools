@@ -67,6 +67,8 @@ export const CATALOGO: readonly Ferramenta[] = [
       'nslookup',
       'traceroute',
       'cabeçalhos',
+      'certificado',
+      'redirecionamento',
       'http',
       'diagnóstico',
     ],

@@ -9,6 +9,43 @@ seguinte. Não voltamos a versões anteriores: um problema encontrado é corrigi
 A numeração segue o [versionamento semântico](https://semver.org/lang/pt-BR/): correção sobe o último número,
 funcionalidade nova sobe o do meio e mudança incompatível sobe o primeiro.
 
+## 1.21.0 (2026-12-28)
+
+O Caminho da URL consulta sozinho, pela API MasterKey.
+
+### Adicionado
+
+- No [Caminho da URL](https://mkettermann.github.io/dev-tools/caminho-url), o botão Consultar mostra o DNS, os redirecionamentos, os
+  tempos e quem respondeu, sem copiar comandos. Quem acessa o endereço é o servidor da API, pela internet.
+- Os detalhes mostram também o emissor e a validade do certificado, e um certificado vencido ou de outro domínio é explicado.
+- A URL só é enviada ao clicar em Consultar ou teclar Enter, e sem o que vem depois de "?" ou "#", que pode ter um token.
+
+### Alterado
+
+- Os comandos e a saída colada ficam em Meu terminal, que continua sem enviar nada. É o modo para endereços internos, de VPN ou com
+  outra porta. O que foi salvo antes abre nele.
+- A chave da API usada pelo site precisa também do escopo `diagnostico.ler`.
+
+### Validação da versão anterior (1.20.0)
+
+No site publicado, com o Chrome, o Caminho da URL aparece no menu e na página inicial, gera os comandos, analisa a saída colada e abre
+sem internet. A atualização da 1.19.0 para a 1.20.0 não foi acompanhada e já não pode ser repetida. O restante depende de um Linux ou
+macOS, de um erro real da Sensedia, de um celular ou da instalação e continua na lista abaixo.
+
+### A validar
+
+- [ ] Com a 1.20.0 aberta, a publicação da 1.21.0 mostra "Há uma versão nova". Depois não recarrega, e Atualizar recarrega e mostra
+      "Sistema Atualizado".
+- [ ] No site publicado, Consultar no Caminho da URL traz o resultado, sem aviso de chave ou de permissão.
+- [ ] No site publicado, os mapas continuam mostrando os dados dos lugares, com a chave nova.
+- [ ] Sem internet, Consultar explica a falha, e Meu terminal continua analisando a saída colada.
+- [ ] Em um Linux ou macOS real, os comandos gerados funcionam, e a saída é reconhecida.
+- [ ] Com um erro real da Sensedia, a ferramenta a mostra como confirmada, pela API e pelo terminal.
+- [ ] Em um celular real, arrastar e aproximar o mapa de ruas com os dedos funciona, e ainda dá para rolar a página.
+- [ ] Em um celular real, arrastar gira a esfera, o giro é fluido e nenhum destaque fica preso após o toque.
+- [ ] Em um celular real, a pinça aproxima os mapas, e os com muitas divisões, como os da Turquia e de Minas Gerais, abrem sem demora.
+- [ ] Instalado pelo menu do navegador, o site abre em janela própria, com o ícone certo.
+
 ## 1.20.0 (2026-12-28)
 
 Ferramenta nova: Caminho da URL.
